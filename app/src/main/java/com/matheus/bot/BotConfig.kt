@@ -10,7 +10,7 @@ data class BotConfig(
     val comboSwipesPerCycle: Int = 8,
     val comboSwipeDurationMs: Int = 180,
     val comboSwipeIntervalMs: Int = 250,
-    val comboCycleMs: Int = 1800,
+    val comboCycleMs: Int = 1700,
     val phaseSec: Int = 25,
     val equipmentPhaseSec: Int = 30,
     val captureScalePct: Int = 100,

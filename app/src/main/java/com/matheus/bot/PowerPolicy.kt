@@ -39,9 +39,9 @@ object PowerPolicy {
     const val MINIGAME_EXECUTION_LIMIT_MS = 2300L
 
     val POWER_POINTS = mapOf(
-        1 to NormPoint(0.345f, 0.915f),
-        2 to NormPoint(0.215f, 0.915f),
-        3 to NormPoint(0.085f, 0.915f)
+        1 to NormPoint(0.355f, 0.912f),
+        2 to NormPoint(0.230f, 0.912f),
+        3 to NormPoint(0.100f, 0.912f)
     )
 
     fun selectReadyPower(

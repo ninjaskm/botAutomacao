@@ -93,6 +93,29 @@ class BotAccessibilityService : AccessibilityService(), GestureDriver {
         return dispatchSingleGesture(stroke)
     }
 
+    override suspend fun dragCard(start: NormPoint, end: NormPoint, holdMs: Long, moveMs: Long): Boolean {
+        val (w, h) = screenDimensions()
+        val x1 = (start.x.coerceIn(0.01f, 0.99f) * w)
+        val y1 = (start.y.coerceIn(0.01f, 0.99f) * h)
+        val x2 = (end.x.coerceIn(0.01f, 0.99f) * w)
+        val y2 = (end.y.coerceIn(0.01f, 0.99f) * h)
+
+        val holdPath = Path().apply {
+            moveTo(x1, y1)
+            lineTo(x1 + 1f, y1)
+        }
+        val movePath = Path().apply {
+            moveTo(x1 + 1f, y1)
+            lineTo(x2, y2)
+        }
+
+        val holdStroke = GestureDescription.StrokeDescription(holdPath, 0L, holdMs.coerceIn(80L, 600L), true)
+        if (!dispatchSingleGesture(holdStroke)) return false
+
+        val moveStroke = holdStroke.continueStroke(movePath, 0L, moveMs.coerceIn(150L, 1500L), false)
+        return dispatchSingleGesture(moveStroke)
+    }
+
     private suspend fun dispatchSingleGesture(
         stroke: GestureDescription.StrokeDescription
     ): Boolean = suspendCancellableCoroutine { cont ->

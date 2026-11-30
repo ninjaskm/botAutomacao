@@ -159,9 +159,25 @@ class ScreenCaptureAnalyzer {
 
             val hasDeadOverlay = redXCount >= 22 && whiteSkullCount >= 3
 
+            val hasHeroText = words.any { w ->
+                w.bounds.centerX in (cx - 0.075f)..(cx + 0.075f) &&
+                    w.bounds.centerY in 0.16f..0.38f &&
+                    !w.normalized.endsWith("K") &&
+                    w.normalized.any { it.isLetter() }
+            }
+
+            // Verifica se ha borda superior colorida de carta encaixada (ouro/prata/bronze/vermelho vivo)
+            var topCardEdgeHits = 0
+            for (dx in listOf(-0.04f, -0.02f, 0f, 0.02f, 0.04f)) {
+                val c = samplePixel(bitmap, cx + dx, 0.055f)
+                val sat = pixelSaturation(c)
+                val lum = (0.299f * Color.red(c) + 0.587f * Color.green(c) + 0.114f * Color.blue(c)) / 255f
+                if (sat > 0.25f || lum > 0.42f) topCardEdgeHits++
+            }
+
             when {
-                avgLum < 0.155f && maxLum < 0.24f -> TeamSlotState.EMPTY
                 hasDeadWord || hasDeadOverlay || (avgLum < 0.27f && avgSat < 0.17f && redXCount >= 10) -> TeamSlotState.DEAD
+                !hasHeroText && topCardEdgeHits < 2 -> TeamSlotState.EMPTY
                 else -> TeamSlotState.ALIVE
             }
         }
@@ -184,33 +200,47 @@ class ScreenCaptureAnalyzer {
     private fun inspectBottomRosterCards(bitmap: Bitmap, words: List<OcrWord>): List<RosterCardInfo> {
         val portraitYs = listOf(0.55f, 0.63f, 0.71f)
 
-        // A lista rola na horizontal, entao a posicao de cada carta vem do proprio texto
-        // (variante + nome ficam alinhados a esquerda da carta), e nao de posicoes fixas.
+        // Filtra apenas linhas de variante e nome dentro da faixa inferior das cartas (ignora nivel no topo e dano/vida embaixo)
         val textLines = words
             .filter { w ->
-                w.bounds.centerY in 0.67f..0.83f &&
+                w.bounds.centerY in 0.66f..0.81f &&
+                    w.bounds.centerX in 0.03f..0.95f &&
                     !w.normalized.endsWith("K") &&
+                    !w.normalized.startsWith("CLASSIFICAR") &&
+                    w.normalized != "DANO" &&
+                    w.normalized != "SAUDE" &&
+                    w.normalized != "NIVEL" &&
                     w.normalized.any { it.isLetter() }
             }
-            .sortedBy { it.bounds.left }
+            .sortedBy { it.bounds.centerX }
 
+        // Agrupa variante (linha de cima) e nome (linha de baixo) pela proximidade horizontal (largura da carta ~0.145)
         val groups = mutableListOf<MutableList<OcrWord>>()
         for (w in textLines) {
-            val last = groups.lastOrNull()
-            if (last != null && w.bounds.left - last.first().bounds.left < 0.05f) {
-                last.add(w)
+            val bestGroup = groups.minByOrNull { g ->
+                val gCenter = g.map { it.bounds.centerX }.average().toFloat()
+                kotlin.math.abs(w.bounds.centerX - gCenter)
+            }
+            val bestDist = bestGroup?.let { g ->
+                val gCenter = g.map { it.bounds.centerX }.average().toFloat()
+                kotlin.math.abs(w.bounds.centerX - gCenter)
+            } ?: Float.MAX_VALUE
+
+            // Evita juntar duas linhas na mesma altura Y (que pertencem a cartas vizinhas)
+            val sameRowConflict = bestGroup?.any { kotlin.math.abs(it.bounds.centerY - w.bounds.centerY) < 0.018f } == true
+            if (bestGroup != null && bestDist < 0.068f && !sameRowConflict) {
+                bestGroup.add(w)
             } else {
                 groups.add(mutableListOf(w))
             }
         }
 
         return groups.mapIndexedNotNull { idx, group ->
-            val left = group.first().bounds.left
-            // Ignora so o que estiver fora da area do jogo (o 1o card fica colado na borda esquerda, ~0.047)
-            if (left < 0.04f || left > 0.84f) return@mapIndexedNotNull null
-
-            val cx = left + 0.06f
             val lines = group.sortedBy { it.bounds.centerY }
+            val minLeft = lines.minOf { it.bounds.left }
+            val textCenterX = lines.map { it.bounds.centerX }.average().toFloat()
+            val cx = maxOf(textCenterX, minLeft + 0.055f).coerceIn(0.05f, 0.92f)
+            if (cx < 0.05f || cx > 0.90f) return@mapIndexedNotNull null
 
             var sumLum = 0f
             for (py in portraitYs) {
@@ -232,26 +262,52 @@ class ScreenCaptureAnalyzer {
                 }
             }
 
+            var whiteTombHits = 0
+            val leftEdge = (cx - 0.06f).coerceAtLeast(0.01f)
+            for (ix in 0 until 5) {
+                val tx = leftEdge + 0.008f + (0.035f * ix / 4f)
+                for (iy in 0 until 6) {
+                    val ty = 0.56f + (0.09f * iy / 5f)
+                    val c = samplePixel(bitmap, tx, ty)
+                    if (Color.red(c) > 210 && Color.green(c) > 210 && Color.blue(c) > 210) {
+                        whiteTombHits++
+                    }
+                }
+            }
+            val isKnockedOutCard = whiteTombHits >= 4
+
             RosterCardInfo(
                 index = idx,
                 centerX = cx,
                 name = lines.last().rawText.trim(),
                 fullText = lines.joinToString(" ") { it.normalized },
-                isAvailable = hasYellowEnergyBar || avgPortraitLum > 0.22f
+                isAvailable = !isKnockedOutCard && (hasYellowEnergyBar || avgPortraitLum > 0.22f)
             )
-        }
+        }.sortedBy { it.centerX }
     }
 
     private fun measurePowerBrightness(bitmap: Bitmap): FloatArray {
-        fun segmentLuminance(centerX: Float): Float {
-            val l1 = sampleLuminance(bitmap, centerX - 0.018f, 0.915f)
-            val l2 = sampleLuminance(bitmap, centerX, 0.915f)
-            val l3 = sampleLuminance(bitmap, centerX + 0.018f, 0.915f)
-            return (l1 + l2 + l3) / 3f
+        fun colorEnergy(nx: Float, ny: Float): Float {
+            val c = samplePixel(bitmap, nx, ny)
+            val r = Color.red(c) / 255f
+            val g = Color.green(c) / 255f
+            val b = Color.blue(c) / 255f
+            return maxOf(r, g, b)
         }
-        val p1 = segmentLuminance(0.345f)
-        val p2 = segmentLuminance(0.215f)
-        val p3 = segmentLuminance(0.085f)
+        fun segmentLuminance(centerX: Float): Float {
+            val samples = listOf(
+                colorEnergy(centerX - 0.038f, 0.905f),
+                colorEnergy(centerX - 0.038f, 0.920f),
+                colorEnergy(centerX - 0.028f, 0.912f),
+                colorEnergy(centerX + 0.028f, 0.912f),
+                colorEnergy(centerX + 0.038f, 0.905f),
+                colorEnergy(centerX + 0.038f, 0.920f)
+            ).sortedDescending()
+            return samples.take(4).average().toFloat()
+        }
+        val p1 = segmentLuminance(0.355f)
+        val p2 = segmentLuminance(0.230f)
+        val p3 = segmentLuminance(0.100f)
         return floatArrayOf(p1, p2, p3)
     }
 

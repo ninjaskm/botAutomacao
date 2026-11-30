@@ -1,4 +1,4 @@
-﻿package com.matheus.bot
+package com.matheus.bot
 
 import java.text.Normalizer
 
@@ -162,7 +162,9 @@ sealed interface ScreenAction {
         val start: NormPoint,
         val end: NormPoint,
         val durationMs: Long,
-        val reason: String
+        val reason: String,
+        val postDelayMs: Long = 300L,
+        val isCardDrag: Boolean = false
     ) : ScreenAction
     data class RunComboCycle(val plan: ComboCyclePlan, val reason: String) : ScreenAction
     data class TriggerPower(val powerIndex: Int, val point: NormPoint, val reason: String) : ScreenAction

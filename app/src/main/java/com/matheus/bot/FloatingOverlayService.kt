@@ -388,7 +388,7 @@ class FloatingOverlayService : Service() {
 
                     val bitmap = acquireLatestBitmap()
                     if (bitmap == null) {
-                        delay(150L)
+                        delay(50L)
                         continue
                     }
 
@@ -457,8 +457,12 @@ class FloatingOverlayService : Service() {
                 delay(action.postDelayMs)
             }
             is ScreenAction.Swipe -> {
-                driver.swipe(action.start, action.end, action.durationMs)
-                delay(300L)
+                if (action.isCardDrag) {
+                    driver.dragCard(action.start, action.end, holdMs = 220L, moveMs = action.durationMs)
+                } else {
+                    driver.swipe(action.start, action.end, action.durationMs)
+                }
+                delay(action.postDelayMs)
             }
             is ScreenAction.TriggerPower -> {
                 driver.tap(action.point)
