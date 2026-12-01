@@ -667,7 +667,7 @@ class FloatingOverlayService : Service() {
     }
 
     private suspend fun waitAndProbeMiniGame(config: BotConfig) {
-        repeat(2) {
+        repeat(16) {
             if (isPaused) return
             delay(PowerPolicy.MINIGAME_POLL_INTERVAL_MS)
             val probe = captureSnapshot(config)

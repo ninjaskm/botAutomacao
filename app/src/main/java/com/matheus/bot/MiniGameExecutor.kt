@@ -30,11 +30,7 @@ object MiniGameExecutor {
             }
 
             MiniGameKind.ARROW -> {
-                val (start, end) = arrowVector(hint.arrowDirection)
-                while (System.currentTimeMillis() < deadline) {
-                    gestureDriver.swipe(start, end, durationMs = 30L)
-                    delay(5L)
-                }
+                executeArrowDynamic(hint.arrowDirection, deadline, gestureDriver, captureFrame)
             }
 
             MiniGameKind.NONE -> Unit
@@ -155,12 +151,65 @@ object MiniGameExecutor {
         }
     }
 
+    private suspend fun executeArrowDynamic(
+        initialDirection: SwipeDirection,
+        deadline: Long,
+        gestureDriver: GestureDriver,
+        captureFrame: (() -> Bitmap?)?
+    ) {
+        var currentDir = initialDirection
+        while (System.currentTimeMillis() < deadline) {
+            if (captureFrame != null) {
+                val bmp = captureFrame()
+                if (bmp != null) {
+                    try {
+                        currentDir = detectArrowDirectionFromBitmap(bmp)
+                    } finally {
+                        if (!bmp.isRecycled) bmp.recycle()
+                    }
+                }
+            }
+            val (start, end) = arrowVector(currentDir)
+            gestureDriver.swipe(start, end, durationMs = 85L)
+            delay(45L)
+        }
+    }
+
+    private fun detectArrowDirectionFromBitmap(bitmap: Bitmap): SwipeDirection {
+        fun blueWhiteEnergy(nx: Float, ny: Float): Float {
+            val x = (nx * (bitmap.width - 1)).toInt().coerceIn(0, bitmap.width - 1)
+            val y = (ny * (bitmap.height - 1)).toInt().coerceIn(0, bitmap.height - 1)
+            val c = bitmap.getPixel(x, y)
+            val r = Color.red(c) / 255f
+            val g = Color.green(c) / 255f
+            val b = Color.blue(c) / 255f
+            return (b * 0.60f) + (g * 0.25f) + (r * 0.15f)
+        }
+
+        val downHead = blueWhiteEnergy(0.555f, 0.64f) + blueWhiteEnergy(0.615f, 0.64f) +
+            blueWhiteEnergy(0.585f, 0.67f) + blueWhiteEnergy(0.585f, 0.72f)
+        val upHead = blueWhiteEnergy(0.555f, 0.34f) + blueWhiteEnergy(0.615f, 0.34f) +
+            blueWhiteEnergy(0.585f, 0.31f) + blueWhiteEnergy(0.585f, 0.26f)
+        val leftHead = blueWhiteEnergy(0.47f, 0.44f) + blueWhiteEnergy(0.47f, 0.56f) +
+            blueWhiteEnergy(0.44f, 0.50f) + blueWhiteEnergy(0.41f, 0.50f)
+        val rightHead = blueWhiteEnergy(0.70f, 0.44f) + blueWhiteEnergy(0.70f, 0.56f) +
+            blueWhiteEnergy(0.73f, 0.50f) + blueWhiteEnergy(0.76f, 0.50f)
+
+        val best = maxOf(downHead, upHead, leftHead, rightHead)
+        return when (best) {
+            upHead -> SwipeDirection.UP
+            leftHead -> SwipeDirection.LEFT
+            rightHead -> SwipeDirection.RIGHT
+            else -> SwipeDirection.DOWN
+        }
+    }
+
     private fun arrowVector(direction: SwipeDirection): Pair<NormPoint, NormPoint> {
         return when (direction) {
-            SwipeDirection.DOWN -> NormPoint(0.585f, 0.34f) to NormPoint(0.585f, 0.66f)
-            SwipeDirection.UP -> NormPoint(0.585f, 0.66f) to NormPoint(0.585f, 0.34f)
-            SwipeDirection.LEFT -> NormPoint(0.69f, 0.50f) to NormPoint(0.47f, 0.50f)
-            SwipeDirection.RIGHT -> NormPoint(0.47f, 0.50f) to NormPoint(0.69f, 0.50f)
+            SwipeDirection.DOWN -> NormPoint(0.585f, 0.30f) to NormPoint(0.585f, 0.70f)
+            SwipeDirection.UP -> NormPoint(0.585f, 0.70f) to NormPoint(0.585f, 0.30f)
+            SwipeDirection.LEFT -> NormPoint(0.73f, 0.50f) to NormPoint(0.43f, 0.50f)
+            SwipeDirection.RIGHT -> NormPoint(0.43f, 0.50f) to NormPoint(0.73f, 0.50f)
         }
     }
 }
