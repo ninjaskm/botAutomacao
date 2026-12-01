@@ -30,8 +30,12 @@ private fun editDistance(a: String, b: String): Int {
 
 private fun sameToken(a: String, b: String): Boolean {
     if (a == b) return true
-    if (a.length < 5 || b.length < 5) return false
-    return editDistance(a, b) <= 1
+    val minLen = minOf(a.length, b.length)
+    val maxLen = maxOf(a.length, b.length)
+    if (minLen < 4 || (maxLen - minLen) > 2) return false
+    val dist = editDistance(a, b)
+    if (dist <= 1) return true
+    return minLen >= 5 && a.first() == b.first() && dist <= 2
 }
 
 private fun tokensMatch(cardTokens: List<String>, targetTokens: List<String>): Boolean {
@@ -44,16 +48,26 @@ private fun matchScore(card: RosterCardInfo, target: HeroTarget): Int? {
     if (target.isEmpty) return null
     val cardSub = tokenizeHeroText(card.subName)
     val cardMain = tokenizeHeroText(card.name)
-    if (cardMain.isEmpty()) return null
+    val cardAll = cardSub + cardMain
+    if (cardAll.isEmpty()) return null
 
-    if (target.mainTokens.isNotEmpty() && !tokensMatch(cardMain, target.mainTokens)) return null
+    if (target.mainTokens.isNotEmpty() && !tokensMatch(cardMain, target.mainTokens) && !tokensMatch(cardAll, target.mainTokens)) {
+        return null
+    }
 
     if (target.subTokens.isEmpty()) {
         if (cardSub.isNotEmpty()) return null
         return cardMain.count { c -> target.mainTokens.none { t -> sameToken(c, t) } }
     }
 
-    if (!tokensMatch(cardSub, target.subTokens)) return null
+    val subMatched = tokensMatch(cardSub, target.subTokens) || tokensMatch(cardAll, target.subTokens)
+    if (!subMatched) {
+        // Se o OCR nao leu a linha pequena da variante (cardSub vazio), aceita o nome principal com penalidade
+        if (cardSub.isEmpty() && target.mainTokens.isNotEmpty() && tokensMatch(cardMain, target.mainTokens)) {
+            return 10 + cardMain.count { c -> target.mainTokens.none { t -> sameToken(c, t) } }
+        }
+        return null
+    }
 
     val extraSub = cardSub.count { c -> target.subTokens.none { t -> sameToken(c, t) } }
     val extraMain = cardMain.count { c -> target.mainTokens.none { t -> sameToken(c, t) } }
@@ -74,13 +88,13 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
     companion object {
         val TEAM_SLOT_X = listOf(0.10f, 0.27f, 0.45f)
         const val TEAM_SLOT_Y = 0.20f
-        const val ROSTER_ROW_Y = 0.62f
+        const val ROSTER_ROW_Y = 0.64f
 
-        const val SEARCH_SWIPE_FROM_X = 0.56f
+        const val SEARCH_SWIPE_FROM_X = 0.58f
         const val SEARCH_SWIPE_TO_X = 0.28f
-        const val SEARCH_SWIPE_DURATION_MS = 320L
-        const val SCROLL_SETTLE_MS = 420L
-        const val EQUIP_PAUSE_MS = 2000L
+        const val SEARCH_SWIPE_DURATION_MS = 340L
+        const val SCROLL_SETTLE_MS = 550L
+        const val EQUIP_PAUSE_MS = 1400L
 
         // Coordenadas exatas sobre a palavra "CRIE" (longe do CLASSIFICAR POR)
         val CREATE_BUTTON_CRIE_POINT = NormPoint(0.600f, 0.335f)
@@ -218,18 +232,30 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
             return confirmAction(screen, slots, "Nada mais a preencher nos slots abertos; clicar em CRIE")
         }
 
+        val alivePlacedTexts = slots.indices
+            .filter { slots[it] == TeamSlotState.ALIVE }
+            .map { screen.topSlotHeroes.getOrNull(it).orEmpty() }
+
         val pairs: List<Pair<Int, RosterCardInfo>> = activeOpen.flatMap { slotIndex ->
             val target = slotTargets[slotIndex]
-            screen.rosterCards
-                .filter { it.name.isNotBlank() && it.isAvailable }
-                .mapNotNull { card -> matchScore(card, target)?.let { card to it } }
-                .sortedWith(
-                    compareBy<Pair<RosterCardInfo, Int>>(
-                        { it.second },
-                        { it.first.centerX }
+            if (alivePlacedTexts.any { coversTarget(it, target) }) {
+                emptyList()
+            } else {
+                screen.rosterCards
+                    .filter { card ->
+                        card.name.isNotBlank() &&
+                            card.isAvailable &&
+                            alivePlacedTexts.none { placed -> coversTarget(placed, target) }
+                    }
+                    .mapNotNull { card -> matchScore(card, target)?.let { card to it } }
+                    .sortedWith(
+                        compareBy<Pair<RosterCardInfo, Int>>(
+                            { it.second },
+                            { it.first.centerX }
+                        )
                     )
-                )
-                .map { slotIndex to it.first }
+                    .map { slotIndex to it.first }
+            }
         }
 
         if (pairs.isNotEmpty()) {
@@ -246,7 +272,7 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
             )
         }
 
-        val phaseMs = valid.phaseSec * 1000L
+        val phaseMs = minOf(valid.phaseSec, 10) * 1000L
         val elapsedInPhase = if (state.sweepPhaseStartedAtMs > 0L) {
             screen.timestampMs - state.sweepPhaseStartedAtMs
         } else {

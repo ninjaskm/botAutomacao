@@ -110,37 +110,40 @@ class ScreenCaptureAnalyzer {
      * - ALIVE: carta ativa viva
      */
     private fun inspectTopTeamSlots(bitmap: Bitmap, words: List<OcrWord>): List<TeamSlotState> {
-        // Os 3 slots superiores ficam em x = 0.115, 0.280, 0.445 (y = 0.04..0.41)
-        val slotCentersX = listOf(0.115f, 0.280f, 0.445f)
+        // Os 3 slots superiores ficam centrados em x = 0.105, 0.275, 0.445
+        val slotCentersX = listOf(0.105f, 0.275f, 0.445f)
         return slotCentersX.map { cx ->
             var redXHits = 0
-            for (dx in listOf(-0.025f, 0.0f, 0.025f)) {
-                for (dy in listOf(0.16f, 0.20f, 0.24f)) {
+            for (dx in listOf(-0.035f, -0.020f, 0.0f, 0.020f, 0.035f)) {
+                for (dy in listOf(0.14f, 0.16f, 0.18f, 0.27f, 0.29f, 0.31f)) {
                     val c = samplePixel(bitmap, cx + dx, dy)
                     val r = Color.red(c)
                     val g = Color.green(c)
                     val b = Color.blue(c)
-                    if (r > 145 && r > g + 75 && r > b + 75) redXHits++
+                    if (r > 105 && r > g + 55 && r > b + 55) redXHits++
                 }
             }
-            if (redXHits >= 4) {
+
+            var whiteBorderHits = 0
+            var yellowBarHits = 0
+            for (dx in listOf(-0.02f, 0.0f, 0.02f, 0.04f)) {
+                val cTop = samplePixel(bitmap, cx + dx, 0.398f)
+                if (Color.red(cTop) > 160 && Color.green(cTop) > 120 && Color.blue(cTop) < 90) yellowBarHits++
+
+                val cBottom = samplePixel(bitmap, cx + dx, 0.422f)
+                if (Color.red(cBottom) > 200 && Color.green(cBottom) > 165 && Color.blue(cBottom) > 165) whiteBorderHits++
+            }
+
+            val isDead = (redXHits >= 7) || (redXHits >= 3 && whiteBorderHits == 0)
+            if (isDead) {
                 TeamSlotState.DEAD
             } else {
-                // Verifica se existe nome/texto da carta ou barra amarela de energia no slot
                 val hasSlotText = words.any { w ->
-                    kotlin.math.abs(w.bounds.centerX - cx) <= 0.072f &&
+                    kotlin.math.abs(w.bounds.centerX - cx) <= 0.075f &&
                         w.bounds.centerY in 0.26f..0.40f &&
                         w.normalized.any { it in 'A'..'Z' }
                 }
-                var barHits = 0
-                for (dx in listOf(-0.02f, 0.0f, 0.02f, 0.04f)) {
-                    val cTop = samplePixel(bitmap, cx + dx, 0.398f)
-                    if (Color.red(cTop) > 160 && Color.green(cTop) > 120 && Color.blue(cTop) < 90) barHits++
-
-                    val cBottom = samplePixel(bitmap, cx + dx, 0.425f)
-                    if (Color.red(cBottom) > 210 && Color.green(cBottom) > 170 && Color.blue(cBottom) > 170) barHits++
-                }
-                if (hasSlotText || barHits >= 2) {
+                if (hasSlotText || yellowBarHits >= 2 || whiteBorderHits >= 2) {
                     TeamSlotState.ALIVE
                 } else {
                     TeamSlotState.EMPTY
@@ -214,12 +217,12 @@ class ScreenCaptureAnalyzer {
 
             var hasYellowEnergyBar = false
             for (dx in listOf(-0.025f, 0f, 0.025f)) {
-                for (ey in listOf(0.830f, 0.836f, 0.842f)) {
+                for (ey in listOf(0.861f, 0.866f, 0.871f)) {
                     val c = samplePixel(bitmap, cx + dx, ey)
                     val r = Color.red(c) / 255f
                     val g = Color.green(c) / 255f
                     val b = Color.blue(c) / 255f
-                    if (r > 0.62f && g > 0.42f && (r - b) > 0.22f) {
+                    if (r > 0.62f && g > 0.38f && (r - b) > 0.25f) {
                         hasYellowEnergyBar = true
                         break
                     }
@@ -260,7 +263,7 @@ class ScreenCaptureAnalyzer {
                 subName = subLine,
                 name = mainLine,
                 fullText = listOf(subLine, mainLine).filter { it.isNotBlank() }.joinToString(" "),
-                isAvailable = !isKnockedOutCard && (hasYellowEnergyBar || avgPortraitLum > 0.22f)
+                isAvailable = !isKnockedOutCard && (hasYellowEnergyBar || avgPortraitLum > 0.08f)
             )
         }.sortedBy { it.centerX }
     }

@@ -5,6 +5,8 @@ import com.matheus.bot.*
 class CharacterDetailScreen : ScreenModule {
     override val id: Sc = Sc.DETALHE
 
+    private var openAttemptsInDetail: Int = 0
+
     private fun isOtherKnownScreen(screen: ScreenSnapshot): Boolean {
         return screen.hasWord("SOBREVIVENTE", yRange = 0.0f..0.15f) ||
             screen.hasWord("PARAR E RECEBER", yRange = 0.75f..0.92f) ||
@@ -38,39 +40,51 @@ class CharacterDetailScreen : ScreenModule {
         return (hasBottomLeftBack && detailHits >= 1) || detailHits >= 2
     }
 
+    private fun resolveGearBoxPoint(screen: ScreenSnapshot, attempt: Int): NormPoint {
+        val equipHeader = screen.findWord(
+            "EQUIPAMENTO",
+            xRange = 0.58f..0.95f,
+            yRange = 0.35f..0.48f
+        )
+        val baseY = if (equipHeader != null) {
+            (equipHeader.bounds.bottom + 0.115f).coerceIn(0.51f, 0.56f)
+        } else {
+            0.535f
+        }
+
+        // Os 3 quadrados de equipamento ficam em x = 0.680, 0.790 e 0.900 (y = 0.535)
+        return when (attempt) {
+            0 -> NormPoint(0.680f, baseY)
+            1 -> NormPoint(0.790f, baseY)
+            else -> NormPoint(0.900f, baseY)
+        }
+    }
+
     override fun decide(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction {
-        if ((screen.timestampMs - state.lastMenuTapAtMs) < 700L &&
+        if ((screen.timestampMs - state.lastMenuTapAtMs) < 750L &&
             (state.lastMenuTapLabel == "OPEN_EQUIPAMENTO" || state.lastMenuTapLabel == "DETALHE_VOLTAR")
         ) {
-            return ScreenAction.Wait("Aguardando transição dos detalhes", delayMs = 250L)
+            return ScreenAction.Wait("Aguardando transicao dos detalhes", delayMs = 250L)
         }
 
         val shouldOpenEquip = state.needsEquipmentCheckInCycle &&
             !state.equipmentVisitedInCurrentDetail &&
-            !state.stopRequestedAfterCollect
+            !state.stopRequestedAfterCollect &&
+            openAttemptsInDetail < 3
 
         if (shouldOpenEquip) {
-            val equipHeader = screen.findWord(
-                "EQUIPAMENTO",
-                xRange = 0.58f..0.95f,
-                yRange = 0.40f..0.55f
-            )
-            val gearBoxPoint = if (equipHeader != null) {
-                NormPoint(
-                    x = (equipHeader.bounds.left + 0.04f).coerceIn(0.63f, 0.77f),
-                    y = (equipHeader.bounds.bottom + 0.09f).coerceIn(0.54f, 0.61f)
-                )
-            } else {
-                NormPoint(0.65f, 0.57f)
-            }
+            val gearBoxPoint = resolveGearBoxPoint(screen, openAttemptsInDetail)
+            openAttemptsInDetail += 1
 
             return ScreenAction.Tap(
                 point = gearBoxPoint,
                 label = "OPEN_EQUIPAMENTO",
-                reason = "Abrir quadrado de equipamentos no início do ciclo"
+                reason = "Abrir aba de equipamentos (quadrado $openAttemptsInDetail)",
+                postDelayMs = 450L
             )
         }
 
+        openAttemptsInDetail = 0
         val backBtn = screen.findWord("VOLTAR", xRange = 0.0f..0.32f, yRange = 0.85f..1.0f)
         val backPoint = backBtn?.let { NormPoint(it.bounds.centerX, it.bounds.centerY) }
             ?: NormPoint(0.16f, 0.94f)
@@ -79,9 +93,9 @@ class CharacterDetailScreen : ScreenModule {
             point = backPoint,
             label = "DETALHE_VOLTAR",
             reason = if (state.equipmentVisitedInCurrentDetail) {
-                "Sair dos detalhes após verificar equipamentos"
+                "Sair dos detalhes apos verificar equipamentos"
             } else {
-                "Sair dos detalhes durante o ciclo"
+                "Sair dos detalhes"
             }
         )
     }

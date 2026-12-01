@@ -9,8 +9,8 @@ class Brain(
     fun resetForNewCycle(nowMs: Long) {
         state = BotRuntimeState(
             idleMarkAtMs = nowMs,
-            needsEquipmentCheckInCycle = true,
-            pendingEquipmentSlots = listOf(0, 1, 2),
+            needsEquipmentCheckInCycle = false,
+            pendingEquipmentSlots = emptyList(),
             activeEquipmentSlot = -1,
             usingBackupTeam = false,
             equipmentVisitedInCurrentDetail = false,
@@ -31,14 +31,21 @@ class Brain(
         if (module.id != Sc.DETALHE && module.id != Sc.EQUIPAMENTO && state.equipmentVisitedInCurrentDetail) {
             state = state.copy(equipmentVisitedInCurrentDetail = false)
         }
-        if (module.id != Sc.EQUIPE_VAZIA && module.id != Sc.SUBSTITUICOES &&
-            (state.rosterSkipOffset != 0 || state.sameCardDragAttempts != 0)
+        val aliveSlotsNow = screen.teamSlots.count { it == TeamSlotState.ALIVE }
+        val slotJustFilled = (module.id == Sc.EQUIPE_VAZIA || module.id == Sc.SUBSTITUICOES) &&
+            state.lastDraggedCardIndex >= 0 &&
+            aliveSlotsNow > state.lastDraggedCardIndex
+
+        if (slotJustFilled || (module.id != Sc.EQUIPE_VAZIA && module.id != Sc.SUBSTITUICOES &&
+            (state.rosterSkipOffset != 0 || state.sameCardDragAttempts != 0))
         ) {
             state = state.copy(
-                lastDraggedCardIndex = -1,
+                lastDraggedCardIndex = if (module.id == Sc.EQUIPE_VAZIA || module.id == Sc.SUBSTITUICOES) aliveSlotsNow else -1,
                 sameCardDragAttempts = 0,
                 rosterSkipOffset = 0
             )
+        } else if ((module.id == Sc.EQUIPE_VAZIA || module.id == Sc.SUBSTITUICOES) && state.lastDraggedCardIndex != aliveSlotsNow) {
+            state = state.copy(lastDraggedCardIndex = aliveSlotsNow)
         }
 
         if (state.stopRequestedAfterCollect &&
@@ -89,6 +96,10 @@ class Brain(
                 combatStartedAtMs = 0L,
                 lastCombatSeenAtMs = 0L
             )
+        }
+
+        if (effectiveModule.id == Sc.EQUIPAMENTO && !state.equipmentVisitedInCurrentDetail) {
+            state = state.copy(equipmentVisitedInCurrentDetail = true)
         }
 
         val action = effectiveModule.decide(screen, state, validConfig)
@@ -144,9 +155,7 @@ class Brain(
                     nextActiveEquipSlot = -1
                     nextEquipVisited = false
                 }
-                if (action.label == "OPEN_EQUIPAMENTO") {
-                    nextEquipVisited = true
-                }
+
 
                 state = state.copy(
                     fightsStarted = nextFights,
