@@ -529,7 +529,6 @@ class FloatingOverlayService : Service() {
                     }
                     val readyPower = PowerPolicy.selectReadyPower(postComboSnap, brain.state, config)
                     if (readyPower != null && PowerPolicy.attemptGuard.tryAllow(postComboSnap.timestampMs)) {
-                        delay(PowerPolicy.POST_COMBO_POWER_DELAY_MS)
                         val (index, point) = readyPower
                         val screenInfo = "L:${brain.state.fightsStarted} | ${brain.state.statusMessage}"
                         debugActionText?.post {
