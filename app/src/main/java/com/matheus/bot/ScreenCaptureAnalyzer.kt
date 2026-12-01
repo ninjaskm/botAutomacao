@@ -110,12 +110,21 @@ class ScreenCaptureAnalyzer {
      * - ALIVE: carta ativa viva
      */
     private fun inspectTopTeamSlots(bitmap: Bitmap, words: List<OcrWord>): List<TeamSlotState> {
-        // Os 3 slots superiores ficam centrados em x = 0.105, 0.275, 0.445
-        val slotCentersX = listOf(0.105f, 0.275f, 0.445f)
+        val isLobbyScreen = words.any {
+            it.normalized.contains("PARAR E RECEBER") ||
+                it.normalized.contains("AUMENTO DE SAUDE") ||
+                it.normalized.contains("LUTA DE")
+        }
+        val slotCentersX = if (isLobbyScreen) listOf(0.130f, 0.285f, 0.440f) else listOf(0.105f, 0.275f, 0.445f)
+        val probeYs = if (isLobbyScreen) {
+            listOf(0.32f, 0.36f, 0.40f, 0.48f, 0.52f, 0.56f)
+        } else {
+            listOf(0.14f, 0.16f, 0.18f, 0.27f, 0.29f, 0.31f)
+        }
         return slotCentersX.map { cx ->
             var redXHits = 0
             for (dx in listOf(-0.035f, -0.020f, 0.0f, 0.020f, 0.035f)) {
-                for (dy in listOf(0.14f, 0.16f, 0.18f, 0.27f, 0.29f, 0.31f)) {
+                for (dy in probeYs) {
                     val c = samplePixel(bitmap, cx + dx, dy)
                     val r = Color.red(c)
                     val g = Color.green(c)
@@ -301,11 +310,12 @@ class ScreenCaptureAnalyzer {
         fun has(vararg keys: String): Boolean {
             val targets = keys.map { OcrWord.normalizeText(it) }
             return words.any { w ->
-                w.bounds.centerY in 0.14f..0.40f && targets.any { t -> w.normalized.contains(t) }
+                w.bounds.centerY in 0.12f..0.42f && targets.any { t -> w.normalized.contains(t) }
             }
         }
 
-        if (has("PASSE O DEDO", "DEDO RAPIDO")) {
+        // 1. SETA ("PASSE O DEDO RAPIDO!")
+        if (has("PASSE O DEDO", "DEDO RAPIDO", "PASSE")) {
             val dir = detectArrowDirection(bitmap)
             return MiniGameHint(
                 kind = MiniGameKind.ARROW,
@@ -314,6 +324,7 @@ class ScreenCaptureAnalyzer {
             )
         }
 
+        // 2. PING PONG ("TOQUE PARA ARREMESSAR!")
         if (has("ARREMESSAR", "PARA ARREMESSAR")) {
             return MiniGameHint(
                 kind = MiniGameKind.PING_PONG,
@@ -321,21 +332,50 @@ class ScreenCaptureAnalyzer {
             )
         }
 
-        if (has("TOQUE RAPIDO")) {
-            val isVerticalBar = hasVerticalBarTrack(bitmap)
-            return if (isVerticalBar && config.validated().barGame) {
+        // 3. BARRA vs BOLINHA (por texto OU pelo formato visual da bolinha brilhante no anel)
+        val hasTapText = has("TOQUE RAPIDO", "TOQUE RAPID")
+        val hasBarDot = hasGlowingTapDot(bitmap, 0.585f, 0.655f)
+        val hasCircleDot = hasGlowingTapDot(bitmap, 0.675f, 0.490f) || hasGlowingTapDot(bitmap, 0.625f, 0.490f)
+
+        if (hasTapText || hasBarDot || hasCircleDot) {
+            val isVerticalBar = hasVerticalBarTrack(bitmap) || (hasBarDot && !hasCircleDot)
+            return if (isVerticalBar) {
                 MiniGameHint(kind = MiniGameKind.BAR, targetPoint = NormPoint(0.585f, 0.655f))
             } else {
-                MiniGameHint(kind = MiniGameKind.TAP_CIRCLE, targetPoint = NormPoint(0.625f, 0.490f))
+                MiniGameHint(kind = MiniGameKind.TAP_CIRCLE, targetPoint = NormPoint(0.650f, 0.490f))
             }
         }
 
         return MiniGameHint(MiniGameKind.NONE)
     }
 
+    private fun hasGlowingTapDot(bitmap: Bitmap, cx: Float, cy: Float): Boolean {
+        // Verifica nucleo branco/azulado brilhante da bolinha de toque e fundo escuro ao redor
+        var brightCoreHits = 0
+        for (dx in listOf(-0.006f, 0f, 0.006f)) {
+            for (dy in listOf(-0.010f, 0f, 0.010f)) {
+                val c = samplePixel(bitmap, cx + dx, cy + dy)
+                val r = Color.red(c) / 255f
+                val g = Color.green(c) / 255f
+                val b = Color.blue(c) / 255f
+                if (r > 0.72f && g > 0.74f && b > 0.82f) {
+                    brightCoreHits++
+                }
+            }
+        }
+        if (brightCoreHits < 3) return false
+
+        // Confirma o interior escuro do anel em volta da bolinha (evita confundir com efeito claro de golpe)
+        var darkRingHits = 0
+        for ((dx, dy) in listOf(-0.032f to 0f, 0.032f to 0f, 0f to -0.055f, 0f to 0.055f)) {
+            if (sampleLuminance(bitmap, cx + dx, cy + dy) < 0.48f) {
+                darkRingHits++
+            }
+        }
+        return darkRingHits >= 3
+    }
+
     private fun hasVerticalBarTrack(bitmap: Bitmap): Boolean {
-        // Verifica a borda branca superior da barra (x = 0.572..0.598, y = 0.242..0.262)
-        // e as bordas laterais do trilho vertical (x ~ 0.571 e 0.599 em y = 0.34, 0.42, 0.50)
         var topBorderHits = 0
         for (i in 0..6) {
             val x = 0.572f + (0.026f * i / 6f)
@@ -363,18 +403,24 @@ class ScreenCaptureAnalyzer {
             val r = Color.red(c) / 255f
             val g = Color.green(c) / 255f
             val b = Color.blue(c) / 255f
-            return (b * 0.6f) + (g * 0.25f) + (r * 0.15f)
+            return (b * 0.60f) + (g * 0.25f) + (r * 0.15f)
         }
-        val downScore = blueWhiteEnergy(0.585f, 0.70f) + blueWhiteEnergy(0.585f, 0.64f)
-        val upScore = blueWhiteEnergy(0.585f, 0.27f) + blueWhiteEnergy(0.585f, 0.33f)
-        val leftScore = blueWhiteEnergy(0.44f, 0.50f) + blueWhiteEnergy(0.50f, 0.50f)
-        val rightScore = blueWhiteEnergy(0.73f, 0.50f) + blueWhiteEnergy(0.67f, 0.50f)
 
-        val best = maxOf(downScore, upScore, leftScore, rightScore)
+        // Mede as asas laterais da ponta da seta (que sao mais largas que o corpo) + centro
+        val downHead = blueWhiteEnergy(0.555f, 0.64f) + blueWhiteEnergy(0.615f, 0.64f) +
+            blueWhiteEnergy(0.585f, 0.67f) + blueWhiteEnergy(0.585f, 0.72f)
+        val upHead = blueWhiteEnergy(0.555f, 0.34f) + blueWhiteEnergy(0.615f, 0.34f) +
+            blueWhiteEnergy(0.585f, 0.31f) + blueWhiteEnergy(0.585f, 0.26f)
+        val leftHead = blueWhiteEnergy(0.47f, 0.44f) + blueWhiteEnergy(0.47f, 0.56f) +
+            blueWhiteEnergy(0.44f, 0.50f) + blueWhiteEnergy(0.41f, 0.50f)
+        val rightHead = blueWhiteEnergy(0.70f, 0.44f) + blueWhiteEnergy(0.70f, 0.56f) +
+            blueWhiteEnergy(0.73f, 0.50f) + blueWhiteEnergy(0.76f, 0.50f)
+
+        val best = maxOf(downHead, upHead, leftHead, rightHead)
         return when (best) {
-            upScore -> SwipeDirection.UP
-            leftScore -> SwipeDirection.LEFT
-            rightScore -> SwipeDirection.RIGHT
+            upHead -> SwipeDirection.UP
+            leftHead -> SwipeDirection.LEFT
+            rightHead -> SwipeDirection.RIGHT
             else -> SwipeDirection.DOWN
         }
     }
@@ -488,8 +534,8 @@ class ScreenCaptureAnalyzer {
         // Quando habilitado, o botao CRIE SUA EQUIPE / CONFIRMAR fica branco brilhante
         // Amostra pontos dentro do botao evitando o texto escuro no meio (x = 0.56..0.82, y = 0.25..0.37)
         var brightHits = 0
-        val sampleXs = listOf(0.57f, 0.60f, 0.78f, 0.81f)
-        val sampleYs = listOf(0.25f, 0.28f, 0.32f, 0.36f)
+        val sampleXs = listOf(0.57f, 0.60f, 0.66f, 0.72f, 0.78f, 0.81f)
+        val sampleYs = listOf(0.24f, 0.27f, 0.32f, 0.36f)
         for (nx in sampleXs) {
             for (ny in sampleYs) {
                 val c = samplePixel(bitmap, nx, ny)

@@ -49,15 +49,15 @@ class CharacterDetailScreen : ScreenModule {
             yRange = 0.35f..0.48f
         )
         val baseY = if (equipHeader != null) {
-            (equipHeader.bounds.bottom + 0.115f).coerceIn(0.51f, 0.56f)
+            (equipHeader.bounds.bottom + 0.095f).coerceIn(0.50f, 0.54f)
         } else {
-            0.535f
+            0.515f
         }
 
         return when (attempt) {
             0 -> NormPoint(0.680f, baseY)
-            1 -> NormPoint(0.790f, baseY)
-            else -> NormPoint(0.900f, baseY)
+            1 -> NormPoint(0.785f, baseY)
+            else -> NormPoint(0.890f, baseY)
         }
     }
 

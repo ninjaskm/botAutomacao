@@ -1,48 +1,166 @@
 package com.matheus.bot
 
+import android.graphics.Bitmap
+import android.graphics.Color
 import kotlinx.coroutines.delay
+import kotlin.math.abs
 
-/**
- * Executa os 4 minigames calibrados pelos prints:
- * - BAR: toque rapido na base da barra vertical (0.585, 0.655)
- * - TAP_CIRCLE: toque rapido no circulo central (0.625, 0.490)
- * - PING_PONG: toque de precisao no alvo central (0.585, 0.500)
- * - ARROW: arrasto rapido na direcao da seta
- */
 object MiniGameExecutor {
 
     suspend fun execute(
         hint: MiniGameHint,
         timeLimitMs: Long,
-        gestureDriver: GestureDriver
+        gestureDriver: GestureDriver,
+        captureFrame: (() -> Bitmap?)? = null
     ) {
-        val deadline = System.currentTimeMillis() + timeLimitMs.coerceAtMost(PowerPolicy.MINIGAME_EXECUTION_LIMIT_MS)
+        val now = System.currentTimeMillis()
+        val deadline = now + timeLimitMs.coerceAtMost(PowerPolicy.MINIGAME_EXECUTION_LIMIT_MS)
+
         when (hint.kind) {
             MiniGameKind.BAR,
             MiniGameKind.TAP_CIRCLE -> {
                 while (System.currentTimeMillis() < deadline) {
                     gestureDriver.tap(hint.targetPoint)
-                    delay(45L)
+                    delay(35L)
                 }
             }
+
             MiniGameKind.PING_PONG -> {
-                delay(160L)
-                gestureDriver.tap(hint.targetPoint)
+                executePingPongPredictive(hint.targetPoint, gestureDriver, captureFrame)
             }
+
             MiniGameKind.ARROW -> {
                 val (start, end) = arrowVector(hint.arrowDirection)
-                gestureDriver.swipe(start, end, durationMs = 110L)
+                while (System.currentTimeMillis() < deadline) {
+                    gestureDriver.swipe(start, end, durationMs = 30L)
+                    delay(5L)
+                }
             }
+
             MiniGameKind.NONE -> Unit
+        }
+    }
+
+    private suspend fun executePingPongPredictive(
+        targetPoint: NormPoint,
+        gestureDriver: GestureDriver,
+        captureFrame: (() -> Bitmap?)?
+    ) {
+        if (captureFrame == null) {
+            delay(160L)
+            gestureDriver.tap(targetPoint)
+            return
+        }
+
+        val centerY = 0.500f
+        val minTrackY = 0.285f
+        val maxTrackY = 0.715f
+        val trackSpan = maxTrackY - minTrackY
+
+        val startMs = System.currentTimeMillis()
+        val observeDeadline = startMs + 1500L
+        val samples = mutableListOf<Pair<Long, Float>>()
+
+        while (System.currentTimeMillis() < observeDeadline) {
+            val bmp = captureFrame()
+            val sampleTime = System.currentTimeMillis()
+            if (bmp != null) {
+                val markerY = try {
+                    findPingPongMarkerY(bmp)
+                } finally {
+                    if (!bmp.isRecycled) bmp.recycle()
+                }
+
+                if (markerY != null) {
+                    samples.add(sampleTime to markerY)
+
+                    // Se ja estiver praticamente no centro, toca imediatamente
+                    if (abs(markerY - centerY) <= 0.022f && samples.size >= 2) {
+                        gestureDriver.tap(targetPoint)
+                        return
+                    }
+
+                    // Com pelo menos 3 amostras, calcula velocidade e estima chegada ao centro
+                    if (samples.size >= 3) {
+                        val (tPrev, yPrev) = samples[samples.size - 2]
+                        val dt = (sampleTime - tPrev).coerceAtLeast(1L).toFloat()
+                        val dy = markerY - yPrev
+                        val vy = dy / dt // unidades normalizadas por ms
+
+                        if (abs(vy) in 0.00015f..0.0035f) {
+                            val movingTowardCenter = (markerY < centerY && vy > 0f) || (markerY > centerY && vy < 0f)
+                            val predictedWaitMs = if (movingTowardCenter) {
+                                (abs(centerY - markerY) / abs(vy)).toLong()
+                            } else {
+                                // Vai bater na extremidade e voltar ao centro
+                                val distToEdge = if (vy > 0f) (maxTrackY - markerY) else (markerY - minTrackY)
+                                val distBackToCenter = trackSpan * 0.5f
+                                ((distToEdge + distBackToCenter) / abs(vy)).toLong()
+                            }
+
+                            val remainingWindow = observeDeadline - System.currentTimeMillis()
+                            if (predictedWaitMs in 35L..remainingWindow) {
+                                delay((predictedWaitMs - 25L).coerceAtLeast(10L))
+                                gestureDriver.tap(targetPoint)
+                                return
+                            }
+                        }
+                    }
+                }
+            }
+            delay(45L)
+        }
+
+        // Fallback ao encerrar a janela de 1.5s
+        gestureDriver.tap(targetPoint)
+    }
+
+    private fun findPingPongMarkerY(bitmap: Bitmap): Float? {
+        val w = bitmap.width
+        val h = bitmap.height
+        if (w <= 0 || h <= 0) return null
+
+        val xCenter = (0.585f * (w - 1)).toInt().coerceIn(0, w - 1)
+        val xLeft = (0.578f * (w - 1)).toInt().coerceIn(0, w - 1)
+        val xRight = (0.592f * (w - 1)).toInt().coerceIn(0, w - 1)
+
+        var bestY = -1
+        var bestScore = 0f
+
+        val yStart = (0.285f * h).toInt().coerceIn(0, h - 1)
+        val yEnd = (0.715f * h).toInt().coerceIn(0, h - 1)
+
+        for (y in yStart..yEnd step 2) {
+            var rowEnergy = 0f
+            for (x in listOf(xLeft, xCenter, xRight)) {
+                val c = bitmap.getPixel(x, y)
+                val r = Color.red(c) / 255f
+                val g = Color.green(c) / 255f
+                val b = Color.blue(c) / 255f
+                // Marcador branco/ciano brilhante dentro do trilho escuro
+                val lum = 0.299f * r + 0.587f * g + 0.114f * b
+                val cyanBoost = (b - r).coerceAtLeast(0f) * 0.35f
+                rowEnergy += lum + cyanBoost
+            }
+            if (rowEnergy > bestScore) {
+                bestScore = rowEnergy
+                bestY = y
+            }
+        }
+
+        return if (bestY >= 0 && bestScore > 1.65f) {
+            bestY.toFloat() / (h - 1).coerceAtLeast(1)
+        } else {
+            null
         }
     }
 
     private fun arrowVector(direction: SwipeDirection): Pair<NormPoint, NormPoint> {
         return when (direction) {
-            SwipeDirection.DOWN -> NormPoint(0.585f, 0.28f) to NormPoint(0.585f, 0.72f)
-            SwipeDirection.UP -> NormPoint(0.585f, 0.72f) to NormPoint(0.585f, 0.28f)
-            SwipeDirection.LEFT -> NormPoint(0.73f, 0.50f) to NormPoint(0.43f, 0.50f)
-            SwipeDirection.RIGHT -> NormPoint(0.43f, 0.50f) to NormPoint(0.73f, 0.50f)
+            SwipeDirection.DOWN -> NormPoint(0.585f, 0.34f) to NormPoint(0.585f, 0.66f)
+            SwipeDirection.UP -> NormPoint(0.585f, 0.66f) to NormPoint(0.585f, 0.34f)
+            SwipeDirection.LEFT -> NormPoint(0.69f, 0.50f) to NormPoint(0.47f, 0.50f)
+            SwipeDirection.RIGHT -> NormPoint(0.47f, 0.50f) to NormPoint(0.69f, 0.50f)
         }
     }
 }

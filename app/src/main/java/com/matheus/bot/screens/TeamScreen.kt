@@ -92,13 +92,13 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
 
         const val SEARCH_SWIPE_FROM_X = 0.58f
         const val SEARCH_SWIPE_TO_X = 0.28f
-        const val SEARCH_SWIPE_DURATION_MS = 340L
+        const val SEARCH_SWIPE_DURATION_MS = 300L
         const val SCROLL_SETTLE_MS = 550L
-        const val EQUIP_PAUSE_MS = 1400L
+        const val EQUIP_PAUSE_MS = 1600L
 
         // Coordenadas exatas sobre a palavra "CRIE" (longe do CLASSIFICAR POR)
         val CREATE_BUTTON_CRIE_POINT = NormPoint(0.600f, 0.335f)
-        val CONFIRM_BUTTON_C_POINT = NormPoint(0.640f, 0.270f)
+        val CONFIRM_BUTTON_C_POINT = NormPoint(0.700f, 0.260f)
     }
 
     private fun isSortMenuOpen(screen: ScreenSnapshot): Boolean =
@@ -112,6 +112,9 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
 
     private fun isSubstitutionsScreen(screen: ScreenSnapshot): Boolean {
         if (isCreateTeamScreen(screen)) return false
+        if (screen.hasWord("REPETIR", "LUTAR", "PARAR E RECEBER", "AUMENTO DE SAUDE", "SOBREVIVENTE")) {
+            return false
+        }
 
         val hasSubstHeader = screen.hasWord(
             "SUBSTITUICOES",
@@ -122,10 +125,8 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
         )
         val hasCancelAndSort = screen.hasWord("CANCELAR", xRange = 0.0f..0.32f, yRange = 0.85f..1.0f) &&
             screen.hasWord("CLASSIFICAR", "NIVEL", "DANO", "SAUDE", xRange = 0.72f..0.95f, yRange = 0.24f..0.42f)
-        val hasDeadSlotsWithCancel = screen.hasWord("CANCELAR", xRange = 0.0f..0.32f, yRange = 0.85f..1.0f) &&
-            screen.teamSlots.any { it == TeamSlotState.DEAD }
 
-        return hasSubstHeader || hasCancelAndSort || hasDeadSlotsWithCancel
+        return hasSubstHeader || hasCancelAndSort
     }
 
     override fun matches(screen: ScreenSnapshot): Boolean {
@@ -147,8 +148,8 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
             val btn = screen.findWord("CONFIRMAR", xRange = 0.62f..0.89f, yRange = 0.22f..0.33f)
             if (btn != null) {
                 NormPoint(
-                    x = (btn.bounds.left - 0.030f).coerceIn(0.625f, 0.665f),
-                    y = btn.bounds.centerY.coerceIn(0.25f, 0.29f)
+                    x = (btn.bounds.left + 0.045f).coerceIn(0.675f, 0.725f),
+                    y = btn.bounds.centerY.coerceIn(0.245f, 0.275f)
                 )
             } else {
                 CONFIRM_BUTTON_C_POINT
@@ -164,6 +165,17 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
     private fun confirmAction(screen: ScreenSnapshot, slots: List<TeamSlotState>, why: String): ScreenAction {
         if (emptyMode && slots.all { it == TeamSlotState.EMPTY }) {
             return ScreenAction.Wait("Slots vazios; aguardando personagens antes de clicar em CRIE", delayMs = 350L)
+        }
+        if (!emptyMode && !screen.isConfirmButtonEnabled) {
+            val cancelBtn = screen.findWord("CANCELAR", "VOLTAR", xRange = 0.0f..0.34f, yRange = 0.85f..1.0f)
+            val cancelPoint = cancelBtn?.let { NormPoint(it.bounds.centerX, it.bounds.centerY) }
+                ?: NormPoint(0.16f, 0.945f)
+            return ScreenAction.Tap(
+                point = cancelPoint,
+                label = "CONFIRMAR_EQUIPE",
+                reason = "$why -> sair via CANCELAR",
+                postDelayMs = 750L
+            )
         }
         return ScreenAction.Tap(
             point = resolveConfirmCriePoint(screen),
@@ -197,6 +209,9 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
         }
 
         if (!emptyMode && noSubstitutionsLeft(screen)) {
+            if (state.lastMenuTapLabel == "CONFIRMAR_EQUIPE" && (screen.timestampMs - state.lastMenuTapAtMs) < 1500L) {
+                return ScreenAction.Wait("Aguardando fechar tela de substituicoes", delayMs = 350L)
+            }
             return confirmAction(screen, slots, "Sem substituicoes restantes; confirmar")
         }
 
@@ -265,14 +280,14 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
             return ScreenAction.Swipe(
                 start = NormPoint(card.centerX, ROSTER_ROW_Y),
                 end = NormPoint(TEAM_SLOT_X[slotIndex], TEAM_SLOT_Y),
-                durationMs = 520L,
+                durationMs = 450L,
                 reason = "Equipar [${card.subName}] ${card.name} -> slot ${slotIndex + 1} ($slotStateLabel)",
                 postDelayMs = EQUIP_PAUSE_MS,
                 isCardDrag = true
             )
         }
 
-        val phaseMs = minOf(valid.phaseSec, 10) * 1000L
+        val phaseMs = minOf(valid.phaseSec, 14) * 1000L
         val elapsedInPhase = if (state.sweepPhaseStartedAtMs > 0L) {
             screen.timestampMs - state.sweepPhaseStartedAtMs
         } else {

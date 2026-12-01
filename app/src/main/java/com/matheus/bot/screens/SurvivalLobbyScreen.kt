@@ -6,14 +6,14 @@ class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
     override val id: Sc = if (aliveMode) Sc.LOBBY_VIVO else Sc.LOBBY_MORTO
 
     companion object {
-        // Coordenadas calibradas pelo print jogar_time1_vivo.jpg
         val LOBBY_CARD_X = listOf(0.130f, 0.285f, 0.440f)
         const val LOBBY_CARD_Y = 0.480f
     }
 
     private fun isLobbyHeader(screen: ScreenSnapshot): Boolean {
-        return screen.hasWord("SOBREVIVENTE", yRange = 0.0f..0.15f) ||
-            screen.hasWord("PARAR E RECEBER", yRange = 0.75f..0.92f)
+        return screen.hasWord("SOBREVIVENTE", "SUBREVIVEN", "SUDNEVIVEN", "SUBKEYIVEN", "JUBREYIVEN", "LUTA DE", yRange = 0.0f..0.18f) ||
+            screen.hasWord("PARAR E RECEBER", "AUMENTO DE SAUDE", yRange = 0.72f..0.92f) ||
+            screen.hasWord("LUTAR", "REPETIR", xRange = 0.45f..0.78f, yRange = 0.30f..0.65f)
     }
 
     private fun findFightButton(screen: ScreenSnapshot): OcrWord? {
@@ -25,12 +25,13 @@ class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
     }
 
     private fun isEntireTeamDead(screen: ScreenSnapshot): Boolean {
-        if (findFightButton(screen) != null) return false
-        return screen.teamSlots.size == 3 && screen.teamSlots.all { it == TeamSlotState.DEAD }
+        if (findFightButton(screen) != null || screen.hasWord("LUTAR", "REPETIR")) return false
+        if (screen.teamSlots.size == 3 && screen.teamSlots.all { it == TeamSlotState.DEAD }) return true
+        return screen.hasWord("EQUIPE", xRange = 0.28f..0.55f, yRange = 0.75f..0.92f) &&
+            screen.hasWord("PARAR E RECEBER", "AUMENTO DE SAUDE", yRange = 0.72f..0.92f)
     }
 
     override fun matches(screen: ScreenSnapshot): Boolean {
-        if (screen.words.any { val n = it.normalized; n.contains("SOBREVIV") || n.contains("SUBKEY") || (n.contains("PARAR") && n.contains("RECEBER")) || n.contains("SAUDE") }) return true
         if (!isLobbyHeader(screen)) return false
         val deadTeam = isEntireTeamDead(screen)
         return if (aliveMode) !deadTeam else deadTeam
@@ -57,7 +58,6 @@ class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
             return ScreenAction.Tap(point, label = "EQUIPE", reason = "Abrir equipe para substituir time nocauteado")
         }
 
-        // Antes de lutar, entra nos detalhes de cada personagem vivo pendente para equipar itens
         if (aliveMode && state.needsEquipmentCheckInCycle && state.pendingEquipmentSlots.isNotEmpty()) {
             if ((screen.timestampMs - state.lastMenuTapAtMs) < 750L &&
                 state.lastMenuTapLabel?.startsWith("OPEN_LOBBY_SLOT_") == true

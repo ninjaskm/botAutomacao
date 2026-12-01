@@ -100,12 +100,14 @@ class BotAccessibilityService : AccessibilityService(), GestureDriver {
         val x2 = (end.x.coerceIn(0.01f, 0.99f) * w)
         val y2 = (end.y.coerceIn(0.01f, 0.99f) * h)
 
+        val liftY = (y1 - (0.16f * h)).coerceAtLeast(y2)
         val holdPath = Path().apply {
             moveTo(x1, y1)
-            lineTo(x1 + 1f, y1)
+            lineTo(x1, y1 - 2f)
         }
         val movePath = Path().apply {
-            moveTo(x1 + 1f, y1)
+            moveTo(x1, y1 - 2f)
+            lineTo(x1, liftY)
             lineTo(x2, y2)
         }
 

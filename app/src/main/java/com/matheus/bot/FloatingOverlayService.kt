@@ -66,6 +66,9 @@ class FloatingOverlayService : Service() {
     @Volatile
     private var isPaused: Boolean = true
 
+    @Volatile
+    private var pendingSnapshot: ScreenSnapshot? = null
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
@@ -386,18 +389,23 @@ class FloatingOverlayService : Service() {
                         continue
                     }
 
-                    val bitmap = acquireLatestBitmap()
-                    if (bitmap == null) {
-                        delay(50L)
-                        continue
-                    }
-
                     val config = ConfigStore.load(this@FloatingOverlayService)
-                    val now = System.currentTimeMillis()
-                    val snapshot = try {
-                        analyzer.analyze(bitmap, now, config)
-                    } finally {
-                        if (!bitmap.isRecycled) bitmap.recycle()
+                    val queued = pendingSnapshot
+                    val snapshot = if (queued != null) {
+                        pendingSnapshot = null
+                        queued
+                    } else {
+                        val bitmap = acquireLatestBitmap()
+                        if (bitmap == null) {
+                            delay(50L)
+                            continue
+                        }
+                        val now = System.currentTimeMillis()
+                        try {
+                            analyzer.analyze(bitmap, now, config)
+                        } finally {
+                            if (!bitmap.isRecycled) bitmap.recycle()
+                        }
                     }
 
                     val action = brain.step(snapshot, config)
@@ -420,7 +428,7 @@ class FloatingOverlayService : Service() {
                     updateHud(screenInfo)
                     updateDebugHud(screenInfo, actionInfo, ocrWords, sensorsInfo)
 
-                    executeAction(action, driver)
+                    executeAction(action, driver, config)
                 } catch (ce: CancellationException) {
                     throw ce
                 } catch (t: Throwable) {
@@ -450,7 +458,25 @@ class FloatingOverlayService : Service() {
         }
     }
 
-    private suspend fun executeAction(action: ScreenAction, driver: GestureDriver) {
+    private suspend fun shouldInterruptCombo(config: BotConfig): Boolean {
+        if (isPaused) return true
+        val bitmap = acquireLatestBitmap() ?: return false
+        val now = System.currentTimeMillis()
+        val snap = try {
+            analyzer.analyze(bitmap, now, config)
+        } finally {
+            if (!bitmap.isRecycled) bitmap.recycle()
+        }
+        val interrupt = !snap.isCombatHudDetected ||
+            snap.detectedMiniGame != MiniGameKind.NONE ||
+            PowerPolicy.selectReadyPower(snap, brain.state, config) != null
+        if (interrupt) {
+            pendingSnapshot = snap
+        }
+        return interrupt
+    }
+
+    private suspend fun executeAction(action: ScreenAction, driver: GestureDriver, config: BotConfig) {
         when (action) {
             is ScreenAction.Tap -> {
                 driver.tap(action.point)
@@ -469,23 +495,33 @@ class FloatingOverlayService : Service() {
                 delay(PowerPolicy.COMBO_PAUSE_AFTER_POWER_MS)
             }
             is ScreenAction.RunMiniGame -> {
-                MiniGameExecutor.execute(action.hint, action.timeLimitMs, driver)
+                MiniGameExecutor.execute(action.hint, action.timeLimitMs, driver) { acquireLatestBitmap() }
             }
             is ScreenAction.RunComboCycle -> {
                 val plan = action.plan
                 val cycleStart = System.currentTimeMillis()
-                for (i in 0 until plan.swipesInCycle) {
-                    if (isPaused) break
+                var step = 0
+                while (step < plan.swipesInCycle) {
+                    if (shouldInterruptCombo(config)) return
                     val stepStart = System.currentTimeMillis()
                     val (p1, p2) = ComboPlan.nextSwipeGeometry()
                     driver.swipe(p1, p2, plan.swipeDurationMs)
                     val spent = System.currentTimeMillis() - stepStart
                     val waitNext = (plan.intervalBetweenStartsMs - spent).coerceAtLeast(0L)
-                    if (waitNext > 0L) delay(waitNext)
+                    if (waitNext > 0L) {
+                        delay(waitNext)
+                        if (shouldInterruptCombo(config)) return
+                    }
+                    step++
                 }
                 val totalSpent = System.currentTimeMillis() - cycleStart
-                val rest = (plan.cycleTotalMs - totalSpent).coerceAtLeast(0L)
-                if (rest > 0L) delay(rest)
+                var restRemaining = (plan.cycleTotalMs - totalSpent).coerceAtLeast(0L)
+                while (restRemaining > 0L) {
+                    if (shouldInterruptCombo(config)) return
+                    val chunk = restRemaining.coerceAtMost(50L)
+                    delay(chunk)
+                    restRemaining -= chunk
+                }
             }
             is ScreenAction.Wait -> {
                 delay(action.delayMs)
@@ -573,4 +609,3 @@ class FloatingOverlayService : Service() {
         super.onDestroy()
     }
 }
-

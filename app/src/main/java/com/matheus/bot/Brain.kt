@@ -7,6 +7,7 @@ class Brain(
         private set
 
     fun resetForNewCycle(nowMs: Long) {
+        BotTraceLogger.clear()
         state = BotRuntimeState(
             idleMarkAtMs = nowMs,
             needsEquipmentCheckInCycle = false,
@@ -28,7 +29,7 @@ class Brain(
         if (module.id != Sc.ZONA_FANTASMA && state.ghostZoneSwipedThisEntry) {
             state = state.copy(ghostZoneSwipedThisEntry = false)
         }
-        if (module.id != Sc.DETALHE && module.id != Sc.EQUIPAMENTO && state.equipmentVisitedInCurrentDetail) {
+        if (module.id != Sc.DETALHE && module.id != Sc.EQUIPAMENTO && module.id != Sc.DESCONHECIDA && state.equipmentVisitedInCurrentDetail) {
             state = state.copy(equipmentVisitedInCurrentDetail = false)
         }
         val aliveSlotsNow = screen.teamSlots.count { it == TeamSlotState.ALIVE }
@@ -103,6 +104,7 @@ class Brain(
         }
 
         val action = effectiveModule.decide(screen, state, validConfig)
+        BotTraceLogger.logStep(module.id, effectiveModule.id, screen, state, action)
         applyStateTransitions(effectiveModule.id, action, screen.timestampMs, validConfig)
         return action
     }
@@ -134,7 +136,9 @@ class Brain(
                     }
                 }
                 if (action.label == "LUTAR" || action.label == "BATALHA_LUTAR") {
-                    if (screenId == Sc.LOBBY_VIVO) {
+                    val isDuplicateFightTap = state.lastMenuTapLabel == "LUTAR" &&
+                        (nowMs - state.lastMenuTapAtMs) < 5000L
+                    if (screenId == Sc.LOBBY_VIVO && !isDuplicateFightTap) {
                         nextFights += 1
                     }
                     nextNeedsEquip = false
@@ -144,6 +148,9 @@ class Brain(
                     nextStopRequested = true
                     nextNeedsEquip = false
                     nextPendingSlots = emptyList()
+                }
+                if (action.label == "EQUIPE" && screenId == Sc.LOBBY_MORTO) {
+                    nextUsingBackup = true
                 }
                 if (action.label == "CONFIRMAR_EQUIPE") {
                     nextBackup = false
