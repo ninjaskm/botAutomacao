@@ -295,16 +295,16 @@ class ScreenCaptureAnalyzer {
         for ((powerIndex, centerX, xRange) in slots) {
             val badgeScore = measureRedPurpleScore(bitmap, centerX, isUlt = (powerIndex == 3))
             val combined = if (powerIndex == 3) {
-                // Ult cheia mostra o emblema vermelho/magenta vivo do personagem
-                if (badgeScore >= 0.48f) 1.0f else (badgeScore * 0.75f).coerceIn(0f, 0.70f)
+                // Ult cheia: emblema vermelho do personagem supera 0.22f (vazia fica em 0.00f)
+                if (badgeScore >= 0.22f) 1.0f else (badgeScore * 1.5f).coerceIn(0f, 0.45f)
             } else {
                 val digitDetected = hasBottomPowerDigit(rawWords, powerIndex, xRange)
-                // Barra pronta exibe o circulo roxo/vermelho saturado com o digito 1 ou 2
-                val isReady = (digitDetected && badgeScore >= 0.36f) || (badgeScore >= 0.54f)
+                // P1/P2 cheios superam 0.30f (ou 0.22f com digito 1/2); vazios ficam abaixo de 0.12f
+                val isReady = (digitDetected && badgeScore >= 0.22f) || (badgeScore >= 0.30f)
                 if (isReady) {
                     1.0f
                 } else {
-                    (badgeScore * 0.80f).coerceIn(0f, 0.75f)
+                    (badgeScore * 1.2f).coerceIn(0f, 0.45f)
                 }
             }
             result[powerIndex - 1] = combined
@@ -336,9 +336,8 @@ class ScreenCaptureAnalyzer {
         var totalSamples = 0
         var activeHits = 0f
 
-        // Foca no anel do emblema central (onde fica o circulo roxo/vermelho quando 100% carregado)
         val dxOffsets = if (isUlt) {
-            listOf(-0.026f, -0.016f, -0.008f, 0.008f, 0.016f, 0.026f)
+            listOf(-0.028f, -0.018f, -0.009f, 0.009f, 0.018f, 0.028f)
         } else {
             listOf(-0.018f, -0.011f, -0.006f, 0.006f, 0.011f, 0.018f)
         }
@@ -352,20 +351,20 @@ class ScreenCaptureAnalyzer {
                 val b = Color.blue(c) / 255f
                 totalSamples++
 
-                // Exige roxo/magenta vivo ou vermelho saturado (rejeita chao marrom/avermelhado)
-                val isPurpleBadge = b >= 0.46f && r >= 0.36f && (b - g) >= 0.18f
-                val isCrimsonBadge = r >= 0.62f && (r - g) >= 0.34f && b >= 0.18f
-                val isBrightDigitCore = r >= 0.78f && b >= 0.72f && g >= 0.62f
+                // Apenas roxo/magenta real do emblema (b > g) ou vermelho puro do icone (r > g e r > b)
+                // Sem isBrightDigitCore para nunca confundir o reflexo branco/cinza da barra vazia
+                val isPurpleBadge = b >= 0.42f && r >= 0.32f && (b - g) >= 0.15f
+                val isCrimsonBadge = r >= 0.55f && (r - g) >= 0.28f && (r - b) >= 0.15f
 
                 when {
-                    isPurpleBadge || isCrimsonBadge -> activeHits += 1.0f
-                    isBrightDigitCore -> activeHits += 0.85f
+                    isPurpleBadge -> activeHits += 1.0f
+                    isCrimsonBadge -> activeHits += 1.35f
                 }
             }
         }
 
         if (totalSamples == 0) return 0f
-        return (activeHits / (totalSamples * 0.60f)).coerceIn(0f, 1f)
+        return (activeHits / totalSamples.toFloat()).coerceIn(0f, 1f)
     }
 
     private fun detectMiniGame(
