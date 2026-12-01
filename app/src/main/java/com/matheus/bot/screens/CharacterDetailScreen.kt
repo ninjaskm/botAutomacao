@@ -1,4 +1,4 @@
-package com.matheus.bot.screens
+﻿package com.matheus.bot.screens
 
 import com.matheus.bot.*
 
@@ -25,6 +25,9 @@ class CharacterDetailScreen : ScreenModule {
         if (screen.hasWord("CRIE SUA EQUIPE", "TODOS OS PERSONAGENS", "PARTIDA!", "X1", "2X")) return false
         if (isOtherKnownScreen(screen)) return false
 
+        val isNewCardModal = screen.hasWord("NOVA CARTA", yRange = 0.0f..0.22f) ||
+            screen.hasWord("FECHAR", xRange = 0.30f..0.70f, yRange = 0.85f..0.98f)
+
         val hasBottomLeftBack = screen.hasWord(
             "VOLTAR",
             xRange = 0.0f..0.32f,
@@ -40,9 +43,6 @@ class CharacterDetailScreen : ScreenModule {
             "DANO",
             "SAUDE"
         ).count { keyword -> screen.hasWord(keyword) }
-
-        val isNewCardModal = screen.hasWord("NOVA CARTA", yRange = 0.0f..0.22f) ||
-            screen.hasWord("FECHAR", xRange = 0.30f..0.70f, yRange = 0.85f..0.98f)
 
         return isNewCardModal || (hasBottomLeftBack && detailHits >= 1) || detailHits >= 2
     }
@@ -126,14 +126,6 @@ class CharacterDetailScreen : ScreenModule {
         return ScreenAction.Tap(
             point = backPoint,
             label = "DETALHE_VOLTAR",
-            // Modal de recompensa 'NOVA CARTA' (ex: Melhoria S.T.A.R. Labs) -> clicar em FECHAR no centro inferior
-            val hasNovaCarta = rawWords.any { it.text.uppercase().contains("NOVA") } && rawWords.any { it.text.uppercase().contains("CARTA") }
-            val fecharWord = rawWords.firstOrNull { it.text.uppercase() == "FECHAR" && it.bounds.centerY > 0.82f }
-            if (hasNovaCarta || fecharWord != null) {
-                val tapX = fecharWord?.bounds?.centerX ?: 0.50f
-                val tapY = fecharWord?.bounds?.centerY ?: 0.92f
-                ScreenState(label = "DETALHE: Fechar Nova Carta", tapPoint = NormPoint(tapX, tapY))
-            }
             reason = if (state.equipmentVisitedInCurrentDetail) {
                 "Sair dos detalhes apos verificar equipamentos"
             } else {
