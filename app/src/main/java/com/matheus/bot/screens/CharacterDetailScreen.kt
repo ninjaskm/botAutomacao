@@ -6,15 +6,17 @@ class CharacterDetailScreen : ScreenModule {
     override val id: Sc = Sc.DETALHE
 
     private var openAttemptsInDetail: Int = 0
+    private var lastAttemptAtMs: Long = 0L
 
     private fun isOtherKnownScreen(screen: ScreenSnapshot): Boolean {
         return screen.hasWord("SOBREVIVENTE", yRange = 0.0f..0.15f) ||
             screen.hasWord("PARAR E RECEBER", yRange = 0.75f..0.92f) ||
             screen.hasWord("CRIE SUA EQUIPE", yRange = 0.0f..0.42f) ||
             screen.hasWord("SUBSTITUICOES", "CONFIRMAR ALTERACOES", yRange = 0.0f..0.42f) ||
-            screen.hasWord("CLASSIFICAR POR", xRange = 0.78f..0.95f, yRange = 0.26f..0.40f) ||
-            screen.hasWord("ESTRELA MAIS ALTA", yRange = 0.48f..0.58f) ||
-            screen.hasWord("PONTUACAO", xRange = 0.70f..0.90f, yRange = 0.24f..0.42f) ||
+            screen.hasWord("CLASSIFICAR POR", xRange = 0.65f..0.98f, yRange = 0.24f..0.60f) ||
+            screen.hasWord("ESTRELA MAIS ALTA", yRange = 0.44f..0.62f) ||
+            screen.hasWord("PONTUACAO", xRange = 0.62f..0.95f, yRange = 0.18f..0.46f) ||
+            screen.hasWord("DESPACHAR", "FUSAO", xRange = 0.60f..0.98f, yRange = 0.20f..0.65f) ||
             screen.hasWord("BATALHA", yRange = 0.0f..0.12f)
     }
 
@@ -52,7 +54,6 @@ class CharacterDetailScreen : ScreenModule {
             0.535f
         }
 
-        // Os 3 quadrados de equipamento ficam em x = 0.680, 0.790 e 0.900 (y = 0.535)
         return when (attempt) {
             0 -> NormPoint(0.680f, baseY)
             1 -> NormPoint(0.790f, baseY)
@@ -61,10 +62,18 @@ class CharacterDetailScreen : ScreenModule {
     }
 
     override fun decide(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction {
-        if ((screen.timestampMs - state.lastMenuTapAtMs) < 750L &&
-            (state.lastMenuTapLabel == "OPEN_EQUIPAMENTO" || state.lastMenuTapLabel == "DETALHE_VOLTAR")
+        if (state.lastMenuTapLabel?.startsWith("OPEN_LOBBY_SLOT_") == true ||
+            (lastAttemptAtMs > 0L && (screen.timestampMs - lastAttemptAtMs) > 4000L)
         ) {
-            return ScreenAction.Wait("Aguardando transicao dos detalhes", delayMs = 250L)
+            openAttemptsInDetail = 0
+        }
+
+        if ((screen.timestampMs - state.lastMenuTapAtMs) < 1300L &&
+            (state.lastMenuTapLabel == "OPEN_EQUIPAMENTO" ||
+                state.lastMenuTapLabel == "DETALHE_VOLTAR" ||
+                state.lastMenuTapLabel?.startsWith("OPEN_LOBBY_SLOT_") == true)
+        ) {
+            return ScreenAction.Wait("Aguardando transicao dos detalhes", delayMs = 300L)
         }
 
         val shouldOpenEquip = state.needsEquipmentCheckInCycle &&
@@ -75,16 +84,18 @@ class CharacterDetailScreen : ScreenModule {
         if (shouldOpenEquip) {
             val gearBoxPoint = resolveGearBoxPoint(screen, openAttemptsInDetail)
             openAttemptsInDetail += 1
+            lastAttemptAtMs = screen.timestampMs
 
             return ScreenAction.Tap(
                 point = gearBoxPoint,
                 label = "OPEN_EQUIPAMENTO",
-                reason = "Abrir aba de equipamentos (quadrado $openAttemptsInDetail)",
-                postDelayMs = 450L
+                reason = "Abrir aba de equipamentos (tentativa $openAttemptsInDetail)",
+                postDelayMs = 850L
             )
         }
 
         openAttemptsInDetail = 0
+        lastAttemptAtMs = 0L
         val backBtn = screen.findWord("VOLTAR", xRange = 0.0f..0.32f, yRange = 0.85f..1.0f)
         val backPoint = backBtn?.let { NormPoint(it.bounds.centerX, it.bounds.centerY) }
             ?: NormPoint(0.16f, 0.94f)
@@ -96,7 +107,8 @@ class CharacterDetailScreen : ScreenModule {
                 "Sair dos detalhes apos verificar equipamentos"
             } else {
                 "Sair dos detalhes"
-            }
+            },
+            postDelayMs = 600L
         )
     }
 }

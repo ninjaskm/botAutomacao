@@ -7,11 +7,27 @@ class CombatScreen(
 ) : ScreenModule {
     override val id: Sc = Sc.COMBATE
 
+    private fun isCombatBlockedByMenu(screen: ScreenSnapshot): Boolean {
+        return screen.hasWord("SOBREVIVENTE", yRange = 0.0f..0.15f) ||
+            screen.hasWord("PARAR E RECEBER", yRange = 0.75f..0.92f) ||
+            screen.hasWord("CRIE SUA EQUIPE", yRange = 0.0f..0.42f) ||
+            screen.hasWord("SUBSTITUICOES", "CONFIRMAR ALTERACOES", yRange = 0.0f..0.42f) ||
+            screen.hasWord("EQUIPAMENTO", "MELHORIAS DE SUPORTE", yRange = 0.0f..0.50f) ||
+            screen.hasWord("PONTUACAO", xRange = 0.70f..0.96f, yRange = 0.20f..0.45f) ||
+            screen.hasWord("VOLTAR", "CANCELAR", xRange = 0.0f..0.34f, yRange = 0.85f..1.0f) ||
+            screen.hasWord("CONTINUAR", "VITORIA", "DERROTA", yRange = 0.15f..0.95f) ||
+            screen.hasWord("BATALHA", yRange = 0.0f..0.12f)
+    }
+
     override fun matches(screen: ScreenSnapshot): Boolean {
-        if (screen.hasWord("CONTINUAR", "AVANCAR", "FECHAR", "RECEBER", "COLETAR", yRange = 0.40f..0.95f)) {
-            return false
-        }
-        return screen.isCombatHudDetected || screen.detectedMiniGame != MiniGameKind.NONE
+        if (screen.isCombatHudDetected) return true
+        if (isCombatBlockedByMenu(screen)) return false
+
+        val hasPauseExitHud = screen.hasWord("PAUSA", xRange = 0.0f..0.15f, yRange = 0.08f..0.22f) &&
+            screen.hasWord("SAIR", xRange = 0.05f..0.20f, yRange = 0.08f..0.22f)
+        val hasPowerHud = false
+
+        return hasPauseExitHud || hasPowerHud
     }
 
     override fun decide(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction {

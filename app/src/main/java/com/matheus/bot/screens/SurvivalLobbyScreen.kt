@@ -30,6 +30,7 @@ class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
     }
 
     override fun matches(screen: ScreenSnapshot): Boolean {
+        if (screen.words.any { val n = it.normalized; n.contains("SOBREVIV") || n.contains("SUBKEY") || (n.contains("PARAR") && n.contains("RECEBER")) || n.contains("SAUDE") }) return true
         if (!isLobbyHeader(screen)) return false
         val deadTeam = isEntireTeamDead(screen)
         return if (aliveMode) !deadTeam else deadTeam
@@ -72,7 +73,7 @@ class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
                     point = NormPoint(LOBBY_CARD_X[nextSlot], LOBBY_CARD_Y),
                     label = "OPEN_LOBBY_SLOT_$nextSlot",
                     reason = "Abrir detalhes do personagem ${nextSlot + 1} para equipar",
-                    postDelayMs = 450L
+                    postDelayMs = 850L
                 )
             }
         }
