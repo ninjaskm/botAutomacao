@@ -47,8 +47,8 @@ class ScreenCaptureAnalyzer {
     }
 
     private fun isInsideBotOverlay(b: NormRect): Boolean {
-        val inLeftOverlay = b.centerX < 0.20f && b.centerY < 0.15f
-        val inRightOverlay = b.centerX > 0.83f && b.centerY < 0.21f
+        val inLeftOverlay = b.centerX < 0.22f && b.centerY < 0.15f
+        val inRightOverlay = b.centerX > 0.80f && b.centerY < 0.21f
         return inLeftOverlay || inRightOverlay
     }
 

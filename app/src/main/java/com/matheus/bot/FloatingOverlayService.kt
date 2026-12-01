@@ -133,10 +133,10 @@ class FloatingOverlayService : Service() {
         val info = TextView(this).apply {
             text = "Pronto | Play"
             setTextColor(Color.WHITE)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 8.5f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 7.2f)
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
-            maxWidth = dp(130)
+            maxWidth = dp(143)
             setPadding(0, 0, 0, dp(3))
         }
         statusText = info
@@ -209,7 +209,7 @@ class FloatingOverlayService : Service() {
         return TextView(this).apply {
             text = label
             setTextColor(Color.WHITE)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 8.5f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 7.2f)
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
             background = pillBg(bgColor)
@@ -244,7 +244,7 @@ class FloatingOverlayService : Service() {
         val header = TextView(this).apply {
             text = "BOT ▼"
             setTextColor(Color.parseColor("#93C5FD"))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 8.5f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 7.2f)
             typeface = Typeface.MONOSPACE
             setTypeface(typeface, Typeface.BOLD)
             gravity = Gravity.END or Gravity.CENTER_VERTICAL
@@ -273,7 +273,7 @@ class FloatingOverlayService : Service() {
         root.addView(body)
         debugOverlayView = root
 
-        val expandedWidth = dp(178)
+        val expandedWidth = dp(196)
         val debugParams = WindowManager.LayoutParams(
             expandedWidth,
             WindowManager.LayoutParams.WRAP_CONTENT,
@@ -310,7 +310,7 @@ class FloatingOverlayService : Service() {
         return TextView(this).apply {
             text = initial
             setTextColor(Color.parseColor(hexColor))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 7.5f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 6.4f)
             typeface = Typeface.MONOSPACE
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
