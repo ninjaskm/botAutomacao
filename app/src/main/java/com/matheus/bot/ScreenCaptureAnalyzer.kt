@@ -132,22 +132,15 @@ class ScreenCaptureAnalyzer {
                         w.bounds.centerY in 0.26f..0.40f &&
                         w.normalized.any { it in 'A'..'Z' }
                 }
-                var yellowBarHits = 0
-                for (dx in listOf(-0.04f, -0.02f, 0.0f, 0.02f, 0.04f)) {
-                    val c = samplePixel(bitmap, cx + dx, 0.398f)
-                    val r = Color.red(c)
-                    val g = Color.green(c)
-                    val b = Color.blue(c)
-                    if (r > 160 && g > 120 && b < 90) yellowBarHits++
+                var barHits = 0
+                for (dx in listOf(-0.02f, 0.0f, 0.02f, 0.04f)) {
+                    val cTop = samplePixel(bitmap, cx + dx, 0.398f)
+                    if (Color.red(cTop) > 160 && Color.green(cTop) > 120 && Color.blue(cTop) < 90) barHits++
+
+                    val cBottom = samplePixel(bitmap, cx + dx, 0.425f)
+                    if (Color.red(cBottom) > 210 && Color.green(cBottom) > 170 && Color.blue(cBottom) > 170) barHits++
                 }
-                var maxPortraitLum = 0f
-                for (dx in listOf(-0.025f, 0.0f, 0.025f)) {
-                    for (dy in listOf(0.11f, 0.16f, 0.21f)) {
-                        val lum = sampleLuminance(bitmap, cx + dx, dy)
-                        if (lum > maxPortraitLum) maxPortraitLum = lum
-                    }
-                }
-                if (hasSlotText || yellowBarHits >= 2) {
+                if (hasSlotText || barHits >= 2) {
                     TeamSlotState.ALIVE
                 } else {
                     TeamSlotState.EMPTY

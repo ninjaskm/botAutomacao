@@ -83,8 +83,8 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
         const val EQUIP_PAUSE_MS = 2000L
 
         // Coordenadas exatas sobre a palavra "CRIE" (longe do CLASSIFICAR POR)
-        val CREATE_BUTTON_CRIE_POINT = NormPoint(0.645f, 0.335f)
-        val CONFIRM_BUTTON_C_POINT = NormPoint(0.685f, 0.270f)
+        val CREATE_BUTTON_CRIE_POINT = NormPoint(0.600f, 0.335f)
+        val CONFIRM_BUTTON_C_POINT = NormPoint(0.640f, 0.270f)
     }
 
     private fun isSortMenuOpen(screen: ScreenSnapshot): Boolean =
@@ -123,7 +123,7 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
             val btn = screen.findWord("CRIE SUA EQUIPE", xRange = 0.54f..0.85f, yRange = 0.28f..0.40f)
             if (btn != null) {
                 NormPoint(
-                    x = (btn.bounds.left + 0.030f).coerceIn(0.61f, 0.66f),
+                    x = (btn.bounds.left - 0.030f).coerceIn(0.585f, 0.620f),
                     y = btn.bounds.centerY.coerceIn(0.32f, 0.35f)
                 )
             } else {
@@ -133,7 +133,7 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
             val btn = screen.findWord("CONFIRMAR", xRange = 0.62f..0.89f, yRange = 0.22f..0.33f)
             if (btn != null) {
                 NormPoint(
-                    x = (btn.bounds.left + 0.030f).coerceIn(0.66f, 0.71f),
+                    x = (btn.bounds.left - 0.030f).coerceIn(0.625f, 0.665f),
                     y = btn.bounds.centerY.coerceIn(0.25f, 0.29f)
                 )
             } else {
@@ -202,7 +202,7 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
         }
 
         val openSlots = slots.indices.filter { slots[it] == TeamSlotState.EMPTY || slots[it] == TeamSlotState.DEAD }
-        if (openSlots.isEmpty()) {
+        if (openSlots.isEmpty() || (emptyMode && screen.isConfirmButtonEnabled)) {
             return confirmAction(
                 screen,
                 slots,

@@ -28,12 +28,12 @@ class ReplacementScreen(
         val isCreate = confirmBtn.normalized.contains("CRIE")
         val targetPoint = if (isCreate) {
             NormPoint(
-                x = (confirmBtn.bounds.left + 0.025f).coerceIn(0.61f, 0.67f),
+                x = (confirmBtn.bounds.left - 0.030f).coerceIn(0.585f, 0.620f),
                 y = confirmBtn.bounds.centerY.coerceIn(0.32f, 0.36f)
             )
         } else {
             NormPoint(
-                x = (confirmBtn.bounds.left + 0.025f).coerceIn(0.66f, 0.71f),
+                x = (confirmBtn.bounds.left - 0.030f).coerceIn(0.625f, 0.665f),
                 y = confirmBtn.bounds.centerY.coerceIn(0.25f, 0.29f)
             )
         }
