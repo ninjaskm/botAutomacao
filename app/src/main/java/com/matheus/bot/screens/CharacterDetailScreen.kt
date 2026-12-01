@@ -41,7 +41,10 @@ class CharacterDetailScreen : ScreenModule {
             "SAUDE"
         ).count { keyword -> screen.hasWord(keyword) }
 
-        return (hasBottomLeftBack && detailHits >= 1) || detailHits >= 2
+        val isNewCardModal = screen.hasWord("NOVA CARTA", yRange = 0.0f..0.22f) ||
+            screen.hasWord("FECHAR", xRange = 0.30f..0.70f, yRange = 0.85f..0.98f)
+
+        return isNewCardModal || (hasBottomLeftBack && detailHits >= 1) || detailHits >= 2
     }
 
     private fun resolveGearBoxPoint(screen: ScreenSnapshot, attempt: Int): NormPoint {
@@ -64,6 +67,24 @@ class CharacterDetailScreen : ScreenModule {
     }
 
     override fun decide(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction {
+        val isNewCardModal = screen.hasWord("NOVA CARTA", yRange = 0.0f..0.22f) ||
+            screen.hasWord("FECHAR", xRange = 0.30f..0.70f, yRange = 0.85f..0.98f)
+
+        if (isNewCardModal) {
+            openAttemptsInDetail = 0
+            lastAttemptAtMs = 0L
+            val closeBtn = screen.findWord("FECHAR", xRange = 0.30f..0.70f, yRange = 0.85f..0.98f)
+            val closePoint = closeBtn?.let { NormPoint(it.bounds.centerX, it.bounds.centerY) }
+                ?: NormPoint(0.50f, 0.92f)
+
+            return ScreenAction.Tap(
+                point = closePoint,
+                label = "DETALHE_FECHAR_NOVA_CARTA",
+                reason = "Fechar modal de nova carta",
+                postDelayMs = 600L
+            )
+        }
+
         if (state.lastMenuTapLabel?.startsWith("OPEN_LOBBY_SLOT_") == true ||
             (lastAttemptAtMs > 0L && (screen.timestampMs - lastAttemptAtMs) > 4000L)
         ) {
