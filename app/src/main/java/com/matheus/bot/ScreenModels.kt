@@ -82,9 +82,16 @@ enum class TeamSlotState {
 data class RosterCardInfo(
     val index: Int,
     val centerX: Float,
+    val subName: String = "",
     val name: String,
     val fullText: String,
     val isAvailable: Boolean
+)
+
+data class GearCardInfo(
+    val index: Int,
+    val centerX: Float,
+    val name: String
 )
 
 data class ScreenSnapshot(
@@ -98,7 +105,9 @@ data class ScreenSnapshot(
     val emptySlotsCount: Int = 0,
     val teamSlots: List<TeamSlotState> = emptyList(),
     val topSlotHeroes: List<String> = emptyList(),
-    val rosterCards: List<RosterCardInfo> = emptyList()
+    val rosterCards: List<RosterCardInfo> = emptyList(),
+    val equippedTopGears: List<String> = emptyList(),
+    val gearCards: List<GearCardInfo> = emptyList()
 ) {
     val detectedMiniGame: MiniGameKind get() = miniGame.kind
 
@@ -137,6 +146,9 @@ data class BotRuntimeState(
     val lastMenuTapAtMs: Long = 0L,
     val ghostZoneSwipedThisEntry: Boolean = false,
     val needsEquipmentCheckInCycle: Boolean = true,
+    val pendingEquipmentSlots: List<Int> = listOf(0, 1, 2),
+    val activeEquipmentSlot: Int = -1,
+    val usingBackupTeam: Boolean = false,
     val equipmentVisitedInCurrentDetail: Boolean = false,
     val lastDraggedCardIndex: Int = -1,
     val sameCardDragAttempts: Int = 0,

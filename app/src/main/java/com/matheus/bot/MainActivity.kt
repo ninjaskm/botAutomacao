@@ -26,12 +26,18 @@ import com.matheus.bot.screens.SetupGuide
 
 class MainActivity : ComponentActivity() {
 
+    private data class SlotUiInputs(
+        val subName: EditText,
+        val mainName: EditText,
+        val gears: List<EditText>
+    )
+
     private lateinit var stepBadge: TextView
     private lateinit var statusLabel: TextView
     private lateinit var setupButton: Button
     private lateinit var fightTargetInput: EditText
-    private lateinit var team1Inputs: List<EditText>
-    private lateinit var team2Inputs: List<EditText>
+    private lateinit var team1SlotInputs: List<SlotUiInputs>
+    private lateinit var team2SlotInputs: List<SlotUiInputs>
     private lateinit var powerPctInput: EditText
     private lateinit var power1AfterInput: EditText
     private lateinit var useP1Check: CheckBox
@@ -51,7 +57,7 @@ class MainActivity : ComponentActivity() {
             stepBadge.text = "ATIVO"
             statusLabel.text = "Painel flutuante iniciado! Abra o jogo para rodar."
         } else {
-            statusLabel.text = "Permissão de captura de tela negada."
+            statusLabel.text = "Permissao de captura de tela negada."
         }
     }
 
@@ -106,7 +112,7 @@ class MainActivity : ComponentActivity() {
             gravity = Gravity.CENTER
         }
         val headerSub = TextView(this).apply {
-            text = "Configuração de permissões e regras de combate"
+            text = "Configuracao de permissoes e regras de combate"
             setTextColor(textSecondary)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
             gravity = Gravity.CENTER
@@ -149,52 +155,52 @@ class MainActivity : ComponentActivity() {
         matchCard.addView(
             labeledField(
                 title = "Meta de lutas por ciclo",
-                description = "Quantas lutas vencer antes de parar e coletar (0 = jogar até toda a equipe morrer).",
+                description = "Quantas lutas vencer antes de parar e coletar (0 = jogar ate toda a equipe morrer).",
                 input = fightTargetInput,
                 titleColor = textPrimary,
                 descColor = textSecondary
             )
         )
 
-        val team1Saved = BotConfig.splitSlots(saved.team1Heroes)
-        val team2Saved = BotConfig.splitSlots(saved.team2Heroes)
+        val team1Saved = BotConfig.splitSpecs(saved.team1Heroes)
+        val team2Saved = BotConfig.splitSpecs(saved.team2Heroes)
+        val team1GearsSaved = BotConfig.splitGearSlots(saved.team1Gears)
+        val team2GearsSaved = BotConfig.splitGearSlots(saved.team2Gears)
 
         matchCard.addView(sectionTitle("Equipe 1 (time inicial)", textPrimary))
-        team1Inputs = List(3) { i ->
-            createTextInput(team1Saved[i], bgInput, textPrimary).also { input ->
-                matchCard.addView(
-                    labeledField(
-                        title = "Personagem ${i + 1} (slot ${i + 1})",
-                        description = if (i == 0) {
-                            "Entra no slot ${i + 1}. Ex.: BATMAN NINJA, CACADOR DE MARTE, =BATMAN (sem variante). Vazio = não preencher."
-                        } else {
-                            "Entra no slot ${i + 1}."
-                        },
-                        input = input,
-                        titleColor = textPrimary,
-                        descColor = textSecondary
-                    )
-                )
-            }
+        team1SlotInputs = List(3) { i ->
+            createSlotFullInput(
+                container = matchCard,
+                slotNumber = i + 1,
+                spec = team1Saved[i],
+                gears = team1GearsSaved[i],
+                helper = if (i == 0) {
+                    "Subnome = linha de cima (ex: CONTENCAO). Deixe vazio se nao tiver variante. Abaixo, os 3 equipamentos."
+                } else {
+                    "Entra no slot ${i + 1} e seus 3 equipamentos."
+                },
+                bgInput = bgInput,
+                textPrimary = textPrimary,
+                textSecondary = textSecondary
+            )
         }
 
         matchCard.addView(sectionTitle("Equipe 2 (reserva)", textPrimary))
-        team2Inputs = List(3) { i ->
-            createTextInput(team2Saved[i], bgInput, textPrimary).also { input ->
-                matchCard.addView(
-                    labeledField(
-                        title = "Personagem ${i + 1} (slot ${i + 1})",
-                        description = if (i == 0) {
-                            "Substitui o slot ${i + 1} quando o personagem morrer. Só slots mortos são trocados; vivos ficam."
-                        } else {
-                            "Substitui o slot ${i + 1} quando morrer."
-                        },
-                        input = input,
-                        titleColor = textPrimary,
-                        descColor = textSecondary
-                    )
-                )
-            }
+        team2SlotInputs = List(3) { i ->
+            createSlotFullInput(
+                container = matchCard,
+                slotNumber = i + 1,
+                spec = team2Saved[i],
+                gears = team2GearsSaved[i],
+                helper = if (i == 0) {
+                    "Substitui o slot ${i + 1} quando morrer e equipa os 3 itens abaixo."
+                } else {
+                    "Substitui o slot ${i + 1} quando morrer e seus 3 equipamentos."
+                },
+                bgInput = bgInput,
+                textPrimary = textPrimary,
+                textSecondary = textSecondary
+            )
         }
         contentColumn.addView(matchCard)
 
@@ -204,8 +210,8 @@ class MainActivity : ComponentActivity() {
         powerPctInput = createNumberInput(saved.powerPct, bgInput, textPrimary)
         combatCard.addView(
             labeledField(
-                title = "Brilho mínimo da barra de poder (1 a 100%)",
-                description = "Nível de brilho para detectar quando o especial está pronto para uso (padrão: 55).",
+                title = "Brilho minimo da barra de poder (1 a 100%)",
+                description = "Nivel de brilho para detectar quando o especial esta pronto para uso (padrao: 55).",
                 input = powerPctInput,
                 titleColor = textPrimary,
                 descColor = textSecondary
@@ -216,7 +222,7 @@ class MainActivity : ComponentActivity() {
         combatCard.addView(
             labeledField(
                 title = "Atraso para liberar o Poder 1 (segundos)",
-                description = "Tempo de espera no início da luta antes de usar o Especial 1 (0 = usar assim que carregar).",
+                description = "Tempo de espera no inicio da luta antes de usar o Especial 1 (0 = usar assim que carregar).",
                 input = power1AfterInput,
                 titleColor = textPrimary,
                 descColor = textSecondary
@@ -226,7 +232,7 @@ class MainActivity : ComponentActivity() {
         useP1Check = styledCheckBox("Usar Poder 1 (Especial 1)", saved.usePower1, textPrimary)
         useP2Check = styledCheckBox("Usar Poder 2 (Especial 2)", saved.usePower2, textPrimary)
         useP3Check = styledCheckBox("Usar Poder 3 (Super)", saved.usePower3, textPrimary)
-        barGameCheck = styledCheckBox("Ativar minigame de barra (Toque Rápido)", saved.barGame, textPrimary)
+        barGameCheck = styledCheckBox("Ativar minigame de barra (Toque Rapido)", saved.barGame, textPrimary)
 
         combatCard.addView(useP1Check)
         combatCard.addView(useP2Check)
@@ -235,7 +241,7 @@ class MainActivity : ComponentActivity() {
         contentColumn.addView(combatCard)
 
         val saveBtn = Button(this).apply {
-            text = "Salvar Configurações"
+            text = "Salvar Configuracoes"
             setTextColor(Color.WHITE)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
             typeface = Typeface.DEFAULT_BOLD
@@ -247,10 +253,17 @@ class MainActivity : ComponentActivity() {
                 LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { topMargin = dp(6) }
             setOnClickListener {
+                val t1Specs = team1SlotInputs.map { SlotHeroSpec(it.subName.text.toString(), it.mainName.text.toString()) }
+                val t2Specs = team2SlotInputs.map { SlotHeroSpec(it.subName.text.toString(), it.mainName.text.toString()) }
+                val t1Gears = team1SlotInputs.map { slot -> slot.gears.map { it.text.toString() } }
+                val t2Gears = team2SlotInputs.map { slot -> slot.gears.map { it.text.toString() } }
+
                 val updated = ConfigStore.load(this@MainActivity).copy(
                     fightTarget = fightTargetInput.text.toString().toIntOrNull() ?: 0,
-                    team1Heroes = team1Inputs.joinToString("|") { it.text.toString().replace("|", " ").trim() },
-                    team2Heroes = team2Inputs.joinToString("|") { it.text.toString().replace("|", " ").trim() },
+                    team1Heroes = BotConfig.encodeSpecs(t1Specs),
+                    team2Heroes = BotConfig.encodeSpecs(t2Specs),
+                    team1Gears = BotConfig.encodeGearSlots(t1Gears),
+                    team2Gears = BotConfig.encodeGearSlots(t2Gears),
                     powerPct = powerPctInput.text.toString().toIntOrNull() ?: 55,
                     power1AfterSec = power1AfterInput.text.toString().toIntOrNull() ?: 0,
                     usePower1 = useP1Check.isChecked,
@@ -260,11 +273,23 @@ class MainActivity : ComponentActivity() {
                 ).validated()
                 ConfigStore.save(this@MainActivity, updated)
                 fightTargetInput.setText(updated.fightTarget.toString())
-                BotConfig.splitSlots(updated.team1Heroes).forEachIndexed { i, s -> team1Inputs[i].setText(s) }
-                BotConfig.splitSlots(updated.team2Heroes).forEachIndexed { i, s -> team2Inputs[i].setText(s) }
+                BotConfig.splitSpecs(updated.team1Heroes).forEachIndexed { i, s ->
+                    team1SlotInputs[i].subName.setText(s.subName)
+                    team1SlotInputs[i].mainName.setText(s.mainName)
+                }
+                BotConfig.splitSpecs(updated.team2Heroes).forEachIndexed { i, s ->
+                    team2SlotInputs[i].subName.setText(s.subName)
+                    team2SlotInputs[i].mainName.setText(s.mainName)
+                }
+                BotConfig.splitGearSlots(updated.team1Gears).forEachIndexed { i, gList ->
+                    gList.forEachIndexed { g, valText -> team1SlotInputs[i].gears[g].setText(valText) }
+                }
+                BotConfig.splitGearSlots(updated.team2Gears).forEachIndexed { i, gList ->
+                    gList.forEachIndexed { g, valText -> team2SlotInputs[i].gears[g].setText(valText) }
+                }
                 powerPctInput.setText(updated.powerPct.toString())
                 power1AfterInput.setText(updated.power1AfterSec.toString())
-                Toast.makeText(this@MainActivity, "Configurações salvas!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, "Configuracoes salvas!", Toast.LENGTH_SHORT).show()
             }
         }
         contentColumn.addView(saveBtn)
@@ -272,6 +297,64 @@ class MainActivity : ComponentActivity() {
         outerContainer.addView(contentColumn)
         scroll.addView(outerContainer)
         setContentView(scroll)
+    }
+
+    private fun createSlotFullInput(
+        container: LinearLayout,
+        slotNumber: Int,
+        spec: SlotHeroSpec,
+        gears: List<String>,
+        helper: String,
+        bgInput: Int,
+        textPrimary: Int,
+        textSecondary: Int
+    ): SlotUiInputs {
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, dp(4), 0, dp(14))
+        }
+        val titleTv = TextView(this).apply {
+            text = "Personagem $slotNumber (slot $slotNumber)"
+            setTextColor(textPrimary)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            typeface = Typeface.DEFAULT_BOLD
+        }
+        val descTv = TextView(this).apply {
+            text = helper
+            setTextColor(textSecondary)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            setPadding(0, dp(2), 0, dp(6))
+        }
+        val subInput = createTextInput(spec.subName, "Subnome / variante (ex: NOITE MAIS DENSA)", bgInput, textSecondary, textPrimary)
+        val mainInput = createTextInput(spec.mainName, "Nome principal (ex: CACADOR DE MARTE)", bgInput, textSecondary, textPrimary).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = dp(6) }
+        }
+        box.addView(titleTv)
+        box.addView(descTv)
+        box.addView(subInput)
+        box.addView(mainInput)
+
+        val gearInputs = List(3) { gIdx ->
+            createTextInput(
+                value = gears.getOrNull(gIdx).orEmpty(),
+                hintText = "Equipamento ${gIdx + 1} (ex: BASTOES DE ESCRIMA)",
+                bgColor = bgInput,
+                hintColor = textSecondary,
+                textColor = textPrimary
+            ).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = dp(5) }
+                box.addView(this)
+            }
+        }
+
+        container.addView(box)
+        return SlotUiInputs(subName = subInput, mainName = mainInput, gears = gearInputs)
     }
 
     override fun onResume() {
@@ -302,7 +385,7 @@ class MainActivity : ComponentActivity() {
             MissingPermissionStep.OVERLAY -> {
                 stepBadge.text = "ETAPA 1 DE 3"
                 statusLabel.text = "Permita que o bot desenhe o painel flutuante por cima do jogo."
-                setupButton.text = "1. Conceder Sobreposição"
+                setupButton.text = "1. Conceder Sobreposicao"
             }
             MissingPermissionStep.ACCESSIBILITY -> {
                 stepBadge.text = "ETAPA 2 DE 3"
@@ -312,7 +395,7 @@ class MainActivity : ComponentActivity() {
             MissingPermissionStep.SCREEN_CAPTURE,
             MissingPermissionStep.ALL_READY -> {
                 stepBadge.text = "PRONTO PARA INICIAR"
-                statusLabel.text = "Permissões liberadas. Inicie a captura de tela cheia para abrir o painel."
+                statusLabel.text = "Permissoes liberadas. Inicie a captura de tela cheia para abrir o painel."
                 setupButton.text = "Iniciar Painel Flutuante"
             }
         }
@@ -355,16 +438,13 @@ class MainActivity : ComponentActivity() {
         }
 
         val candidates = listOf(
-            // 1. Intent padrão do Android 12+ para detalhes do serviço
             Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS").apply {
                 putExtra(Intent.EXTRA_COMPONENT_NAME, componentName)
             },
-            // 2. Mesma action forçando o pacote Settings do sistema
             Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS").apply {
                 setPackage("com.android.settings")
                 putExtra(Intent.EXTRA_COMPONENT_NAME, componentName)
             },
-            // 3. Activity direta de detalhes do serviço (AOSP / HyperOS)
             Intent().apply {
                 component = ComponentName(
                     "com.android.settings",
@@ -372,7 +452,6 @@ class MainActivity : ComponentActivity() {
                 )
                 putExtra(Intent.EXTRA_COMPONENT_NAME, componentName)
             },
-            // 4. Fragmento direto da chave "Usar Bot Sobrevivente"
             Intent().apply {
                 component = ComponentName("com.android.settings", "com.android.settings.SubSettings")
                 putExtra(
@@ -382,7 +461,6 @@ class MainActivity : ComponentActivity() {
                 putExtra(":settings:show_fragment_args", fragmentArgs)
                 putExtra(":settings:fragment_args_key", flattened)
             },
-            // 5. Fallback: menu geral de Acessibilidade com destaque no serviço
             Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
                 putExtra(":settings:fragment_args_key", flattened)
                 putExtra(":settings:show_fragment_args", Bundle().apply {
@@ -396,7 +474,6 @@ class MainActivity : ComponentActivity() {
                 startActivity(intent)
                 return
             } catch (_: Exception) {
-                // Tenta o próximo alvo suportado pela ROM
             }
         }
     }
@@ -463,9 +540,17 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun createTextInput(value: String, bgColor: Int, textColor: Int): EditText {
+    private fun createTextInput(
+        value: String,
+        hintText: String,
+        bgColor: Int,
+        hintColor: Int,
+        textColor: Int
+    ): EditText {
         return EditText(this).apply {
             setText(value)
+            hint = hintText
+            setHintTextColor(hintColor)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
             setTextColor(textColor)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)

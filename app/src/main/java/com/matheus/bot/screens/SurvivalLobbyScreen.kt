@@ -1,9 +1,15 @@
-﻿package com.matheus.bot.screens
+package com.matheus.bot.screens
 
 import com.matheus.bot.*
 
 class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
     override val id: Sc = if (aliveMode) Sc.LOBBY_VIVO else Sc.LOBBY_MORTO
+
+    companion object {
+        // Coordenadas calibradas pelo print jogar_time1_vivo.jpg
+        val LOBBY_CARD_X = listOf(0.130f, 0.285f, 0.440f)
+        const val LOBBY_CARD_Y = 0.480f
+    }
 
     private fun isLobbyHeader(screen: ScreenSnapshot): Boolean {
         return screen.hasWord("SOBREVIVENTE", yRange = 0.0f..0.15f) ||
@@ -48,6 +54,27 @@ class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
             val point = teamBtn?.let { NormPoint(it.bounds.centerX, it.bounds.centerY) }
                 ?: NormPoint(0.41f, 0.84f)
             return ScreenAction.Tap(point, label = "EQUIPE", reason = "Abrir equipe para substituir time nocauteado")
+        }
+
+        // Antes de lutar, entra nos detalhes de cada personagem vivo pendente para equipar itens
+        if (aliveMode && state.needsEquipmentCheckInCycle && state.pendingEquipmentSlots.isNotEmpty()) {
+            if ((screen.timestampMs - state.lastMenuTapAtMs) < 750L &&
+                state.lastMenuTapLabel?.startsWith("OPEN_LOBBY_SLOT_") == true
+            ) {
+                return ScreenAction.Wait("Aguardando abrir detalhes do personagem", delayMs = 250L)
+            }
+
+            val nextSlot = state.pendingEquipmentSlots.firstOrNull { slotIdx ->
+                screen.teamSlots.getOrNull(slotIdx) != TeamSlotState.DEAD
+            }
+            if (nextSlot != null) {
+                return ScreenAction.Tap(
+                    point = NormPoint(LOBBY_CARD_X[nextSlot], LOBBY_CARD_Y),
+                    label = "OPEN_LOBBY_SLOT_$nextSlot",
+                    reason = "Abrir detalhes do personagem ${nextSlot + 1} para equipar",
+                    postDelayMs = 450L
+                )
+            }
         }
 
         val fightBtn = findFightButton(screen)

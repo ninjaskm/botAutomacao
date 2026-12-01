@@ -10,11 +10,14 @@ class Brain(
         state = BotRuntimeState(
             idleMarkAtMs = nowMs,
             needsEquipmentCheckInCycle = true,
+            pendingEquipmentSlots = listOf(0, 1, 2),
+            activeEquipmentSlot = -1,
+            usingBackupTeam = false,
             equipmentVisitedInCurrentDetail = false,
             lastDraggedCardIndex = -1,
             sameCardDragAttempts = 0,
             rosterSkipOffset = 0,
-            statusMessage = "Em execução"
+            statusMessage = "Em execucao"
         )
     }
 
@@ -48,7 +51,7 @@ class Brain(
             )
             return ScreenAction.Stop(
                 uiMessage = FlowPolicy.CYCLE_FINISHED_MESSAGE,
-                reason = "Ciclo encerrado após coleta de recompensas"
+                reason = "Ciclo encerrado apos coleta de recompensas"
             )
         }
 
@@ -78,7 +81,8 @@ class Brain(
             state = state.copy(
                 combatStartedAtMs = started,
                 lastCombatSeenAtMs = seenAt,
-                needsEquipmentCheckInCycle = false
+                needsEquipmentCheckInCycle = false,
+                pendingEquipmentSlots = emptyList()
             )
         } else if (state.combatStartedAtMs != 0L || state.lastCombatSeenAtMs != 0L) {
             state = state.copy(
@@ -104,21 +108,40 @@ class Brain(
                 var nextStopRequested = state.stopRequestedAfterCollect
                 var nextBackup = state.hasBackupTeamAvailable
                 var nextNeedsEquip = state.needsEquipmentCheckInCycle
+                var nextPendingSlots = state.pendingEquipmentSlots
+                var nextActiveEquipSlot = state.activeEquipmentSlot
+                var nextUsingBackup = state.usingBackupTeam
                 var nextEquipVisited = state.equipmentVisitedInCurrentDetail
 
+                if (action.label.startsWith("OPEN_LOBBY_SLOT_")) {
+                    val slotIdx = action.label.removePrefix("OPEN_LOBBY_SLOT_").toIntOrNull()
+                    if (slotIdx != null) {
+                        nextPendingSlots = nextPendingSlots.filterNot { it == slotIdx }
+                        nextActiveEquipSlot = slotIdx
+                        nextNeedsEquip = true
+                        nextEquipVisited = false
+                    }
+                }
                 if (action.label == "LUTAR" || action.label == "BATALHA_LUTAR") {
                     if (screenId == Sc.LOBBY_VIVO) {
                         nextFights += 1
                     }
                     nextNeedsEquip = false
+                    nextPendingSlots = emptyList()
                 }
                 if (action.label == "PARAR_E_RECEBER") {
                     nextStopRequested = true
                     nextNeedsEquip = false
+                    nextPendingSlots = emptyList()
                 }
                 if (action.label == "CONFIRMAR_EQUIPE") {
                     nextBackup = false
+                    if (screenId == Sc.SUBSTITUICOES) {
+                        nextUsingBackup = true
+                    }
                     nextNeedsEquip = true
+                    nextPendingSlots = listOf(0, 1, 2)
+                    nextActiveEquipSlot = -1
                     nextEquipVisited = false
                 }
                 if (action.label == "OPEN_EQUIPAMENTO") {
@@ -130,6 +153,9 @@ class Brain(
                     stopRequestedAfterCollect = nextStopRequested,
                     hasBackupTeamAvailable = nextBackup,
                     needsEquipmentCheckInCycle = nextNeedsEquip,
+                    pendingEquipmentSlots = nextPendingSlots,
+                    activeEquipmentSlot = nextActiveEquipSlot,
+                    usingBackupTeam = nextUsingBackup,
                     equipmentVisitedInCurrentDetail = nextEquipVisited,
                     lastGestureAtMs = nowMs,
                     lastMenuTapLabel = action.label,

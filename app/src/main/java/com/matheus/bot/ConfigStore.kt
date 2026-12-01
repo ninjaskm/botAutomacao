@@ -23,6 +23,8 @@ object ConfigStore {
             .putBoolean("barGame", v.barGame)
             .putString("team1Heroes", v.team1Heroes)
             .putString("team2Heroes", v.team2Heroes)
+            .putString("team1Gears", v.team1Gears)
+            .putString("team2Gears", v.team2Gears)
             .apply()
     }
 
@@ -38,12 +40,14 @@ object ConfigStore {
             comboSwipesPerCycle = p.getInt("comboSwipesPerCycle", 8),
             comboSwipeDurationMs = p.getInt("comboSwipeDurationMs", 180),
             comboSwipeIntervalMs = p.getInt("comboSwipeIntervalMs", 250),
-            comboCycleMs = p.getInt("comboCycleMs", 1800),
+            comboCycleMs = p.getInt("comboCycleMs", 1700),
             phaseSec = p.getInt("phaseSec", 25),
             equipmentPhaseSec = p.getInt("equipmentPhaseSec", 30),
             barGame = p.getBoolean("barGame", true),
             team1Heroes = p.getString("team1Heroes", null) ?: BotConfig().team1Heroes,
-            team2Heroes = p.getString("team2Heroes", null) ?: BotConfig().team2Heroes
+            team2Heroes = p.getString("team2Heroes", null) ?: BotConfig().team2Heroes,
+            team1Gears = p.getString("team1Gears", null) ?: BotConfig.DEFAULT_TEAM_GEARS,
+            team2Gears = p.getString("team2Gears", null) ?: BotConfig.DEFAULT_TEAM_GEARS
         ).validated()
     }
 }

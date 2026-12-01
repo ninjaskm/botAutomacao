@@ -26,6 +26,8 @@ class ScreenCaptureAnalyzer {
         val teamSlots = inspectTopTeamSlots(bitmap, words)
         val topSlotHeroes = inspectTopSlotHeroes(words)
         val rosterCards = inspectBottomRosterCards(bitmap, words)
+        val equippedTopGears = inspectTopEquippedGears(words)
+        val gearCards = inspectBottomGearCards(words)
 
         return ScreenSnapshot(
             timestampMs = timestampMs,
@@ -38,7 +40,9 @@ class ScreenCaptureAnalyzer {
             emptySlotsCount = emptySlots,
             teamSlots = teamSlots,
             topSlotHeroes = topSlotHeroes,
-            rosterCards = rosterCards
+            rosterCards = rosterCards,
+            equippedTopGears = equippedTopGears,
+            gearCards = gearCards
         )
     }
 
@@ -106,93 +110,60 @@ class ScreenCaptureAnalyzer {
      * - ALIVE: carta ativa viva
      */
     private fun inspectTopTeamSlots(bitmap: Bitmap, words: List<OcrWord>): List<TeamSlotState> {
-        val slotCentersX = listOf(0.10f, 0.27f, 0.45f)
-        val sampleOffsetsX = listOf(-0.035f, 0f, 0.035f)
-        val sampleYs = listOf(0.08f, 0.15f, 0.22f, 0.29f)
-
+        // Os 3 slots superiores ficam em x = 0.115, 0.280, 0.445 (y = 0.04..0.41)
+        val slotCentersX = listOf(0.115f, 0.280f, 0.445f)
         return slotCentersX.map { cx ->
-            var sumLum = 0f
-            var maxLum = 0f
-            var sumSat = 0f
-            var count = 0
-
-            for (dx in sampleOffsetsX) {
-                for (sy in sampleYs) {
-                    val c = samplePixel(bitmap, cx + dx, sy)
-                    val lum = (0.299f * Color.red(c) + 0.587f * Color.green(c) + 0.114f * Color.blue(c)) / 255f
-                    val sat = pixelSaturation(c)
-                    sumLum += lum
-                    if (lum > maxLum) maxLum = lum
-                    sumSat += sat
-                    count++
-                }
-            }
-
-            val avgLum = sumLum / count
-            val avgSat = sumSat / count
-
-            // Varredura fina do X vermelho e da caveira branca de personagem nocauteado
-            var redXCount = 0
-            var whiteSkullCount = 0
-            for (ix in 0 until 13) {
-                val fx = (cx - 0.06f) + (0.12f * ix / 12f)
-                for (iy in 0 until 15) {
-                    val fy = 0.05f + (0.27f * iy / 14f)
-                    val c = samplePixel(bitmap, fx, fy)
+            var redXHits = 0
+            for (dx in listOf(-0.025f, 0.0f, 0.025f)) {
+                for (dy in listOf(0.16f, 0.20f, 0.24f)) {
+                    val c = samplePixel(bitmap, cx + dx, dy)
                     val r = Color.red(c)
                     val g = Color.green(c)
                     val b = Color.blue(c)
-                    if (r > 115 && r > g * 1.65f && r > b * 1.65f) {
-                        redXCount++
-                    }
-                    if (r > 215 && g > 215 && b > 215) {
-                        whiteSkullCount++
-                    }
+                    if (r > 145 && r > g + 75 && r > b + 75) redXHits++
                 }
             }
-
-            val hasDeadWord = words.any { w ->
-                w.bounds.centerX in (cx - 0.08f)..(cx + 0.08f) &&
-                    w.bounds.centerY in 0.02f..0.36f &&
-                    (w.normalized.contains("NOCAUT") || w.normalized.contains("DERROT"))
-            }
-
-            val hasDeadOverlay = redXCount >= 22 && whiteSkullCount >= 3
-
-            val hasHeroText = words.any { w ->
-                w.bounds.centerX in (cx - 0.075f)..(cx + 0.075f) &&
-                    w.bounds.centerY in 0.16f..0.38f &&
-                    !w.normalized.endsWith("K") &&
-                    w.normalized.any { it.isLetter() }
-            }
-
-            // Verifica se ha borda superior colorida de carta encaixada (ouro/prata/bronze/vermelho vivo)
-            var topCardEdgeHits = 0
-            for (dx in listOf(-0.04f, -0.02f, 0f, 0.02f, 0.04f)) {
-                val c = samplePixel(bitmap, cx + dx, 0.055f)
-                val sat = pixelSaturation(c)
-                val lum = (0.299f * Color.red(c) + 0.587f * Color.green(c) + 0.114f * Color.blue(c)) / 255f
-                if (sat > 0.25f || lum > 0.42f) topCardEdgeHits++
-            }
-
-            when {
-                hasDeadWord || hasDeadOverlay || (avgLum < 0.27f && avgSat < 0.17f && redXCount >= 10) -> TeamSlotState.DEAD
-                !hasHeroText && topCardEdgeHits < 2 -> TeamSlotState.EMPTY
-                else -> TeamSlotState.ALIVE
+            if (redXHits >= 4) {
+                TeamSlotState.DEAD
+            } else {
+                // Verifica se existe nome/texto da carta ou barra amarela de energia no slot
+                val hasSlotText = words.any { w ->
+                    kotlin.math.abs(w.bounds.centerX - cx) <= 0.072f &&
+                        w.bounds.centerY in 0.26f..0.40f &&
+                        w.normalized.any { it in 'A'..'Z' }
+                }
+                var yellowBarHits = 0
+                for (dx in listOf(-0.04f, -0.02f, 0.0f, 0.02f, 0.04f)) {
+                    val c = samplePixel(bitmap, cx + dx, 0.398f)
+                    val r = Color.red(c)
+                    val g = Color.green(c)
+                    val b = Color.blue(c)
+                    if (r > 160 && g > 120 && b < 90) yellowBarHits++
+                }
+                var maxPortraitLum = 0f
+                for (dx in listOf(-0.025f, 0.0f, 0.025f)) {
+                    for (dy in listOf(0.11f, 0.16f, 0.21f)) {
+                        val lum = sampleLuminance(bitmap, cx + dx, dy)
+                        if (lum > maxPortraitLum) maxPortraitLum = lum
+                    }
+                }
+                if (hasSlotText || yellowBarHits >= 2 || maxPortraitLum > 0.24f) {
+                    TeamSlotState.ALIVE
+                } else {
+                    TeamSlotState.EMPTY
+                }
             }
         }
     }
 
     private fun inspectTopSlotHeroes(words: List<OcrWord>): List<String> {
-        val slotCentersX = listOf(0.10f, 0.27f, 0.45f)
+        val slotCentersX = listOf(0.115f, 0.280f, 0.445f)
         return slotCentersX.map { cx ->
             words.filter { w ->
-                w.bounds.centerX in (cx - 0.075f)..(cx + 0.075f) &&
-                    w.bounds.centerY in 0.16f..0.38f &&
-                    !w.normalized.endsWith("K") &&
-                    w.normalized.any { it.isLetter() }
+                kotlin.math.abs(w.bounds.centerX - cx) <= 0.075f &&
+                    w.bounds.centerY in 0.25f..0.38f
             }
-                .sortedBy { it.bounds.centerY }
+                .sortedWith(compareBy({ it.bounds.centerY }, { it.bounds.centerX }))
                 .joinToString(" ") { it.normalized }
         }
     }
@@ -276,11 +247,26 @@ class ScreenCaptureAnalyzer {
             }
             val isKnockedOutCard = whiteTombHits >= 4
 
+            // Ignora linhas de atributos (ex: "9.022 23K 141", "35K 87K 209") e nivel/promocao
+            val nameLines = lines.filter { line ->
+                val txt = line.normalized
+                val letters = txt.count { it in 'A'..'Z' }
+                val digits = txt.count { it in '0'..'9' }
+                letters >= 3 && letters > digits
+            }
+            val mainLine = nameLines.lastOrNull()?.normalized.orEmpty()
+            val subLine = if (nameLines.size >= 2) {
+                nameLines.dropLast(1).joinToString(" ") { it.normalized }
+            } else {
+                ""
+            }
+
             RosterCardInfo(
                 index = idx,
                 centerX = cx,
-                name = lines.last().rawText.trim(),
-                fullText = lines.joinToString(" ") { it.normalized },
+                subName = subLine,
+                name = mainLine,
+                fullText = listOf(subLine, mainLine).filter { it.isNotBlank() }.joinToString(" "),
                 isAvailable = !isKnockedOutCard && (hasYellowEnergyBar || avgPortraitLum > 0.22f)
             )
         }.sortedBy { it.centerX }
@@ -319,32 +305,82 @@ class ScreenCaptureAnalyzer {
         fun has(vararg keys: String): Boolean {
             val targets = keys.map { OcrWord.normalizeText(it) }
             return words.any { w ->
-                w.bounds.centerY in 0.15f..0.40f && targets.any { t -> w.normalized.contains(t) }
+                w.bounds.centerY in 0.14f..0.40f && targets.any { t -> w.normalized.contains(t) }
             }
         }
 
-        if (has("PASSE O DEDO")) {
+        if (has("PASSE O DEDO", "DEDO RAPIDO")) {
+            val dir = detectArrowDirection(bitmap)
             return MiniGameHint(
                 kind = MiniGameKind.ARROW,
-                targetPoint = NormPoint(0.565f, 0.50f),
-                arrowDirection = SwipeDirection.DOWN
+                targetPoint = NormPoint(0.585f, 0.50f),
+                arrowDirection = dir
             )
         }
-        if (has("ARREMESSAR")) {
+
+        if (has("ARREMESSAR", "PARA ARREMESSAR")) {
             return MiniGameHint(
                 kind = MiniGameKind.PING_PONG,
-                targetPoint = NormPoint(0.565f, 0.51f)
+                targetPoint = NormPoint(0.585f, 0.50f)
             )
         }
+
         if (has("TOQUE RAPIDO")) {
-            val topBarLum = sampleLuminance(bitmap, 0.565f, 0.28f)
-            return if (topBarLum > 0.55f && config.validated().barGame) {
-                MiniGameHint(kind = MiniGameKind.BAR, targetPoint = NormPoint(0.565f, 0.62f))
+            val isVerticalBar = hasVerticalBarTrack(bitmap)
+            return if (isVerticalBar && config.validated().barGame) {
+                MiniGameHint(kind = MiniGameKind.BAR, targetPoint = NormPoint(0.585f, 0.655f))
             } else {
-                MiniGameHint(kind = MiniGameKind.TAP_CIRCLE, targetPoint = NormPoint(0.605f, 0.49f))
+                MiniGameHint(kind = MiniGameKind.TAP_CIRCLE, targetPoint = NormPoint(0.625f, 0.490f))
             }
         }
+
         return MiniGameHint(MiniGameKind.NONE)
+    }
+
+    private fun hasVerticalBarTrack(bitmap: Bitmap): Boolean {
+        // Verifica a borda branca superior da barra (x = 0.572..0.598, y = 0.242..0.262)
+        // e as bordas laterais do trilho vertical (x ~ 0.571 e 0.599 em y = 0.34, 0.42, 0.50)
+        var topBorderHits = 0
+        for (i in 0..6) {
+            val x = 0.572f + (0.026f * i / 6f)
+            val maxTopLum = maxOf(
+                sampleLuminance(bitmap, x, 0.246f),
+                sampleLuminance(bitmap, x, 0.252f),
+                sampleLuminance(bitmap, x, 0.258f)
+            )
+            if (maxTopLum > 0.68f) topBorderHits++
+        }
+
+        var sideBorderHits = 0
+        for (y in listOf(0.34f, 0.42f, 0.50f)) {
+            val leftEdge = maxOf(sampleLuminance(bitmap, 0.569f, y), sampleLuminance(bitmap, 0.573f, y))
+            val rightEdge = maxOf(sampleLuminance(bitmap, 0.597f, y), sampleLuminance(bitmap, 0.601f, y))
+            if (leftEdge > 0.62f && rightEdge > 0.62f) sideBorderHits++
+        }
+
+        return topBorderHits >= 4 || sideBorderHits >= 2
+    }
+
+    private fun detectArrowDirection(bitmap: Bitmap): SwipeDirection {
+        fun blueWhiteEnergy(nx: Float, ny: Float): Float {
+            val c = samplePixel(bitmap, nx, ny)
+            val r = Color.red(c) / 255f
+            val g = Color.green(c) / 255f
+            val b = Color.blue(c) / 255f
+            return (b * 0.6f) + (g * 0.25f) + (r * 0.15f)
+        }
+        val downScore = blueWhiteEnergy(0.585f, 0.70f) + blueWhiteEnergy(0.585f, 0.64f)
+        val upScore = blueWhiteEnergy(0.585f, 0.27f) + blueWhiteEnergy(0.585f, 0.33f)
+        val leftScore = blueWhiteEnergy(0.44f, 0.50f) + blueWhiteEnergy(0.50f, 0.50f)
+        val rightScore = blueWhiteEnergy(0.73f, 0.50f) + blueWhiteEnergy(0.67f, 0.50f)
+
+        val best = maxOf(downScore, upScore, leftScore, rightScore)
+        return when (best) {
+            upScore -> SwipeDirection.UP
+            leftScore -> SwipeDirection.LEFT
+            rightScore -> SwipeDirection.RIGHT
+            else -> SwipeDirection.DOWN
+        }
     }
 
     private fun detectJokerLastLaugh(bitmap: Bitmap, words: List<OcrWord>): Boolean {
@@ -453,22 +489,67 @@ class ScreenCaptureAnalyzer {
      * ou CRIE SUA EQUIPE (y=0.340, x=0.62..0.78).
      */
     private fun detectConfirmButtonEnabled(bitmap: Bitmap): Boolean {
-        val substAvgLum = listOf(0.685f, 0.745f, 0.805f)
-            .map { x -> sampleLuminance(bitmap, x, 0.270f) }
-            .average()
-            .toFloat()
-
-        val createAvgLum = listOf(0.620f, 0.680f, 0.740f)
-            .map { x -> sampleLuminance(bitmap, x, 0.340f) }
-            .average()
-            .toFloat()
-
-        return substAvgLum > 0.56f || createAvgLum > 0.56f
+        // Quando habilitado, o botao CRIE SUA EQUIPE / CONFIRMAR fica branco brilhante
+        // Amostra pontos dentro do botao evitando o texto escuro no meio (x = 0.56..0.82, y = 0.25..0.37)
+        var brightHits = 0
+        val sampleXs = listOf(0.57f, 0.60f, 0.78f, 0.81f)
+        val sampleYs = listOf(0.25f, 0.28f, 0.32f, 0.36f)
+        for (nx in sampleXs) {
+            for (ny in sampleYs) {
+                val c = samplePixel(bitmap, nx, ny)
+                val r = Color.red(c)
+                val g = Color.green(c)
+                val b = Color.blue(c)
+                if (r > 195 && g > 195 && b > 195) brightHits++
+            }
+        }
+        return brightHits >= 3
     }
 
     private fun countEmptyEquipmentSlots(bitmap: Bitmap): Int {
-        val slotXs = listOf(0.33f, 0.49f, 0.65f)
-        return slotXs.count { x -> sampleLuminance(bitmap, x, 0.32f) < 0.14f }
+        // Coordenadas calibradas por apocalipce_contencao_equipamentos.jpg:
+        // Os 3 slots superiores ficam em x = 0.330, 0.495, 0.660 e as estrelas do item em y = 0.220
+        val slotCentersX = listOf(0.330f, 0.495f, 0.660f)
+        var emptyCount = 0
+        for (cx in slotCentersX) {
+            var goldStarHits = 0
+            for (dx in listOf(-0.030f, -0.015f, 0.0f, 0.015f, 0.030f)) {
+                val c = samplePixel(bitmap, cx + dx, 0.220f)
+                val r = Color.red(c)
+                val g = Color.green(c)
+                val b = Color.blue(c)
+                // Estrela dourada/amarela: R e G altos e bem maiores que B
+                if (r > 130 && g > 100 && (r - b) > 55 && (g - b) > 35) {
+                    goldStarHits++
+                }
+            }
+            if (goldStarHits == 0) emptyCount++
+        }
+        return emptyCount
+    }
+
+    private fun inspectTopEquippedGears(words: List<OcrWord>): List<String> {
+        val slotCentersX = listOf(0.330f, 0.495f, 0.660f)
+        return slotCentersX.map { cx ->
+            words.filter { w ->
+                kotlin.math.abs(w.bounds.centerX - cx) <= 0.075f &&
+                    w.bounds.centerY in 0.34f..0.44f
+            }
+                .sortedWith(compareBy({ it.bounds.centerY }, { it.bounds.centerX }))
+                .joinToString(" ") { it.normalized }
+        }
+    }
+
+    private fun inspectBottomGearCards(words: List<OcrWord>): List<GearCardInfo> {
+        val gearCentersX = listOf(0.115f, 0.240f, 0.365f, 0.490f, 0.615f, 0.740f, 0.865f)
+        return gearCentersX.mapIndexed { idx, cx ->
+            val name = words.filter { w ->
+                kotlin.math.abs(w.bounds.centerX - cx) <= 0.058f &&
+                    w.bounds.centerY in 0.75f..0.88f
+            }
+                .sortedWith(compareBy({ it.bounds.centerY }, { it.bounds.centerX }))
+                .joinToString(" ") { it.normalized }
+            GearCardInfo(index = idx, centerX = cx, name = name)
+        }
     }
 }
-
