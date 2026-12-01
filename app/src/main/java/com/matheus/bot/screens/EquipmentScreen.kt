@@ -21,6 +21,7 @@ class EquipmentScreen : ScreenModule {
     private var actionAttempts: Int = 0
     private var lastStepAtMs: Long = 0L
     private var waitingPostDrag: Boolean = false
+    private var lastTrackedSlot: Int = -1
 
     private val slotCentersX = listOf(0.340f, 0.510f, 0.680f)
 
@@ -152,9 +153,12 @@ class EquipmentScreen : ScreenModule {
     }
 
     override fun decide(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction {
-        if (lastStepAtMs > 0L && (screen.timestampMs - lastStepAtMs) > 7000L) {
+        if (lastTrackedSlot != state.activeEquipmentSlot ||
+            (lastStepAtMs > 0L && (screen.timestampMs - lastStepAtMs) > 7000L)
+        ) {
             actionAttempts = 0
             waitingPostDrag = false
+            lastTrackedSlot = state.activeEquipmentSlot
         }
 
         val sinceLastGesture = screen.timestampMs - state.lastGestureAtMs

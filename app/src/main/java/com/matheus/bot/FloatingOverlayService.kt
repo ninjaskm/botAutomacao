@@ -512,9 +512,10 @@ class FloatingOverlayService : Service() {
                 delay(action.postDelayMs)
             }
             is ScreenAction.TriggerPower -> {
-                lastSpecialTriggeredAtMs = System.currentTimeMillis()
                 driver.tap(action.point)
-                waitAndProbeMiniGame(config)
+                if (waitAndProbeMiniGame(config)) {
+                    lastSpecialTriggeredAtMs = System.currentTimeMillis()
+                }
             }
             is ScreenAction.RunMiniGame -> {
                 MiniGameExecutor.execute(action.hint, action.timeLimitMs, driver) { acquireLatestBitmap() }
@@ -553,10 +554,11 @@ class FloatingOverlayService : Service() {
                         debugActionText?.post {
                             debugActionText?.text = "Ação: Poder $index (pós-combo)"
                         }
-                        lastSpecialTriggeredAtMs = System.currentTimeMillis()
-                        updateHud(screenInfo)
                         driver.tap(point)
-                        waitAndProbeMiniGame(config)
+                        if (waitAndProbeMiniGame(config)) {
+                            lastSpecialTriggeredAtMs = System.currentTimeMillis()
+                            updateHud(screenInfo)
+                        }
                         return
                     }
                 }
@@ -666,16 +668,17 @@ class FloatingOverlayService : Service() {
         super.onDestroy()
     }
 
-    private suspend fun waitAndProbeMiniGame(config: BotConfig) {
+    private suspend fun waitAndProbeMiniGame(config: BotConfig): Boolean {
         repeat(16) {
-            if (isPaused) return
+            if (isPaused) return false
             delay(PowerPolicy.MINIGAME_POLL_INTERVAL_MS)
             val probe = captureSnapshot(config)
             if (probe != null && (!probe.isCombatHudDetected || probe.detectedMiniGame != MiniGameKind.NONE)) {
                 pendingSnapshot = probe
-                return
+                return true
             }
         }
+        return false
     }
 
 }

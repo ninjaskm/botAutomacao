@@ -67,8 +67,11 @@ class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
 
             // LOBBY_SLOT_RETRY_GUARD
             val isDeadSlot = { idx: Int -> screen.teamSlots.getOrNull(idx) == TeamSlotState.DEAD }
+            val skipStuckActive = state.lastMenuTapLabel == "OPEN_LOBBY_SLOT_${state.activeEquipmentSlot}" &&
+                (screen.timestampMs - state.lastMenuTapAtMs) in 750L..3500L &&
+                state.pendingEquipmentSlots.size > 1
             val orderedCandidates = buildList {
-                if (state.activeEquipmentSlot in state.pendingEquipmentSlots && !isDeadSlot(state.activeEquipmentSlot)) {
+                if (!skipStuckActive && state.activeEquipmentSlot in state.pendingEquipmentSlots && !isDeadSlot(state.activeEquipmentSlot)) {
                     add(state.activeEquipmentSlot)
                 }
                 for (idx in state.pendingEquipmentSlots) {

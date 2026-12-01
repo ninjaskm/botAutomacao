@@ -295,12 +295,10 @@ class ScreenCaptureAnalyzer {
         for ((powerIndex, centerX, xRange) in slots) {
             val badgeScore = measureRedPurpleScore(bitmap, centerX, isUlt = (powerIndex == 3))
             val combined = if (powerIndex == 3) {
-                // Ult cheia: emblema vermelho do personagem supera 0.22f (vazia fica em 0.00f)
-                if (badgeScore >= 0.22f) 1.0f else (badgeScore * 1.5f).coerceIn(0f, 0.45f)
+                if (badgeScore >= 0.18f) 1.0f else (badgeScore * 1.5f).coerceIn(0f, 0.45f)
             } else {
                 val digitDetected = hasBottomPowerDigit(rawWords, powerIndex, xRange)
-                // P1/P2 cheios superam 0.30f (ou 0.22f com digito 1/2); vazios ficam abaixo de 0.12f
-                val isReady = (digitDetected && badgeScore >= 0.22f) || (badgeScore >= 0.30f)
+                val isReady = (digitDetected && badgeScore >= 0.15f) || (badgeScore >= 0.22f)
                 if (isReady) {
                     1.0f
                 } else {
@@ -353,12 +351,14 @@ class ScreenCaptureAnalyzer {
 
                 // Apenas roxo/magenta real do emblema (b > g) ou vermelho puro do icone (r > g e r > b)
                 // Sem isBrightDigitCore para nunca confundir o reflexo branco/cinza da barra vazia
-                val isPurpleBadge = b >= 0.42f && r >= 0.32f && (b - g) >= 0.15f
-                val isCrimsonBadge = r >= 0.55f && (r - g) >= 0.28f && (r - b) >= 0.15f
+                val isPurpleBadge = b >= 0.36f && r >= 0.26f && (b - g) >= 0.12f
+                val isCrimsonBadge = r >= 0.48f && (r - g) >= 0.22f && (r - b) >= 0.12f
+                val isAmberGlow = r >= 0.65f && g >= 0.35f && b <= 0.28f && (r - b) >= 0.38f
 
                 when {
                     isPurpleBadge -> activeHits += 1.0f
                     isCrimsonBadge -> activeHits += 1.35f
+                    isAmberGlow -> activeHits += 0.90f
                 }
             }
         }

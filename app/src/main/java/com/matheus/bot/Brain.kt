@@ -8,6 +8,7 @@ class Brain(
 
     fun resetForNewCycle(nowMs: Long) {
         BotTraceLogger.clear()
+        PowerPolicy.attemptGuard.reset()
         state = BotRuntimeState(
             idleMarkAtMs = nowMs,
             needsEquipmentCheckInCycle = false,
@@ -32,10 +33,27 @@ class Brain(
         if (module.id != Sc.DETALHE && module.id != Sc.EQUIPAMENTO && module.id != Sc.DESCONHECIDA && state.equipmentVisitedInCurrentDetail) {
             state = state.copy(equipmentVisitedInCurrentDetail = false)
         }
+        // Sincroniza numero real da luta exibido no lobby ("LUTA DE SOBREVIVENTE N")
+        if (module.id == Sc.LOBBY_VIVO || module.id == Sc.LOBBY_MORTO) {
+            val fightHeader = screen.words.firstOrNull {
+                it.bounds.centerY in 0.0f..0.18f && it.normalized.contains("LUTA DE")
+            }
+            val parsedFightNum = fightHeader?.normalized
+                ?.let { Regex("(\d+)").find(it)?.groupValues?.getOrNull(1)?.toIntOrNull() }
+            if (parsedFightNum != null && parsedFightNum >= 1) {
+                val completedFights = (parsedFightNum - 1).coerceAtLeast(0)
+                if (completedFights > state.fightsStarted) {
+                    state = state.copy(fightsStarted = completedFights)
+                }
+            }
+        }
+
         val aliveSlotsNow = screen.teamSlots.count { it == TeamSlotState.ALIVE }
+        val heroNamesNow = screen.topSlotHeroes.count { it.isNotBlank() }
         val slotJustFilled = (module.id == Sc.EQUIPE_VAZIA || module.id == Sc.SUBSTITUICOES) &&
             state.lastDraggedCardIndex >= 0 &&
-            aliveSlotsNow > state.lastDraggedCardIndex
+            aliveSlotsNow > state.lastDraggedCardIndex &&
+            heroNamesNow >= aliveSlotsNow
 
         if (slotJustFilled || (module.id != Sc.EQUIPE_VAZIA && module.id != Sc.SUBSTITUICOES &&
             (state.rosterSkipOffset != 0 || state.sameCardDragAttempts != 0))
@@ -80,6 +98,9 @@ class Brain(
         }
 
         if (effectiveModule.id == Sc.COMBATE) {
+            if (state.combatStartedAtMs == 0L) {
+                PowerPolicy.attemptGuard.reset()
+            }
             val started = if (state.combatStartedAtMs == 0L) screen.timestampMs else state.combatStartedAtMs
             val seenAt = if (screen.isCombatHudDetected || screen.detectedMiniGame != MiniGameKind.NONE) {
                 screen.timestampMs
@@ -145,8 +166,8 @@ class Brain(
                     }
                 }
                 if (action.label == "LUTAR" || action.label == "BATALHA_LUTAR") {
-                    val isDuplicateFightTap = state.lastMenuTapLabel == "LUTAR" &&
-                        (nowMs - state.lastMenuTapAtMs) < 5000L
+                    val isDuplicateFightTap = (state.lastMenuTapLabel == "LUTAR" || state.lastMenuTapLabel == "BATALHA_LUTAR") &&
+                        (nowMs - state.lastMenuTapAtMs) < 9000L
                     if (screenId == Sc.LOBBY_VIVO && !isDuplicateFightTap) {
                         nextFights += 1
                     }
@@ -162,8 +183,8 @@ class Brain(
                     nextUsingBackup = true
                 }
                 if (action.label == "CONFIRMAR_EQUIPE") {
-                    nextBackup = false
                     if (screenId == Sc.SUBSTITUICOES) {
+                        nextBackup = false
                         nextUsingBackup = true
                     }
                     nextNeedsEquip = true
