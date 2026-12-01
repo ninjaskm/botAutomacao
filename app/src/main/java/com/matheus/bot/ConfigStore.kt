@@ -25,7 +25,7 @@ object ConfigStore {
             .putString("team2Heroes", v.team2Heroes)
             .putString("team1Gears", v.team1Gears)
             .putString("team2Gears", v.team2Gears)
-            .apply()
+            .commit()
     }
 
     fun load(context: Context): BotConfig {
@@ -46,8 +46,8 @@ object ConfigStore {
             barGame = p.getBoolean("barGame", true),
             team1Heroes = p.getString("team1Heroes", null) ?: BotConfig().team1Heroes,
             team2Heroes = p.getString("team2Heroes", null) ?: BotConfig().team2Heroes,
-            team1Gears = p.getString("team1Gears", null) ?: BotConfig.DEFAULT_TEAM_GEARS,
-            team2Gears = p.getString("team2Gears", null) ?: BotConfig.DEFAULT_TEAM_GEARS
+            team1Gears = p.getString("team1Gears", null) ?: "BASTÕES DE ESGRIMA ENERGIZADOS;ESTRELA DA MANHÃ DE METAL ENÉSIMO;KAMA DO REINO INFERIOR|RIFLE PERSONALIZADO;ARMADURA PEITORAL LEXCORP V1;TRAJE DO CAÇADOR DE MARTE|PLACA PEITORAL DIVINA DO QUARTO MUNDO;MAÇA DIVINA DO QUARTO MUNDO;MANOPLAS LEXCORP V2",
+            team2Gears = p.getString("team2Gears", null) ?: "PLACA PEITORAL DIVINA DO QUARTO MUNDO;MAÇA DIVINA DO QUARTO MUNDO;ARMADURA PEITORAL LEXCORP V1|RIFLE PERSONALIZADO;KAMA DO REINO INFERIOR;ESTRELA DA MANHÃ DE METAL ENÉSIMO|BASTÕES DE ESGRIMA ENERGIZADOS;TRAJE DO CAÇADOR DE MARTE;MARCA DE LADY SHIVA"
         ).validated()
     }
 }

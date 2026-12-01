@@ -17,7 +17,7 @@ class ScreenCaptureAnalyzer {
     suspend fun analyze(bitmap: Bitmap, timestampMs: Long, config: BotConfig): ScreenSnapshot {
         val rawWords = runOcr(bitmap)
         val words = rawWords.filterNot { isInsideBotOverlay(it.bounds) }
-        val powerBrightness = measurePowerBrightness(bitmap)
+        val powerBrightness = measurePowerByDigitsAndColor(bitmap, rawWords)
         val miniGame = detectMiniGame(bitmap, rawWords, config)
         val isJokerLastLaugh = detectJokerLastLaugh(bitmap, words)
         val isCombatHud = !isJokerLastLaugh && detectCombatHud(bitmap, words, miniGame)
@@ -277,44 +277,81 @@ class ScreenCaptureAnalyzer {
         }.sortedBy { it.centerX }
     }
 
-    private fun measurePowerBrightness(bitmap: Bitmap): FloatArray {
-        fun chargedSegmentEnergy(nx: Float, ny: Float): Float {
-            val c = samplePixel(bitmap, nx, ny)
-            val r = Color.red(c) / 255f
-            val g = Color.green(c) / 255f
-            val b = Color.blue(c) / 255f
-            // Barra cheia no Injustice eh lilas/azul-violeta brilhante (B alto, B > G)
-            if (b < 0.45f || r < 0.33f || b < g + 0.03f) return 0f
-            val raw = (b * 0.65f + r * 0.35f)
-            return ((raw - 0.36f) / 0.13f).coerceIn(0f, 1f)
+    private fun measurePowerByDigitsAndColor(
+        bitmap: Bitmap,
+        rawWords: List<OcrWord>
+    ): FloatArray {
+        // Ordem das barras no HUD inferior do Injustice: [0]=Poder 1 (esquerda), [1]=Poder 2 (meio), [2]=Poder 3/Ult (direita)
+        val slots = listOf(
+            Triple(1, 0.115f, 0.055f..0.175f),
+            Triple(2, 0.230f, 0.175f..0.285f),
+            Triple(3, 0.340f, 0.285f..0.395f)
+        )
+
+        val result = FloatArray(3)
+
+        for ((index, centerX, xRange) in slots) {
+            val digitDetected = hasBottomPowerDigit(rawWords, index, xRange)
+            val colorScore = measureRedPurpleScore(bitmap, centerX)
+
+            val combined = if (digitDetected) {
+                (colorScore * 1.18f).coerceIn(0f, 1f)
+            } else {
+                (colorScore * 0.82f).coerceIn(0f, 1f)
+            }
+            result[index - 1] = combined
         }
-        fun segmentFill(centerX: Float): Float {
-            val samples = listOf(
-                chargedSegmentEnergy(centerX - 0.034f, 0.898f),
-                chargedSegmentEnergy(centerX - 0.038f, 0.912f),
-                chargedSegmentEnergy(centerX - 0.032f, 0.924f),
-                chargedSegmentEnergy(centerX + 0.032f, 0.898f),
-                chargedSegmentEnergy(centerX + 0.038f, 0.912f),
-                chargedSegmentEnergy(centerX + 0.032f, 0.924f)
-            ).sortedDescending()
-            return samples.take(3).average().toFloat()
+
+        return result
+    }
+
+    private fun hasBottomPowerDigit(
+        rawWords: List<OcrWord>,
+        digit: Int,
+        xRange: ClosedFloatingPointRange<Float>
+    ): Boolean {
+        val validTokens = when (digit) {
+            1 -> setOf("1", "I", "L", "|")
+            2 -> setOf("2", "Z")
+            3 -> setOf("3", "8", "B")
+            else -> emptySet()
         }
-        // Na barra 3 (Ult, x=0.115), o retrato do heroi fica no centro-esquerda;
-        // a ponta direita do trapezio (x=0.134..0.154) soh acende quando a Ult completa 100%
-        fun ultRightTipFill(): Float {
-            val samples = listOf(
-                chargedSegmentEnergy(0.136f, 0.898f),
-                chargedSegmentEnergy(0.144f, 0.905f),
-                chargedSegmentEnergy(0.150f, 0.912f),
-                chargedSegmentEnergy(0.144f, 0.920f),
-                chargedSegmentEnergy(0.136f, 0.924f)
-            ).sortedDescending()
-            return samples.take(3).average().toFloat()
+
+        return rawWords.any { w ->
+            w.bounds.centerY in 0.83f..0.98f &&
+                w.bounds.centerX in xRange &&
+                w.normalized.trim() in validTokens
         }
-        val p1 = segmentFill(0.340f)
-        val p2 = segmentFill(0.230f)
-        val p3 = ultRightTipFill()
-        return floatArrayOf(p1, p2, p3)
+    }
+
+    private fun measureRedPurpleScore(bitmap: Bitmap, centerX: Float): Float {
+        var totalSamples = 0
+        var activeHits = 0f
+
+        val dxOffsets = listOf(-0.028f, -0.014f, 0f, 0.014f, 0.028f)
+        val dyOffsets = listOf(0.875f, 0.895f, 0.915f, 0.935f)
+
+        for (dx in dxOffsets) {
+            for (ny in dyOffsets) {
+                val c = samplePixel(bitmap, centerX + dx, ny)
+                val r = Color.red(c) / 255f
+                val g = Color.green(c) / 255f
+                val b = Color.blue(c) / 255f
+                totalSamples++
+
+                val isPurple = b >= 0.54f && r >= 0.34f && (b - g) >= 0.14f
+                val isRed = r >= 0.60f && (r - g) >= 0.24f && (r - b) >= 0.20f
+                val isGlowCore = r >= 0.78f && b >= 0.78f && g >= 0.58f
+
+                when {
+                    isPurple || isRed -> activeHits += 1.0f
+                    isGlowCore -> activeHits += 0.85f
+                }
+            }
+        }
+
+        if (totalSamples == 0) return 0f
+        return (activeHits / (totalSamples * 0.62f)).coerceIn(0f, 1f)
     }
 
     private fun detectMiniGame(

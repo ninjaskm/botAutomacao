@@ -495,7 +495,7 @@ class FloatingOverlayService : Service() {
             }
             is ScreenAction.TriggerPower -> {
                 driver.tap(action.point)
-                delay(PowerPolicy.COMBO_PAUSE_AFTER_POWER_MS)
+                waitAndProbeMiniGame(config)
             }
             is ScreenAction.RunMiniGame -> {
                 MiniGameExecutor.execute(action.hint, action.timeLimitMs, driver) { acquireLatestBitmap() }
@@ -537,7 +537,7 @@ class FloatingOverlayService : Service() {
                         }
                         updateHud(screenInfo)
                         driver.tap(point)
-                        delay(PowerPolicy.COMBO_PAUSE_AFTER_POWER_MS)
+                        waitAndProbeMiniGame(config)
                         return
                     }
                 }
@@ -546,7 +546,7 @@ class FloatingOverlayService : Service() {
                 var restRemaining = (plan.cycleTotalMs - totalSpent).coerceAtLeast(0L)
                 while (restRemaining > 0L) {
                     if (isPaused) return
-                    val chunk = restRemaining.coerceAtMost(50L)
+                    val chunk = restRemaining.coerceAtMost(25L)
                     delay(chunk)
                     restRemaining -= chunk
                 }
@@ -636,4 +636,17 @@ class FloatingOverlayService : Service() {
         debugOverlayView?.let { runCatching { windowManager?.removeView(it) } }
         super.onDestroy()
     }
+
+    private suspend fun waitAndProbeMiniGame(config: BotConfig) {
+        repeat(2) {
+            if (isPaused) return
+            delay(PowerPolicy.MINIGAME_POLL_INTERVAL_MS)
+            val probe = captureSnapshot(config)
+            if (probe != null && (!probe.isCombatHudDetected || probe.detectedMiniGame != MiniGameKind.NONE)) {
+                pendingSnapshot = probe
+                return
+            }
+        }
+    }
+
 }
