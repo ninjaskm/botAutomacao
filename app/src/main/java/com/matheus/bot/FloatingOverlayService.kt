@@ -458,18 +458,21 @@ class FloatingOverlayService : Service() {
         }
     }
 
-    private suspend fun shouldInterruptCombo(config: BotConfig): Boolean {
-        if (isPaused) return true
-        val bitmap = acquireLatestBitmap() ?: return false
+    private suspend fun captureSnapshot(config: BotConfig): ScreenSnapshot? {
+        val bitmap = acquireLatestBitmap() ?: return null
         val now = System.currentTimeMillis()
-        val snap = try {
+        return try {
             analyzer.analyze(bitmap, now, config)
         } finally {
             if (!bitmap.isRecycled) bitmap.recycle()
         }
+    }
+
+    private suspend fun shouldInterruptCombo(config: BotConfig): Boolean {
+        if (isPaused) return true
+        val snap = captureSnapshot(config) ?: return false
         val interrupt = !snap.isCombatHudDetected ||
-            snap.detectedMiniGame != MiniGameKind.NONE ||
-            PowerPolicy.selectReadyPower(snap, brain.state, config) != null
+            snap.detectedMiniGame != MiniGameKind.NONE
         if (interrupt) {
             pendingSnapshot = snap
         }
@@ -502,7 +505,7 @@ class FloatingOverlayService : Service() {
                 val cycleStart = System.currentTimeMillis()
                 var step = 0
                 while (step < plan.swipesInCycle) {
-                    if (shouldInterruptCombo(config)) return
+                    if (isPaused) return
                     val stepStart = System.currentTimeMillis()
                     val (p1, p2) = ComboPlan.nextSwipeGeometry()
                     driver.swipe(p1, p2, plan.swipeDurationMs)
@@ -510,14 +513,39 @@ class FloatingOverlayService : Service() {
                     val waitNext = (plan.intervalBetweenStartsMs - spent).coerceAtLeast(0L)
                     if (waitNext > 0L) {
                         delay(waitNext)
-                        if (shouldInterruptCombo(config)) return
                     }
                     step++
                 }
+
+                // Aguarda 100ms apos terminar o combo antes de verificar/disparar o especial
+                delay(PowerPolicy.POST_COMBO_POWER_DELAY_MS)
+                if (isPaused) return
+
+                val postComboSnap = captureSnapshot(config)
+                if (postComboSnap != null) {
+                    if (!postComboSnap.isCombatHudDetected || postComboSnap.detectedMiniGame != MiniGameKind.NONE) {
+                        pendingSnapshot = postComboSnap
+                        return
+                    }
+                    val readyPower = PowerPolicy.selectReadyPower(postComboSnap, brain.state, config)
+                    if (readyPower != null && PowerPolicy.attemptGuard.tryAllow(postComboSnap.timestampMs)) {
+                        delay(PowerPolicy.POST_COMBO_POWER_DELAY_MS)
+                        val (index, point) = readyPower
+                        val screenInfo = "L:${brain.state.fightsStarted} | ${brain.state.statusMessage}"
+                        debugActionText?.post {
+                            debugActionText?.text = "Ação: Poder $index (pós-combo)"
+                        }
+                        updateHud(screenInfo)
+                        driver.tap(point)
+                        delay(PowerPolicy.COMBO_PAUSE_AFTER_POWER_MS)
+                        return
+                    }
+                }
+
                 val totalSpent = System.currentTimeMillis() - cycleStart
                 var restRemaining = (plan.cycleTotalMs - totalSpent).coerceAtLeast(0L)
                 while (restRemaining > 0L) {
-                    if (shouldInterruptCombo(config)) return
+                    if (isPaused) return
                     val chunk = restRemaining.coerceAtMost(50L)
                     delay(chunk)
                     restRemaining -= chunk

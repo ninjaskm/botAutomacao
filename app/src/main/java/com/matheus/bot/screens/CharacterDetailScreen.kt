@@ -21,6 +21,8 @@ class CharacterDetailScreen : ScreenModule {
     }
 
     override fun matches(screen: ScreenSnapshot): Boolean {
+        // GUARD_DETALHE_EQUIPE
+        if (screen.hasWord("CRIE SUA EQUIPE", "TODOS OS PERSONAGENS", "PARTIDA!", "X1", "2X")) return false
         if (isOtherKnownScreen(screen)) return false
 
         val hasBottomLeftBack = screen.hasWord(

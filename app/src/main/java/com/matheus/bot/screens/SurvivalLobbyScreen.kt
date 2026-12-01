@@ -65,15 +65,27 @@ class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
                 return ScreenAction.Wait("Aguardando abrir detalhes do personagem", delayMs = 250L)
             }
 
-            val nextSlot = state.pendingEquipmentSlots.firstOrNull { slotIdx ->
-                screen.teamSlots.getOrNull(slotIdx) != TeamSlotState.DEAD
+            // LOBBY_SLOT_RETRY_GUARD
+            val isDeadSlot = { idx: Int -> screen.teamSlots.getOrNull(idx) == TeamSlotState.DEAD }
+            val orderedCandidates = buildList {
+                if (state.activeEquipmentSlot in state.pendingEquipmentSlots && !isDeadSlot(state.activeEquipmentSlot)) {
+                    add(state.activeEquipmentSlot)
+                }
+                for (idx in state.pendingEquipmentSlots) {
+                    if (idx !in this && !isDeadSlot(idx)) add(idx)
+                }
             }
+            val nextSlot = orderedCandidates.firstOrNull()
             if (nextSlot != null) {
+                val targetX = LOBBY_CARD_X.getOrElse(nextSlot) { 0.130f }
+                val targetY = screen.findWord("LUTAR", "REPETIR", xRange = 0.45f..0.78f, yRange = 0.30f..0.65f)
+                    ?.let { (it.bounds.centerY + 0.01f).coerceIn(0.42f, 0.56f) }
+                    ?: LOBBY_CARD_Y
                 return ScreenAction.Tap(
-                    point = NormPoint(LOBBY_CARD_X[nextSlot], LOBBY_CARD_Y),
+                    point = NormPoint(targetX, targetY),
                     label = "OPEN_LOBBY_SLOT_$nextSlot",
                     reason = "Abrir detalhes do personagem ${nextSlot + 1} para equipar",
-                    postDelayMs = 850L
+                    postDelayMs = 900L
                 )
             }
         }

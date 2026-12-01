@@ -21,7 +21,7 @@ object MiniGameExecutor {
             MiniGameKind.TAP_CIRCLE -> {
                 while (System.currentTimeMillis() < deadline) {
                     gestureDriver.tap(hint.targetPoint)
-                    delay(35L)
+                    delay(8L)
                 }
             }
 

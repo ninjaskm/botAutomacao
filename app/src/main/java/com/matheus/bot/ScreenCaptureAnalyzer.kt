@@ -18,7 +18,7 @@ class ScreenCaptureAnalyzer {
         val rawWords = runOcr(bitmap)
         val words = rawWords.filterNot { isInsideBotOverlay(it.bounds) }
         val powerBrightness = measurePowerBrightness(bitmap)
-        val miniGame = detectMiniGame(bitmap, words, config)
+        val miniGame = detectMiniGame(bitmap, rawWords, config)
         val isJokerLastLaugh = detectJokerLastLaugh(bitmap, words)
         val isCombatHud = !isJokerLastLaugh && detectCombatHud(bitmap, words, miniGame)
         val confirmEnabled = detectConfirmButtonEnabled(bitmap)
@@ -278,27 +278,42 @@ class ScreenCaptureAnalyzer {
     }
 
     private fun measurePowerBrightness(bitmap: Bitmap): FloatArray {
-        fun colorEnergy(nx: Float, ny: Float): Float {
+        fun chargedSegmentEnergy(nx: Float, ny: Float): Float {
             val c = samplePixel(bitmap, nx, ny)
             val r = Color.red(c) / 255f
             val g = Color.green(c) / 255f
             val b = Color.blue(c) / 255f
-            return maxOf(r, g, b)
+            // Barra cheia no Injustice eh lilas/azul-violeta brilhante (B alto, B > G)
+            if (b < 0.45f || r < 0.33f || b < g + 0.03f) return 0f
+            val raw = (b * 0.65f + r * 0.35f)
+            return ((raw - 0.36f) / 0.13f).coerceIn(0f, 1f)
         }
-        fun segmentLuminance(centerX: Float): Float {
+        fun segmentFill(centerX: Float): Float {
             val samples = listOf(
-                colorEnergy(centerX - 0.038f, 0.905f),
-                colorEnergy(centerX - 0.038f, 0.920f),
-                colorEnergy(centerX - 0.028f, 0.912f),
-                colorEnergy(centerX + 0.028f, 0.912f),
-                colorEnergy(centerX + 0.038f, 0.905f),
-                colorEnergy(centerX + 0.038f, 0.920f)
+                chargedSegmentEnergy(centerX - 0.034f, 0.898f),
+                chargedSegmentEnergy(centerX - 0.038f, 0.912f),
+                chargedSegmentEnergy(centerX - 0.032f, 0.924f),
+                chargedSegmentEnergy(centerX + 0.032f, 0.898f),
+                chargedSegmentEnergy(centerX + 0.038f, 0.912f),
+                chargedSegmentEnergy(centerX + 0.032f, 0.924f)
             ).sortedDescending()
-            return samples.take(4).average().toFloat()
+            return samples.take(3).average().toFloat()
         }
-        val p1 = segmentLuminance(0.355f)
-        val p2 = segmentLuminance(0.230f)
-        val p3 = segmentLuminance(0.100f)
+        // Na barra 3 (Ult, x=0.115), o retrato do heroi fica no centro-esquerda;
+        // a ponta direita do trapezio (x=0.134..0.154) soh acende quando a Ult completa 100%
+        fun ultRightTipFill(): Float {
+            val samples = listOf(
+                chargedSegmentEnergy(0.136f, 0.898f),
+                chargedSegmentEnergy(0.144f, 0.905f),
+                chargedSegmentEnergy(0.150f, 0.912f),
+                chargedSegmentEnergy(0.144f, 0.920f),
+                chargedSegmentEnergy(0.136f, 0.924f)
+            ).sortedDescending()
+            return samples.take(3).average().toFloat()
+        }
+        val p1 = segmentFill(0.340f)
+        val p2 = segmentFill(0.230f)
+        val p3 = ultRightTipFill()
         return floatArrayOf(p1, p2, p3)
     }
 
@@ -310,7 +325,7 @@ class ScreenCaptureAnalyzer {
         fun has(vararg keys: String): Boolean {
             val targets = keys.map { OcrWord.normalizeText(it) }
             return words.any { w ->
-                w.bounds.centerY in 0.12f..0.42f && targets.any { t -> w.normalized.contains(t) }
+                w.bounds.centerY in 0.10f..0.82f && targets.any { t -> w.normalized.contains(t) }
             }
         }
 
@@ -332,13 +347,14 @@ class ScreenCaptureAnalyzer {
             )
         }
 
-        // 3. BARRA vs BOLINHA (por texto OU pelo formato visual da bolinha brilhante no anel)
-        val hasTapText = has("TOQUE RAPIDO", "TOQUE RAPID")
-        val hasBarDot = hasGlowingTapDot(bitmap, 0.585f, 0.655f)
-        val hasCircleDot = hasGlowingTapDot(bitmap, 0.675f, 0.490f) || hasGlowingTapDot(bitmap, 0.625f, 0.490f)
+        // 3. BARRA vs BOLINHA (exige texto de minigame ou trilha vertical clara para nao confundir faisca de golpe)
+        val hasTapText = has("TOQUE RAPIDO", "TOQUE RAPID", "T0QUE RAPID", "TOQUE")
+        val hasBarTrack = hasVerticalBarTrack(bitmap)
+        val hasBarDot = hasGlowingTapDot(bitmap, 0.585f, 0.655f) || hasGlowingTapDot(bitmap, 0.585f, 0.580f)
+        val hasCircleDot = hasGlowingTapDot(bitmap, 0.675f, 0.490f) && hasGlowingTapDot(bitmap, 0.625f, 0.490f)
 
-        if (hasTapText || hasBarDot || hasCircleDot) {
-            val isVerticalBar = hasVerticalBarTrack(bitmap) || (hasBarDot && !hasCircleDot)
+        if (hasTapText || (hasBarTrack && hasBarDot) || (hasTapText && hasCircleDot)) {
+            val isVerticalBar = hasBarTrack || (hasBarDot && !hasCircleDot)
             return if (isVerticalBar) {
                 MiniGameHint(kind = MiniGameKind.BAR, targetPoint = NormPoint(0.585f, 0.655f))
             } else {
@@ -523,7 +539,7 @@ class ScreenCaptureAnalyzer {
             }
         }
 
-        return hasPauseEmblem && hudFrameHits >= 35
+        return hasPauseEmblem && hudFrameHits >= 12
     }
 
     /**

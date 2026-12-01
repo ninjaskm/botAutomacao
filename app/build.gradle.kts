@@ -11,8 +11,8 @@ android {
         applicationId = "com.matheus.bot"
         minSdk = 30
         targetSdk = 35
-        versionCode = 95
-        versionName = "1.0"
+        versionCode = 96
+        versionName = "1.001"
     }
 
     buildTypes {

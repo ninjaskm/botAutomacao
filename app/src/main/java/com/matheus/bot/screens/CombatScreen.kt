@@ -3,7 +3,7 @@ package com.matheus.bot.screens
 import com.matheus.bot.*
 
 class CombatScreen(
-    private val powerGuard: PowerAttemptGuard = PowerAttemptGuard()
+    private val powerGuard: PowerAttemptGuard = PowerPolicy.attemptGuard
 ) : ScreenModule {
     override val id: Sc = Sc.COMBATE
 
@@ -25,9 +25,8 @@ class CombatScreen(
 
         val hasPauseExitHud = screen.hasWord("PAUSA", xRange = 0.0f..0.15f, yRange = 0.08f..0.22f) &&
             screen.hasWord("SAIR", xRange = 0.05f..0.20f, yRange = 0.08f..0.22f)
-        val hasPowerHud = false
 
-        return hasPauseExitHud || hasPowerHud
+        return hasPauseExitHud
     }
 
     override fun decide(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction {
@@ -43,6 +42,11 @@ class CombatScreen(
             return ScreenAction.Wait("Fim de luta detectado; aguardando botão de avanço", delayMs = 350L)
         }
 
+        val plan = ComboPlan.calculate(config)
+        if (plan.swipesInCycle > 0) {
+            return ScreenAction.RunComboCycle(plan, reason = "Executar ciclo de combo")
+        }
+
         val readyPower = PowerPolicy.selectReadyPower(screen, state, config)
         if (readyPower != null && powerGuard.tryAllow(screen.timestampMs)) {
             val (index, point) = readyPower
@@ -53,7 +57,6 @@ class CombatScreen(
             )
         }
 
-        val plan = ComboPlan.calculate(config)
-        return ScreenAction.RunComboCycle(plan, reason = "Executar ciclo de combo")
+        return ScreenAction.Wait("Aguardando ação de combate", delayMs = 100L)
     }
 }

@@ -71,7 +71,7 @@ class Brain(
         val inCombatGraceWindow = module.id == Sc.DESCONHECIDA &&
             !hasPostCombatWord &&
             state.lastCombatSeenAtMs > 0L &&
-            (screen.timestampMs - state.lastCombatSeenAtMs) <= 1500L
+            (screen.timestampMs - state.lastCombatSeenAtMs) <= 3000L
 
         val effectiveModule = if (inCombatGraceWindow) {
             classifier.getById(Sc.COMBATE)
@@ -92,10 +92,19 @@ class Brain(
                 needsEquipmentCheckInCycle = false,
                 pendingEquipmentSlots = emptyList()
             )
-        } else if (state.combatStartedAtMs != 0L || state.lastCombatSeenAtMs != 0L) {
+        } else if (effectiveModule.id != Sc.DESCONHECIDA && (state.combatStartedAtMs != 0L || state.lastCombatSeenAtMs != 0L)) {
             state = state.copy(
                 combatStartedAtMs = 0L,
                 lastCombatSeenAtMs = 0L
+            )
+        }
+        // CONSUME_SLOT_ON_DETAIL
+        if ((module.id == Sc.DETALHE || module.id == Sc.EQUIPAMENTO) &&
+            state.activeEquipmentSlot >= 0 &&
+            state.activeEquipmentSlot in state.pendingEquipmentSlots
+        ) {
+            state = state.copy(
+                pendingEquipmentSlots = state.pendingEquipmentSlots.filterNot { it == state.activeEquipmentSlot }
             )
         }
 
@@ -129,7 +138,7 @@ class Brain(
                 if (action.label.startsWith("OPEN_LOBBY_SLOT_")) {
                     val slotIdx = action.label.removePrefix("OPEN_LOBBY_SLOT_").toIntOrNull()
                     if (slotIdx != null) {
-                        nextPendingSlots = nextPendingSlots.filterNot { it == slotIdx }
+                        // aguardando confirmar entrada em DETALHE/EQUIPAMENTO para remover slotIdx
                         nextActiveEquipSlot = slotIdx
                         nextNeedsEquip = true
                         nextEquipVisited = false
