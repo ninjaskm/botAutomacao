@@ -46,7 +46,11 @@ class FloatingOverlayService : Service() {
     private var windowManager: WindowManager? = null
     private var overlayView: LinearLayout? = null
     private var statusText: TextView? = null
+    private var lastSpecialText: TextView? = null
     private var playPauseBtn: TextView? = null
+
+    @Volatile
+    private var lastSpecialTriggeredAtMs: Long = 0L
 
     private var debugOverlayView: LinearLayout? = null
     private var debugBodyView: LinearLayout? = null
@@ -137,9 +141,20 @@ class FloatingOverlayService : Service() {
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
             maxWidth = dp(143)
-            setPadding(0, 0, 0, dp(3))
+            setPadding(0, 0, 0, dp(1))
         }
         statusText = info
+
+        val specialTimer = TextView(this).apply {
+            text = "Ult. esp: -"
+            setTextColor(Color.parseColor("#93C5FD"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 6.6f)
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
+            maxWidth = dp(143)
+            setPadding(0, 0, 0, dp(3))
+        }
+        lastSpecialText = specialTimer
 
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -155,6 +170,8 @@ class FloatingOverlayService : Service() {
                 if (isPaused) {
                     if (brain.state.isCycleFinished || brain.state.idleMarkAtMs == 0L) {
                         brain.resetForNewCycle(System.currentTimeMillis())
+                        lastSpecialTriggeredAtMs = 0L
+                        lastSpecialText?.text = "Ult. esp: -"
                     }
                     isPaused = false
                     text = "Pausa"
@@ -183,6 +200,7 @@ class FloatingOverlayService : Service() {
         row.addView(toggleBtn)
         row.addView(exitBtn)
         container.addView(info)
+        container.addView(specialTimer)
         container.addView(row)
         overlayView = container
 
@@ -494,6 +512,7 @@ class FloatingOverlayService : Service() {
                 delay(action.postDelayMs)
             }
             is ScreenAction.TriggerPower -> {
+                lastSpecialTriggeredAtMs = System.currentTimeMillis()
                 driver.tap(action.point)
                 waitAndProbeMiniGame(config)
             }
@@ -534,6 +553,7 @@ class FloatingOverlayService : Service() {
                         debugActionText?.post {
                             debugActionText?.text = "Ação: Poder $index (pós-combo)"
                         }
+                        lastSpecialTriggeredAtMs = System.currentTimeMillis()
                         updateHud(screenInfo)
                         driver.tap(point)
                         waitAndProbeMiniGame(config)
@@ -595,7 +615,17 @@ class FloatingOverlayService : Service() {
     }
 
     private fun updateHud(text: String) {
-        overlayView?.post { statusText?.text = text }
+        val lastAt = lastSpecialTriggeredAtMs
+        val timerLabel = if (lastAt > 0L) {
+            val elapsedSec = ((System.currentTimeMillis() - lastAt).coerceAtLeast(0L)) / 1000.0
+            String.format(java.util.Locale.US, "Ult. esp: %.1fs", elapsedSec)
+        } else {
+            "Ult. esp: -"
+        }
+        overlayView?.post {
+            statusText?.text = text
+            lastSpecialText?.text = timerLabel
+        }
     }
 
     private fun updateDebugHud(screen: String, action: String, ocr: String, sensors: String) {
