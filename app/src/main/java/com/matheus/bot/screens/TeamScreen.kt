@@ -287,7 +287,7 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
             )
         }
 
-        val phaseMs = minOf(valid.phaseSec, 14) * 1000L
+        val phaseMs = minOf(valid.phaseSec, 20) * 1000L
         val elapsedInPhase = if (state.sweepPhaseStartedAtMs > 0L) {
             screen.timestampMs - state.sweepPhaseStartedAtMs
         } else {

@@ -57,11 +57,11 @@ class BotAccessibilityService : AccessibilityService(), GestureDriver {
 
     override fun isTargetGameForeground(): Boolean {
         val activePkg = runCatching { rootInActiveWindow?.packageName?.toString() }.getOrNull()
-        if (activePkg == TARGET_GAME_PACKAGE) {
-            currentForegroundPkg = TARGET_GAME_PACKAGE
-            return true
+        if (!activePkg.isNullOrBlank() && activePkg != "com.android.systemui") {
+            currentForegroundPkg = activePkg
         }
-        return currentForegroundPkg == TARGET_GAME_PACKAGE
+        return activePkg == TARGET_GAME_PACKAGE ||
+            (activePkg.isNullOrBlank() && currentForegroundPkg == TARGET_GAME_PACKAGE)
     }
 
     private fun screenDimensions(): Pair<Int, Int> {

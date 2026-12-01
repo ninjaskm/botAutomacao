@@ -241,7 +241,7 @@ class EquipmentScreen : ScreenModule {
             }
 
             // 4. Continua procurando na barra inferior se nenhum alvo estiver visivel
-            val phaseMs = minOf(valid.equipmentPhaseSec, 14) * 1000L
+            val phaseMs = minOf(valid.equipmentPhaseSec, 20) * 1000L
             val elapsedInPhase = if (state.sweepPhaseStartedAtMs > 0L) {
                 screen.timestampMs - state.sweepPhaseStartedAtMs
             } else {
