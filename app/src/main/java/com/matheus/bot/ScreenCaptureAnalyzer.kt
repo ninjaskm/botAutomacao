@@ -147,7 +147,7 @@ class ScreenCaptureAnalyzer {
                         if (lum > maxPortraitLum) maxPortraitLum = lum
                     }
                 }
-                if (hasSlotText || yellowBarHits >= 2 || maxPortraitLum > 0.24f) {
+                if (hasSlotText || yellowBarHits >= 2) {
                     TeamSlotState.ALIVE
                 } else {
                     TeamSlotState.EMPTY

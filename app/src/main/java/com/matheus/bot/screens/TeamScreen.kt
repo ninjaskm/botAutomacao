@@ -46,16 +46,13 @@ private fun matchScore(card: RosterCardInfo, target: HeroTarget): Int? {
     val cardMain = tokenizeHeroText(card.name)
     if (cardMain.isEmpty()) return null
 
-    // 1. Nome principal (linha de baixo) tem que bater
     if (target.mainTokens.isNotEmpty() && !tokensMatch(cardMain, target.mainTokens)) return null
 
-    // 2. Se o usuario deixou Subnome vazio, exige carta sem subnome (ex: "NEVASCA" nao pega "Regime Nevasca")
     if (target.subTokens.isEmpty()) {
         if (cardSub.isNotEmpty()) return null
         return cardMain.count { c -> target.mainTokens.none { t -> sameToken(c, t) } }
     }
 
-    // 3. Se o usuario preencheu Subnome, a linha de cima tem que bater com o Subnome
     if (!tokensMatch(cardSub, target.subTokens)) return null
 
     val extraSub = cardSub.count { c -> target.subTokens.none { t -> sameToken(c, t) } }
@@ -79,18 +76,19 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
         const val TEAM_SLOT_Y = 0.20f
         const val ROSTER_ROW_Y = 0.62f
 
-        const val SEARCH_SWIPE_FROM_X = 0.54f
-        const val SEARCH_SWIPE_TO_X = 0.36f
+        const val SEARCH_SWIPE_FROM_X = 0.56f
+        const val SEARCH_SWIPE_TO_X = 0.28f
         const val SEARCH_SWIPE_DURATION_MS = 320L
         const val SCROLL_SETTLE_MS = 420L
         const val EQUIP_PAUSE_MS = 2000L
 
-        val CREATE_BUTTON_C_POINT = NormPoint(0.690f, 0.340f)
-        val CONFIRM_BUTTON_C_POINT = NormPoint(0.740f, 0.270f)
+        // Coordenadas exatas sobre a palavra "CRIE" (longe do CLASSIFICAR POR)
+        val CREATE_BUTTON_CRIE_POINT = NormPoint(0.645f, 0.335f)
+        val CONFIRM_BUTTON_C_POINT = NormPoint(0.685f, 0.270f)
     }
 
     private fun isSortMenuOpen(screen: ScreenSnapshot): Boolean =
-        screen.hasWord("OURO PRIMEIRO", "PRATA PRIMEIRO", "BRONZE PRIMEIRO", xRange = 0.70f..0.96f, yRange = 0.30f..0.85f)
+        screen.hasWord("PROMOCAO", "OURO PRIMEIRO", "PRATA PRIMEIRO", "BRONZE PRIMEIRO", xRange = 0.65f..0.98f, yRange = 0.25f..0.88f)
 
     private fun isCreateTeamScreen(screen: ScreenSnapshot): Boolean {
         if (screen.hasWord("SUBSTITUICOES", "CONFIRMAR", yRange = 0.0f..0.42f)) return false
@@ -120,23 +118,23 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
         return if (emptyMode) isCreateTeamScreen(screen) else isSubstitutionsScreen(screen)
     }
 
-    private fun resolveConfirmLetterCPoint(screen: ScreenSnapshot): NormPoint {
+    private fun resolveConfirmCriePoint(screen: ScreenSnapshot): NormPoint {
         return if (emptyMode) {
             val btn = screen.findWord("CRIE SUA EQUIPE", xRange = 0.54f..0.85f, yRange = 0.28f..0.40f)
             if (btn != null) {
                 NormPoint(
-                    x = btn.bounds.centerX.coerceIn(0.60f, 0.78f),
-                    y = btn.bounds.centerY.coerceIn(0.31f, 0.37f)
+                    x = (btn.bounds.left + 0.030f).coerceIn(0.61f, 0.66f),
+                    y = btn.bounds.centerY.coerceIn(0.32f, 0.35f)
                 )
             } else {
-                CREATE_BUTTON_C_POINT
+                CREATE_BUTTON_CRIE_POINT
             }
         } else {
             val btn = screen.findWord("CONFIRMAR", xRange = 0.62f..0.89f, yRange = 0.22f..0.33f)
             if (btn != null) {
                 NormPoint(
-                    x = btn.bounds.centerX.coerceIn(0.66f, 0.82f),
-                    y = btn.bounds.centerY.coerceIn(0.24f, 0.30f)
+                    x = (btn.bounds.left + 0.030f).coerceIn(0.66f, 0.71f),
+                    y = btn.bounds.centerY.coerceIn(0.25f, 0.29f)
                 )
             } else {
                 CONFIRM_BUTTON_C_POINT
@@ -149,9 +147,12 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
             w.normalized == "0" && w.bounds.centerX in 0.55f..0.67f && w.bounds.centerY in 0.06f..0.22f
         }
 
-    private fun confirmAction(screen: ScreenSnapshot, why: String): ScreenAction {
+    private fun confirmAction(screen: ScreenSnapshot, slots: List<TeamSlotState>, why: String): ScreenAction {
+        if (emptyMode && slots.all { it == TeamSlotState.EMPTY }) {
+            return ScreenAction.Wait("Slots vazios; aguardando personagens antes de clicar em CRIE", delayMs = 350L)
+        }
         return ScreenAction.Tap(
-            point = resolveConfirmLetterCPoint(screen),
+            point = resolveConfirmCriePoint(screen),
             label = "CONFIRMAR_EQUIPE",
             reason = why
         )
@@ -159,7 +160,12 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
 
     override fun decide(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction {
         if (isSortMenuOpen(screen)) {
-            return ScreenAction.Tap(NormPoint(0.50f, 0.20f), "FECHAR_CLASSIFICAR", "Fechar menu de classificacao aberto")
+            return ScreenAction.Tap(
+                NormPoint(0.30f, 0.945f),
+                "FECHAR_CLASSIFICAR",
+                "Fechar menu de classificacao em area segura",
+                postDelayMs = 400L
+            )
         }
 
         val sinceLastGesture = screen.timestampMs - state.lastGestureAtMs
@@ -177,7 +183,7 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
         }
 
         if (!emptyMode && noSubstitutionsLeft(screen)) {
-            return confirmAction(screen, "Sem substituicoes restantes; confirmar")
+            return confirmAction(screen, slots, "Sem substituicoes restantes; confirmar")
         }
 
         val valid = config.validated()
@@ -187,20 +193,20 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
         val placedTexts = slots.indices
             .map { screen.topSlotHeroes.getOrNull(it).orEmpty() }
 
-        // Se todos os personagens configurados ja aparecem nos 3 slots superiores, confirma direto
         val nonEmptyTargets = slotTargets.filter { !it.isEmpty }
         val allConfiguredHeroesInPlace = nonEmptyTargets.isNotEmpty() &&
             nonEmptyTargets.all { target -> placedTexts.any { coversTarget(it, target) } }
 
         if (allConfiguredHeroesInPlace) {
-            return confirmAction(screen, "Todos os personagens da equipe estao nos slots; confirmar")
+            return confirmAction(screen, slots, "Todos os personagens da equipe estao nos slots; clicar em CRIE")
         }
 
         val openSlots = slots.indices.filter { slots[it] == TeamSlotState.EMPTY || slots[it] == TeamSlotState.DEAD }
         if (openSlots.isEmpty()) {
             return confirmAction(
                 screen,
-                "Equipe pronta; tocar em ${if (emptyMode) "CRIE SUA EQUIPE" else "CONFIRMAR"}"
+                slots,
+                "Equipe pronta; tocar em ${if (emptyMode) "CRIE" else "CONFIRMAR"}"
             )
         }
 
@@ -209,7 +215,7 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
             target != null && !target.isEmpty && placedTexts.none { coversTarget(it, target) }
         }
         if (activeOpen.isEmpty()) {
-            return confirmAction(screen, "Nada mais a preencher nos slots abertos; confirmar")
+            return confirmAction(screen, slots, "Nada mais a preencher nos slots abertos; clicar em CRIE")
         }
 
         val pairs: List<Pair<Int, RosterCardInfo>> = activeOpen.flatMap { slotIndex ->
