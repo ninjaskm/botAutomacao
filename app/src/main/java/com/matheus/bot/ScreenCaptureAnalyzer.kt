@@ -48,7 +48,7 @@ class ScreenCaptureAnalyzer {
 
     private fun isInsideBotOverlay(b: NormRect): Boolean {
         val inLeftOverlay = b.centerX < 0.22f && b.centerY < 0.15f
-        val inRightOverlay = b.centerX > 0.80f && b.centerY < 0.21f
+        val inRightOverlay = b.centerX > 0.78f && b.centerY < 0.26f
         return inLeftOverlay || inRightOverlay
     }
 
@@ -282,7 +282,7 @@ class ScreenCaptureAnalyzer {
         rawWords: List<OcrWord>
     ): FloatArray {
         // Ordem real no HUD do jogo (esquerda -> direita):
-        // Ult/Poder 3 (0.115f, icone vermelho/roxo), Poder 2 (0.230f, digito 2), Poder 1 (0.340f, digito 1)
+        // Ult/Poder 3 (0.115f), Poder 2 (0.230f), Poder 1 (0.340f)
         // Retorno: result[0]=Poder 1, result[1]=Poder 2, result[2]=Poder 3 (Ult)
         val slots = listOf(
             Triple(3, 0.115f, 0.055f..0.175f),
@@ -293,18 +293,17 @@ class ScreenCaptureAnalyzer {
         val result = FloatArray(3)
 
         for ((powerIndex, centerX, xRange) in slots) {
-            val colorScore = measureRedPurpleScore(bitmap, centerX)
+            val colorScore = measureRedPurpleScore(bitmap, centerX, isUlt = (powerIndex == 3))
             val combined = if (powerIndex == 3) {
-                // Ult exibe icone vermelho/roxo sem numero: normaliza para 100% quando ativo
-                (colorScore / 0.45f).coerceIn(0f, 1f)
+                // Ult cheia: normaliza para 100% acima de 0.32f; vazia fica abaixo de 0.20f
+                if (colorScore >= 0.32f) 1.0f else (colorScore / 0.36f).coerceIn(0f, 0.85f)
             } else {
                 val digitDetected = hasBottomPowerDigit(rawWords, powerIndex, xRange)
-                if (digitDetected && colorScore >= 0.28f) {
+                val fullCutoff = if (digitDetected) 0.22f else 0.30f
+                if (colorScore >= fullCutoff) {
                     1.0f
-                } else if (digitDetected) {
-                    (colorScore / 0.35f).coerceIn(0f, 0.90f)
                 } else {
-                    (colorScore / 0.65f).coerceIn(0f, 1f)
+                    (colorScore / (fullCutoff * 1.15f)).coerceIn(0f, 0.85f)
                 }
             }
             result[powerIndex - 1] = combined
@@ -332,12 +331,17 @@ class ScreenCaptureAnalyzer {
         }
     }
 
-    private fun measureRedPurpleScore(bitmap: Bitmap, centerX: Float): Float {
+    private fun measureRedPurpleScore(bitmap: Bitmap, centerX: Float, isUlt: Boolean = false): Float {
         var totalSamples = 0
         var activeHits = 0f
 
-        val dxOffsets = listOf(-0.028f, -0.014f, 0f, 0.014f, 0.028f)
-        val dyOffsets = listOf(0.875f, 0.895f, 0.915f, 0.935f)
+        // Amostra principalmente as laterais do segmento (evita o numero branco 1/2 no centro)
+        val dxOffsets = if (isUlt) {
+            listOf(-0.036f, -0.022f, -0.010f, 0.010f, 0.022f, 0.036f)
+        } else {
+            listOf(-0.034f, -0.022f, -0.012f, 0.012f, 0.022f, 0.034f)
+        }
+        val dyOffsets = listOf(0.880f, 0.898f, 0.914f, 0.930f)
 
         for (dx in dxOffsets) {
             for (ny in dyOffsets) {
@@ -347,19 +351,19 @@ class ScreenCaptureAnalyzer {
                 val b = Color.blue(c) / 255f
                 totalSamples++
 
-                val isPurple = b >= 0.54f && r >= 0.34f && (b - g) >= 0.14f
-                val isRed = r >= 0.60f && (r - g) >= 0.24f && (r - b) >= 0.20f
-                val isGlowCore = r >= 0.78f && b >= 0.78f && g >= 0.58f
+                val isPurple = b >= 0.46f && r >= 0.30f && (b - g) >= 0.11f
+                val isRed = r >= 0.52f && (r - g) >= 0.20f && (r - b) >= 0.15f
+                val isMagentaGlow = r >= 0.62f && b >= 0.55f && (r + b - 2f * g) >= 0.28f
 
                 when {
                     isPurple || isRed -> activeHits += 1.0f
-                    isGlowCore -> activeHits += 0.85f
+                    isMagentaGlow -> activeHits += 0.90f
                 }
             }
         }
 
         if (totalSamples == 0) return 0f
-        return (activeHits / (totalSamples * 0.62f)).coerceIn(0f, 1f)
+        return (activeHits / (totalSamples * 0.55f)).coerceIn(0f, 1f)
     }
 
     private fun detectMiniGame(
