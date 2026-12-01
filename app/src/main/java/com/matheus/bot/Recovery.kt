@@ -44,7 +44,7 @@ object Recovery {
     }
 
     fun recover(screen: ScreenSnapshot): ScreenAction {
-        val safeBtn = screen.findWord(*SAFE_RECOVERY_KEYWORDS, yRange = 0.40f..1.0f)
+        val safeBtn = screen.findWord(*SAFE_RECOVERY_KEYWORDS, yRange = 0.40f..0.99f)
         if (safeBtn != null) {
             return ScreenAction.Tap(
                 point = NormPoint(safeBtn.bounds.centerX, safeBtn.bounds.centerY),

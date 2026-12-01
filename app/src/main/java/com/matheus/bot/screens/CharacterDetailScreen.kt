@@ -5,8 +5,15 @@ import com.matheus.bot.*
 class CharacterDetailScreen : ScreenModule {
     override val id: Sc = Sc.DETALHE
 
-    private var openAttemptsInDetail: Int = 0
-    private var lastAttemptAtMs: Long = 0L
+    companion object {
+        @Volatile private var openAttemptsInDetail: Int = 0
+        @Volatile private var lastAttemptAtMs: Long = 0L
+
+        fun resetCounters() {
+            openAttemptsInDetail = 0
+            lastAttemptAtMs = 0L
+        }
+    }
 
     private fun isOtherKnownScreen(screen: ScreenSnapshot): Boolean {
         return screen.hasWord("SOBREVIVENTE", yRange = 0.0f..0.15f) ||

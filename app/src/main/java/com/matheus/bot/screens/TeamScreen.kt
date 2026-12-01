@@ -172,7 +172,7 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
                 ?: NormPoint(0.16f, 0.945f)
             return ScreenAction.Tap(
                 point = cancelPoint,
-                label = "CONFIRMAR_EQUIPE",
+                label = "CANCELAR_SUBSTITUICOES",
                 reason = "$why -> sair via CANCELAR",
                 postDelayMs = 750L
             )

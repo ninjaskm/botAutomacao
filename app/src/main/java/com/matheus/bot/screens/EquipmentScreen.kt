@@ -7,6 +7,11 @@ class EquipmentScreen : ScreenModule {
     override val id: Sc = Sc.EQUIPAMENTO
 
     companion object {
+        @Volatile private var globalResetGeneration: Int = 0
+        fun resetCounters() {
+            globalResetGeneration++
+        }
+
         const val SEARCH_SWIPE_FROM_X = 0.53f
         const val SEARCH_SWIPE_TO_X = 0.32f
         const val GEAR_ROW_Y = 0.680f
@@ -18,10 +23,12 @@ class EquipmentScreen : ScreenModule {
         const val SCROLL_SETTLE_MS = 650L
     }
 
-    private var actionAttempts: Int = 0
-    private var lastStepAtMs: Long = 0L
-    private var waitingPostDrag: Boolean = false
-    private var lastTrackedSlot: Int = -1
+    @Volatile private var actionAttempts: Int = 0
+    @Volatile private var lastStepAtMs: Long = 0L
+    @Volatile private var waitingPostDrag: Boolean = false
+    @Volatile private var lastTrackedSlot: Int = -1
+    @Volatile private var localSearchStartedAtMs: Long = 0L
+    @Volatile private var localSearchForward: Boolean = true
 
     private val slotCentersX = listOf(0.340f, 0.510f, 0.680f)
 
@@ -159,6 +166,8 @@ class EquipmentScreen : ScreenModule {
             actionAttempts = 0
             waitingPostDrag = false
             lastTrackedSlot = state.activeEquipmentSlot
+            localSearchStartedAtMs = 0L
+            localSearchForward = true
         }
 
         val sinceLastGesture = screen.timestampMs - state.lastGestureAtMs
@@ -246,12 +255,14 @@ class EquipmentScreen : ScreenModule {
 
             // 4. Continua procurando na barra inferior se nenhum alvo estiver visivel
             val phaseMs = minOf(valid.equipmentPhaseSec, 20) * 1000L
-            val elapsedInPhase = if (state.sweepPhaseStartedAtMs > 0L) {
-                screen.timestampMs - state.sweepPhaseStartedAtMs
-            } else {
-                0L
+            if (localSearchStartedAtMs == 0L) {
+                localSearchStartedAtMs = screen.timestampMs
             }
-            val forward = if (elapsedInPhase >= phaseMs) !state.sweepDirectionForward else state.sweepDirectionForward
+            if ((screen.timestampMs - localSearchStartedAtMs) >= phaseMs) {
+                localSearchForward = !localSearchForward
+                localSearchStartedAtMs = screen.timestampMs
+            }
+            val forward = localSearchForward
             val startX = if (forward) SEARCH_SWIPE_FROM_X else SEARCH_SWIPE_TO_X
             val endX = if (forward) SEARCH_SWIPE_TO_X else SEARCH_SWIPE_FROM_X
             lastStepAtMs = screen.timestampMs

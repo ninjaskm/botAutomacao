@@ -6,7 +6,7 @@ class HomeScreen : ScreenModule {
     override val id: Sc = Sc.HOME
 
     override fun matches(screen: ScreenSnapshot): Boolean {
-        if (screen.hasWord("REPETIR", "PARAR E RECEBER", "AUMENTO DE SAUDE", "LUTA DE", "SUBREVIVEN", "SUDNEVIVEN", "SUBKEYIVEN", "SUBSTITUICOES", "CLASSIFICAR POR", "CRIE SUA EQUIPE", "EQUIPAMENTO", "MELHORIAS DE SUPORTE", "CHANCE DE CRITICO", "DANO CRITICO", "TOQUE PARA VER", "NIVEL ATUAL", "MELHORAR", "VOLTAR")) {
+        if (screen.hasWord("DERROTA", "VITORIA", "CONTINUAR", "AVANCAR", "DERROTADO", "REPETIR", "PARAR E RECEBER", "AUMENTO DE SAUDE", "LUTA DE", "SUBREVIVEN", "SUDNEVIVEN", "SUBKEYIVEN", "SUBSTITUICOES", "CLASSIFICAR POR", "CRIE SUA EQUIPE", "EQUIPAMENTO", "MELHORIAS DE SUPORTE", "CHANCE DE CRITICO", "DANO CRITICO", "TOQUE PARA VER", "NIVEL ATUAL", "MELHORAR", "VOLTAR")) {
             return false
         }
         if (screen.words.any { val n = it.normalized; n.contains("SOBREVIV") || n.contains("SUBKEY") || (n.contains("PARAR") && n.contains("RECEBER")) || n.contains("SAUDE") }) return true

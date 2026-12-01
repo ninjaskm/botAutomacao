@@ -13,11 +13,11 @@ class ProgressScreens(override val id: Sc) : ScreenModule {
 
     override fun matches(screen: ScreenSnapshot): Boolean {
         if (targetKeywords.isEmpty()) return false
-        return screen.findWord(*targetKeywords, yRange = 0.40f..0.95f) != null
+        return screen.findWord(*targetKeywords, yRange = 0.40f..0.98f) != null
     }
 
     override fun decide(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction {
-        val btn = screen.findWord(*targetKeywords, yRange = 0.40f..0.95f)
+        val btn = screen.findWord(*targetKeywords, yRange = 0.40f..0.98f)
             ?: return ScreenAction.Wait("Botão de avanço desapareceu")
 
         if (state.lastMenuTapLabel == btn.normalized &&

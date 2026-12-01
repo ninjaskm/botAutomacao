@@ -21,7 +21,10 @@ object MiniGameExecutor {
             MiniGameKind.TAP_CIRCLE -> {
                 while (System.currentTimeMillis() < deadline) {
                     gestureDriver.tap(hint.targetPoint)
-                    delay(8L)
+                    if (System.currentTimeMillis() < deadline) {
+                        gestureDriver.tap(hint.targetPoint)
+                    }
+                    delay(1L)
                 }
             }
 
@@ -170,8 +173,12 @@ object MiniGameExecutor {
                 }
             }
             val (start, end) = arrowVector(currentDir)
-            gestureDriver.swipe(start, end, durationMs = 85L)
-            delay(45L)
+            gestureDriver.swipe(start, end, durationMs = 60L)
+            if (System.currentTimeMillis() < deadline) {
+                delay(15L)
+                gestureDriver.swipe(start, end, durationMs = 60L)
+            }
+            delay(20L)
         }
     }
 

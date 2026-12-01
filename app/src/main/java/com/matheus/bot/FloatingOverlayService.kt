@@ -617,7 +617,7 @@ class FloatingOverlayService : Service() {
     }
 
     private fun updateHud(text: String) {
-        val lastAt = lastSpecialTriggeredAtMs
+        val limitMs = ConfigStore.load(this).power1AfterSec * 2200L; if (limitMs > 0L && lastSpecialTriggeredAtMs > 0L && (System.currentTimeMillis() - lastSpecialTriggeredAtMs) >= limitMs) { lastSpecialTriggeredAtMs = 0L }; val lastAt = lastSpecialTriggeredAtMs
         val timerLabel = if (lastAt > 0L) {
             val elapsedSec = ((System.currentTimeMillis() - lastAt).coerceAtLeast(0L)) / 1000.0
             String.format(java.util.Locale.US, "Ult. esp: %.1fs", elapsedSec)

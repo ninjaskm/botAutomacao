@@ -3,8 +3,14 @@ package com.matheus.bot.screens
 import com.matheus.bot.*
 
 class ReplacementScreen(
-    private val votes: ConfirmationVotes = ConfirmationVotes(2000L)
+    private val votes: ConfirmationVotes = sharedVotes
 ) : ScreenModule {
+    companion object {
+        private val sharedVotes = ConfirmationVotes(2000L)
+        fun resetVotes() {
+            sharedVotes.reset()
+        }
+    }
     override val id: Sc = Sc.CONFIRMA
 
     private fun findConfirmButton(screen: ScreenSnapshot): OcrWord? {

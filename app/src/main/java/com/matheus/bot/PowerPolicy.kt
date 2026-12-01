@@ -29,7 +29,7 @@ class PowerAttemptGuard(
 
 object PowerPolicy {
     const val EV_WINDOW_DURATION_MS = 5000L
-    const val POST_COMBO_POWER_DELAY_MS = 420L
+    const val POST_COMBO_POWER_DELAY_MS = 300L
     const val COMBO_PAUSE_AFTER_POWER_MS = 130L
     const val MINIGAME_POLL_INTERVAL_MS = 55L
     const val MINIGAME_EXECUTION_LIMIT_MS = 2700L

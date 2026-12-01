@@ -9,6 +9,9 @@ class Brain(
     fun resetForNewCycle(nowMs: Long) {
         BotTraceLogger.clear()
         PowerPolicy.attemptGuard.reset()
+        com.matheus.bot.screens.CharacterDetailScreen.resetCounters()
+        com.matheus.bot.screens.EquipmentScreen.resetCounters()
+        com.matheus.bot.screens.ReplacementScreen.resetVotes()
         state = BotRuntimeState(
             idleMarkAtMs = nowMs,
             needsEquipmentCheckInCycle = false,
@@ -39,21 +42,25 @@ class Brain(
                 it.bounds.centerY in 0.0f..0.18f && it.normalized.contains("LUTA DE")
             }
             val parsedFightNum = fightHeader?.normalized
-                ?.let { Regex("(\d+)").find(it)?.groupValues?.getOrNull(1)?.toIntOrNull() }
+                ?.let { Regex("SOBREVIVENTE\\s*(\\d+)").find(it)?.groupValues?.getOrNull(1)?.toIntOrNull()
+                    ?: Regex("(\\d+)").find(it)?.groupValues?.getOrNull(1)?.toIntOrNull() }
             if (parsedFightNum != null && parsedFightNum >= 1) {
                 val completedFights = (parsedFightNum - 1).coerceAtLeast(0)
-                if (completedFights > state.fightsStarted) {
-                    state = state.copy(fightsStarted = completedFights)
+                // Atualiza se avancou no jogo OU se uma nova run comecou na luta 1 enquanto o bot estava preso em luta antiga
+                if (completedFights > state.fightsStarted || (parsedFightNum == 1 && state.fightsStarted > 1)) {
+                    state = state.copy(
+                        fightsStarted = completedFights,
+                        hasBackupTeamAvailable = if (parsedFightNum == 1) true else state.hasBackupTeamAvailable,
+                        usingBackupTeam = if (parsedFightNum == 1) false else state.usingBackupTeam
+                    )
                 }
             }
         }
 
         val aliveSlotsNow = screen.teamSlots.count { it == TeamSlotState.ALIVE }
-        val heroNamesNow = screen.topSlotHeroes.count { it.isNotBlank() }
         val slotJustFilled = (module.id == Sc.EQUIPE_VAZIA || module.id == Sc.SUBSTITUICOES) &&
             state.lastDraggedCardIndex >= 0 &&
-            aliveSlotsNow > state.lastDraggedCardIndex &&
-            heroNamesNow >= aliveSlotsNow
+            aliveSlotsNow > state.lastDraggedCardIndex
 
         if (slotJustFilled || (module.id != Sc.EQUIPE_VAZIA && module.id != Sc.SUBSTITUICOES &&
             (state.rosterSkipOffset != 0 || state.sameCardDragAttempts != 0))
@@ -171,8 +178,6 @@ class Brain(
                     if (screenId == Sc.LOBBY_VIVO && !isDuplicateFightTap) {
                         nextFights += 1
                     }
-                    nextNeedsEquip = false
-                    nextPendingSlots = emptyList()
                 }
                 if (action.label == "PARAR_E_RECEBER") {
                     nextStopRequested = true
@@ -181,6 +186,9 @@ class Brain(
                 }
                 if (action.label == "EQUIPE" && screenId == Sc.LOBBY_MORTO) {
                     nextUsingBackup = true
+                }
+                if (action.label == "CANCELAR_SUBSTITUICOES") {
+                    nextBackup = false
                 }
                 if (action.label == "CONFIRMAR_EQUIPE") {
                     if (screenId == Sc.SUBSTITUICOES) {
