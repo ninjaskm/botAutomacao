@@ -281,25 +281,33 @@ class ScreenCaptureAnalyzer {
         bitmap: Bitmap,
         rawWords: List<OcrWord>
     ): FloatArray {
-        // Ordem das barras no HUD inferior do Injustice: [0]=Poder 1 (esquerda), [1]=Poder 2 (meio), [2]=Poder 3/Ult (direita)
+        // Ordem real no HUD do jogo (esquerda -> direita):
+        // Ult/Poder 3 (0.115f, icone vermelho/roxo), Poder 2 (0.230f, digito 2), Poder 1 (0.340f, digito 1)
+        // Retorno: result[0]=Poder 1, result[1]=Poder 2, result[2]=Poder 3 (Ult)
         val slots = listOf(
-            Triple(1, 0.115f, 0.055f..0.175f),
+            Triple(3, 0.115f, 0.055f..0.175f),
             Triple(2, 0.230f, 0.175f..0.285f),
-            Triple(3, 0.340f, 0.285f..0.395f)
+            Triple(1, 0.340f, 0.285f..0.395f)
         )
 
         val result = FloatArray(3)
 
-        for ((index, centerX, xRange) in slots) {
-            val digitDetected = hasBottomPowerDigit(rawWords, index, xRange)
+        for ((powerIndex, centerX, xRange) in slots) {
             val colorScore = measureRedPurpleScore(bitmap, centerX)
-
-            val combined = if (digitDetected) {
-                (colorScore * 1.18f).coerceIn(0f, 1f)
+            val combined = if (powerIndex == 3) {
+                // Ult exibe icone vermelho/roxo sem numero: normaliza para 100% quando ativo
+                (colorScore / 0.45f).coerceIn(0f, 1f)
             } else {
-                (colorScore * 0.82f).coerceIn(0f, 1f)
+                val digitDetected = hasBottomPowerDigit(rawWords, powerIndex, xRange)
+                if (digitDetected && colorScore >= 0.28f) {
+                    1.0f
+                } else if (digitDetected) {
+                    (colorScore / 0.35f).coerceIn(0f, 0.90f)
+                } else {
+                    (colorScore / 0.65f).coerceIn(0f, 1f)
+                }
             }
-            result[index - 1] = combined
+            result[powerIndex - 1] = combined
         }
 
         return result

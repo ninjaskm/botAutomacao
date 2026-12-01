@@ -273,7 +273,7 @@ class FloatingOverlayService : Service() {
         root.addView(body)
         debugOverlayView = root
 
-        val expandedWidth = dp(148)
+        val expandedWidth = dp(178)
         val debugParams = WindowManager.LayoutParams(
             expandedWidth,
             WindowManager.LayoutParams.WRAP_CONTENT,
@@ -421,9 +421,9 @@ class FloatingOverlayService : Service() {
                     val p = snapshot.powerBrightness
                     val p1 = ((p.getOrNull(0) ?: 0f) * 100).toInt()
                     val p2 = ((p.getOrNull(1) ?: 0f) * 100).toInt()
-                    val p3 = ((p.getOrNull(2) ?: 0f) * 100).toInt()
+                    val ult = ((p.getOrNull(2) ?: 0f) * 100).toInt()
                     val mg = if (snapshot.miniGame.kind != MiniGameKind.NONE) " MG:${snapshot.miniGame.kind}" else ""
-                    val sensorsInfo = "C:${if (snapshot.isCombatHudDetected) "S" else "N"} P:$p1/$p2/$p3%$mg"
+                    val sensorsInfo = "Ult:$ult | P2:$p2 | P1:$p1$mg"
 
                     updateHud(screenInfo)
                     updateDebugHud(screenInfo, actionInfo, ocrWords, sensorsInfo)
