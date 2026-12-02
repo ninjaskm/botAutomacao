@@ -6,9 +6,9 @@ object LobbyFightParser {
             it.bounds.centerY in 0.0f..0.18f && it.normalized.contains("LUTA DE")
         } ?: return state
 
-        val parsedFightNum = Regex("SOBREVIVENTE\s*(\d+)").find(fightHeader.normalized)
+        val parsedFightNum = Regex("SOBREVIVENTE\\s*(\\d+)").find(fightHeader.normalized)
             ?.groupValues?.getOrNull(1)?.toIntOrNull()
-            ?: Regex("(\d+)").find(fightHeader.normalized)?.groupValues?.getOrNull(1)?.toIntOrNull()
+            ?: Regex("(\\d+)").find(fightHeader.normalized)?.groupValues?.getOrNull(1)?.toIntOrNull()
             ?: return state
 
         if (parsedFightNum < 1) return state

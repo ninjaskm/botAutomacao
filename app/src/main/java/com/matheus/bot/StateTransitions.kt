@@ -64,6 +64,9 @@ fun BotRuntimeState.afterTap(
         nextNeedsEquip = false
         nextPendingSlots = emptyList()
     }
+    if (action.label == "DETALHE_VOLTAR") {
+        nextPendingSlots = nextPendingSlots.filterNot { it == activeEquipmentSlot }
+    }
     if (action.label == "EQUIPE" && screenId == Sc.LOBBY_MORTO) {
         nextUsingBackup = true
     }

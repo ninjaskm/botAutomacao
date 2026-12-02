@@ -20,7 +20,7 @@ class ScreenCaptureAnalyzer {
     private val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
 
     fun probeCombatFast(bitmap: Bitmap): FastCombatProbe {
-        val powerBrightness = measurePowerByDigitsAndColor(bitmap, emptyList())
+        val powerBrightness = SpecialHudDetector.analyze(bitmap).toFloatArray()
         val hasVisualMiniGame = hasVerticalBarTrack(bitmap) ||
             hasGlowingTapDot(bitmap, 0.585f, 0.655f) ||
             hasGlowingTapDot(bitmap, 0.585f, 0.580f) ||
@@ -37,7 +37,7 @@ class ScreenCaptureAnalyzer {
     suspend fun analyze(bitmap: Bitmap, timestampMs: Long): ScreenSnapshot {
         val rawWords = runOcr(bitmap)
         val words = rawWords.filterNot { isInsideBotOverlay(it.bounds) }
-        val powerBrightness = measurePowerByDigitsAndColor(bitmap, rawWords)
+        val powerBrightness = SpecialHudDetector.analyze(bitmap).toFloatArray()
         val miniGame = detectMiniGame(bitmap, rawWords)
         val isJokerLastLaugh = detectJokerLastLaugh(bitmap, words)
         val isCombatHud = !isJokerLastLaugh && detectCombatHud(bitmap, words, miniGame)
@@ -114,7 +114,6 @@ class ScreenCaptureAnalyzer {
         return (0.299f * Color.red(c) + 0.587f * Color.green(c) + 0.114f * Color.blue(c)) / 255f
     }
 
-
     /**
 - Analisa os 3 slots superiores da equipe (x = 0.10, 0.27, 0.45):
 - - EMPTY: interior escuro uniforme (sem carta)
@@ -188,7 +187,6 @@ class ScreenCaptureAnalyzer {
     private fun inspectBottomRosterCards(bitmap: Bitmap, words: List<OcrWord>): List<RosterCardInfo> {
         val portraitYs = listOf(0.55f, 0.63f, 0.71f)
 
-        // Filtra apenas linhas de variante e nome dentro da faixa inferior das cartas (ignora nivel no topo e dano/vida embaixo)
         val textLines = words
             .filter { w ->
                 w.bounds.centerY in 0.66f..0.81f &&
@@ -202,7 +200,6 @@ class ScreenCaptureAnalyzer {
             }
             .sortedBy { it.bounds.centerX }
 
-        // Agrupa variante (linha de cima) e nome (linha de baixo) pela proximidade horizontal (largura da carta ~0.145)
         val groups = mutableListOf<MutableList<OcrWord>>()
         for (w in textLines) {
             val bestGroup = groups.minByOrNull { g ->
@@ -214,7 +211,6 @@ class ScreenCaptureAnalyzer {
                 kotlin.math.abs(w.bounds.centerX - gCenter)
             } ?: Float.MAX_VALUE
 
-            // Evita juntar duas linhas na mesma altura Y (que pertencem a cartas vizinhas)
             val sameRowConflict = bestGroup?.any { kotlin.math.abs(it.bounds.centerY - w.bounds.centerY) < 0.018f } == true
             if (bestGroup != null && bestDist < 0.068f && !sameRowConflict) {
                 bestGroup.add(w)
@@ -264,7 +260,6 @@ class ScreenCaptureAnalyzer {
             }
             val isKnockedOutCard = whiteTombHits >= 4
 
-            // Ignora linhas de atributos (ex: "9.022 23K 141", "35K 87K 209") e nivel/promocao
             val nameLines = lines.filter { line ->
                 val txt = line.normalized
                 val letters = txt.count { it in 'A'..'Z' }
@@ -288,18 +283,23 @@ class ScreenCaptureAnalyzer {
             )
         }.sortedBy { it.centerX }
     }
-    private fun measurePowerByDigitsAndColor(
-        bitmap: Bitmap,
-        rawWords: List<OcrWord>
-    ): FloatArray {
+
+    private data class PowerBadgeMetrics(
+        val crimsonHits: Int,
+        val purpleHits: Int,
+        val goldHits: Int,
+        val diamondPeakHits: Int
+    )
+
+    private fun measurePowerByDigitsAndColor(bitmap: Bitmap, rawWords: List<OcrWord>): FloatArray {
         // Posicao real das 3 caixas no rodape (da direita para a esquerda):
-        // Poder 1: centro x = 0.342 (faixa 0.290..0.395)
-        // Poder 2: centro x = 0.230 (faixa 0.175..0.285)
-        // Poder 3 (Ult): centro x = 0.110 (faixa 0.045..0.165)
+        // Poder 1: centro x = 0.365 (faixa 0.305..0.430)
+        // Poder 2: centro x = 0.232 (faixa 0.172..0.292)
+        // Poder 3 (Ult): centro x = 0.100 (faixa 0.040..0.160)
         val slots = listOf(
-            Triple(1, 0.342f, 0.290f..0.395f),
-            Triple(2, 0.230f, 0.175f..0.285f),
-            Triple(3, 0.110f, 0.045f..0.165f)
+            Triple(1, 0.365f, 0.305f..0.430f),
+            Triple(2, 0.232f, 0.172f..0.292f),
+            Triple(3, 0.100f, 0.040f..0.160f)
         )
 
         val result = FloatArray(3)
@@ -317,21 +317,29 @@ class ScreenCaptureAnalyzer {
                 continue
             }
 
-            val badgeScore = measureCenterBadgeScore(bitmap, centerX)
+            val metrics = measureCenterBadgeMetrics(bitmap, centerX)
             val digitDetected = hasBottomPowerDigit(rawWords, powerIndex, xRange)
 
-            // No print real, quando carregado, o centro da caixa exibe o emblema roxo/vermelho (badgeScore >= 0.12)
-            // Enquanto vazio/carregando (como a caixa da esquerda), badgeScore fica ~0.00
+            // Evita falso positivo de roupas/fundo roxo atras da barra semitransparente:
+            // Poder 1 e 2 exigem o icone/numero vermelho vivo no miolo + contorno/losango roxo
             val isReady = if (powerIndex == 3) {
-                badgeScore >= 0.18f || (digitDetected && badgeScore >= 0.12f)
+                metrics.goldHits >= 6 && metrics.diamondPeakHits >= 1
             } else {
-                (digitDetected && badgeScore >= 0.08f) || badgeScore >= 0.12f
+                val hasCrimsonIcon = metrics.crimsonHits >= 2
+                val hasDiamondBody = metrics.purpleHits >= 3 || digitDetected
+                val hasDiamondFrame = metrics.diamondPeakHits >= 1 || digitDetected
+                hasCrimsonIcon && hasDiamondBody && hasDiamondFrame
             }
 
             result[powerIndex - 1] = if (isReady) {
                 1.0f
             } else {
-                (badgeScore / 0.14f).coerceIn(0f, 0.90f)
+                val partial = if (powerIndex == 3) {
+                    (metrics.goldHits / 8f).coerceIn(0f, 0.85f)
+                } else {
+                    ((metrics.crimsonHits * 2 + metrics.purpleHits) / 14f).coerceIn(0f, 0.85f)
+                }
+                partial
             }
         }
 
@@ -357,38 +365,50 @@ class ScreenCaptureAnalyzer {
         }
     }
 
-    private fun measureCenterBadgeScore(bitmap: Bitmap, centerX: Float): Float {
-        // Amostra o miolo do losango onde aparecem o fundo roxo/lilas e o raio/numero vermelho
+    private fun measureCenterBadgeMetrics(bitmap: Bitmap, centerX: Float): PowerBadgeMetrics {
         val dxOffsets = listOf(-0.018f, -0.012f, -0.006f, 0.0f, 0.006f, 0.012f, 0.018f)
         val dyOffsets = listOf(0.896f, 0.906f, 0.916f, 0.926f)
-        var hits = 0f
-        var total = 0
+        var crimsonHits = 0
+        var purpleHits = 0
+        var goldHits = 0
 
         for (dx in dxOffsets) {
+            val isInnerCore = kotlin.math.abs(dx) <= 0.012f
             for (ny in dyOffsets) {
                 val c = samplePixel(bitmap, centerX + dx, ny)
                 val r = Color.red(c) / 255f
                 val g = Color.green(c) / 255f
                 val b = Color.blue(c) / 255f
-                total++
 
-                // Fundo roxo/magenta do losango ativo (b e r maiores que g)
-                val isPurpleEmblem = b >= 0.34f && r >= 0.26f && (b - g) >= 0.10f
-                // Raio / numero vermelho vivo dentro do losango ativo
-                val isCrimsonIcon = r >= 0.45f && (r - g) >= 0.18f && (r - b) >= 0.08f
+                // Raio / numero vermelho vivo dentro do miolo do losango
+                val isCrimsonIcon = isInnerCore && r >= 0.48f && (r - g) >= 0.22f && (r - b) >= 0.12f
+                // Fundo roxo/magenta do losango ativo
+                val isPurpleEmblem = b >= 0.34f && r >= 0.26f && (b - g) >= 0.10f && (r - g) >= 0.06f
                 // Brilho dourado/laranja quando o Ult (3) esta cheio
-                val isGoldUlt = r >= 0.62f && g >= 0.34f && b <= 0.28f && (r - b) >= 0.34f
+                val isGoldUlt = r >= 0.64f && g >= 0.36f && b <= 0.26f && (r - b) >= 0.36f
 
-                if (isPurpleEmblem || isCrimsonIcon || isGoldUlt) {
-                    hits += 1f
-                }
+                if (isCrimsonIcon) crimsonHits++
+                if (isPurpleEmblem) purpleHits++
+                if (isGoldUlt) goldHits++
             }
         }
 
-        return if (total == 0) 0f else (hits / total.toFloat()).coerceIn(0f, 1f)
+        // Ponta superior prateada do losango que sobressai acima da barra (y ~ 0.874..0.882)
+        var diamondPeakHits = 0
+        for (dx in listOf(-0.004f, 0.0f, 0.004f)) {
+            for (ny in listOf(0.874f, 0.878f, 0.882f)) {
+                val lum = sampleLuminance(bitmap, centerX + dx, ny)
+                if (lum >= 0.55f) diamondPeakHits++
+            }
+        }
+
+        return PowerBadgeMetrics(
+            crimsonHits = crimsonHits,
+            purpleHits = purpleHits,
+            goldHits = goldHits,
+            diamondPeakHits = diamondPeakHits
+        )
     }
-
-
 
     private fun detectMiniGame(
         bitmap: Bitmap,
@@ -419,7 +439,7 @@ class ScreenCaptureAnalyzer {
             )
         }
 
-        // 3. BARRA vs BOLINHA (exige texto de minigame, trilha/ponto de barra ou pontos da bolinha)
+        // 3. BARRA vs BOLINHA
         val hasTapText = has("TOQUE RAPIDO", "TOQUE RAPID", "T0QUE RAPID", "TOQUE")
         val hasBarTrack = hasVerticalBarTrack(bitmap)
         val hasBarDot = hasGlowingTapDot(bitmap, 0.585f, 0.655f) || hasGlowingTapDot(bitmap, 0.585f, 0.580f)
@@ -438,7 +458,6 @@ class ScreenCaptureAnalyzer {
     }
 
     private fun hasGlowingTapDot(bitmap: Bitmap, cx: Float, cy: Float): Boolean {
-        // Verifica nucleo branco/azulado brilhante da bolinha de toque e fundo escuro ao redor
         var brightCoreHits = 0
         for (dx in listOf(-0.006f, 0f, 0.006f)) {
             for (dy in listOf(-0.010f, 0f, 0.010f)) {
@@ -453,7 +472,6 @@ class ScreenCaptureAnalyzer {
         }
         if (brightCoreHits < 3) return false
 
-        // Confirma o interior escuro do anel em volta da bolinha (evita confundir com efeito claro de golpe)
         var darkRingHits = 0
         for ((dx, dy) in listOf(-0.032f to 0f, 0.032f to 0f, 0f to -0.055f, 0f to 0.055f)) {
             if (sampleLuminance(bitmap, cx + dx, cy + dy) < 0.48f) {
@@ -489,7 +507,6 @@ class ScreenCaptureAnalyzer {
         if (words.any { it.bounds.centerX in 0.72f..0.96f && (it.normalized.contains("LAST") || it.normalized.contains("LAUGH")) }) {
             return true
         }
-        // Visor verde de bilhetes "00" a esquerda (x = 0.13..0.21, y = 0.46..0.66)
         var greenHits = 0
         for (ix in 0 until 6) {
             val x = 0.13f + (0.08f * ix / 5f)
@@ -502,7 +519,6 @@ class ScreenCaptureAnalyzer {
                 if (g > 45 && g > r + 10 && g > b + 8) greenHits++
             }
         }
-        // Cartas roxas/magenta nas duas colunas laterais (evitando o simbolo preto central)
         var magentaHits = 0
         for (x in listOf(0.245f, 0.265f, 0.340f, 0.355f, 0.625f, 0.640f, 0.715f, 0.735f)) {
             for (i in 0 until 14) {
@@ -586,13 +602,7 @@ class ScreenCaptureAnalyzer {
         return hasPauseEmblem && hudFrameHits >= 12
     }
 
-    /**
-- Verifica brilho do botao CONFIRMAR ALTERACOES (y=0.270, x=0.685..0.81)
-- ou CRIE SUA EQUIPE (y=0.340, x=0.62..0.78).
-     */
     private fun detectConfirmButtonEnabled(bitmap: Bitmap): Boolean {
-        // Quando habilitado, o botao CRIE SUA EQUIPE / CONFIRMAR fica branco brilhante
-        // Amostra pontos dentro do botao evitando o texto escuro no meio (x = 0.56..0.82, y = 0.25..0.37)
         var brightHits = 0
         val sampleXs = listOf(0.57f, 0.60f, 0.66f, 0.72f, 0.78f, 0.81f)
         val sampleYs = listOf(0.24f, 0.27f, 0.32f, 0.36f)
@@ -609,8 +619,6 @@ class ScreenCaptureAnalyzer {
     }
 
     private fun countEmptyEquipmentSlots(bitmap: Bitmap): Int {
-        // Coordenadas calibradas por apocalipce_contencao_equipamentos.jpg:
-        // Os 3 slots superiores ficam em x = 0.330, 0.495, 0.660 e as estrelas do item em y = 0.220
         val slotCentersX = listOf(0.330f, 0.495f, 0.660f)
         var emptyCount = 0
         for (cx in slotCentersX) {
@@ -620,7 +628,6 @@ class ScreenCaptureAnalyzer {
                 val r = Color.red(c)
                 val g = Color.green(c)
                 val b = Color.blue(c)
-                // Estrela dourada/amarela: R e G altos e bem maiores que B
                 if (r > 130 && g > 100 && (r - b) > 55 && (g - b) > 35) {
                     goldStarHits++
                 }
@@ -654,5 +661,4 @@ class ScreenCaptureAnalyzer {
             GearCardInfo(index = idx, centerX = cx, name = name)
         }
     }
-
 }

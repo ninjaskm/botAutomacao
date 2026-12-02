@@ -1,7 +1,7 @@
 package com.matheus.bot
 
 object CombatTracking {
-    private const val GRACE_WINDOW_MS = 1200L
+    private const val GRACE_WINDOW_MS = 2200L
 
     fun resolveEffectiveModule(
         detectedModule: ScreenModule,

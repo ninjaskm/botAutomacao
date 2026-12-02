@@ -37,9 +37,9 @@ object PowerPolicy {
 
     // 1 a direita, 2 no meio, 3 (Ult) a esquerda
     val POWER_POINTS = mapOf(
-        1 to NormPoint(0.340f, 0.910f),
-        2 to NormPoint(0.230f, 0.910f),
-        3 to NormPoint(0.115f, 0.910f)
+        1 to NormPoint(0.365f, 0.910f),
+        2 to NormPoint(0.232f, 0.910f),
+        3 to NormPoint(0.100f, 0.910f)
     )
 
     fun selectReadyPower(
@@ -75,10 +75,9 @@ object PowerPolicy {
         val b2 = powerBrightness.getOrNull(1) ?: 0f
         val b3 = powerBrightness.getOrNull(2) ?: 0f
 
-        val p1Charged = b1 >= threshold
-        val p2Charged = p1Charged && b2 >= threshold
-        // Exige o limiar completo na 3a barra para nao tentar clicar na Ult antes de 100%
-        val p3Charged = p2Charged && b3 >= threshold
+        val p3Charged = b3 >= threshold
+        val p2Charged = b2 >= threshold || p3Charged
+        val p1Charged = b1 >= threshold || p2Charged
 
         val candidates = listOf(
             Triple(3, valid.usePower3, p3Charged),

@@ -1,5 +1,5 @@
 === RELATORIO DO CODIGO - BOT SOBREVIVENTE v1.002 (code 97) ===
-Gerado em: 01/12/2026 22:46:37
+Gerado em: 01/12/2026 23:11:38
 
 // ========================================================
 // ARQUIVO: app\src\main\java\com\matheus\bot\ArrowSolver.kt
@@ -454,8 +454,8 @@ class Brain(
         com.matheus.bot.screens.RouletteScreen.resetCounters()
         state = BotRuntimeState(
             idleMarkAtMs = nowMs,
-            needsEquipmentCheckInCycle = false,
-            pendingEquipmentSlots = emptyList(),
+            needsEquipmentCheckInCycle = true,
+            pendingEquipmentSlots = listOf(0, 1, 2),
             activeEquipmentSlot = -1,
             usingBackupTeam = false,
             equipmentVisitedInCurrentDetail = false,
@@ -535,6 +535,7 @@ class Brain(
         }
     }
 }
+
 
 // ========================================================
 // ARQUIVO: app\src\main\java\com\matheus\bot\CombatTracking.kt
@@ -1139,7 +1140,7 @@ class FloatingOverlayService : Service() {
                     } else {
                         val bitmap = acquireLatestBitmap()
                         if (bitmap == null) {
-                            delay(50.milliseconds)
+                            delay(35.milliseconds)
                             continue
                         }
                         val now = System.currentTimeMillis()
@@ -1151,7 +1152,9 @@ class FloatingOverlayService : Service() {
                     }
 
                     val action = brain.step(snapshot, config)
-                    if (brain.state.combatStartedAtMs == 0L && lastSpecialTriggeredAtMs != 0L) { lastSpecialTriggeredAtMs = 0L }
+                    if (brain.state.combatStartedAtMs == 0L && lastSpecialTriggeredAtMs != 0L) {
+                        lastSpecialTriggeredAtMs = 0L
+                    }
                     val screenInfo = "L:${brain.state.fightsStarted} | ${brain.state.statusMessage}"
                     val actionInfo = describeAction(action)
                     val ocrWords = snapshot.words
@@ -1211,7 +1214,6 @@ class FloatingOverlayService : Service() {
         }
     }
 
-
     private suspend fun executeAction(action: ScreenAction, driver: GestureDriver, config: BotConfig) {
         when (action) {
             is ScreenAction.Tap -> {
@@ -1234,16 +1236,49 @@ class FloatingOverlayService : Service() {
             }
             is ScreenAction.RunMiniGame -> {
                 MiniGameExecutor.execute(action.hint, action.timeLimitMs, driver) { acquireLatestBitmap() }
+                delay(60.milliseconds)
+                captureSnapshot()?.let { pendingSnapshot = it }
             }
             is ScreenAction.RunComboCycle -> {
                 val plan = action.plan
                 val cycleStart = System.currentTimeMillis()
                 var step = 0
+                var interruptedForPower = false
+                var interruptedForStateChange = false
+
                 while (step < plan.swipesInCycle) {
                     if (isPaused) return
                     val stepStart = System.currentTimeMillis()
                     val (p1, p2) = ComboPlan.nextSwipeGeometry()
                     driver.swipe(p1, p2, plan.swipeDurationMs)
+
+                    if (step >= 1 && step < plan.swipesInCycle - 1) {
+                        val probeBmp = acquireLatestBitmap()
+                        if (probeBmp != null) {
+                            val fast = try {
+                                analyzer.probeCombatFast(probeBmp)
+                            } finally {
+                                if (!probeBmp.isRecycled) probeBmp.recycle()
+                            }
+
+                            if (!fast.hasHud || fast.hasVisualMiniGame) {
+                                interruptedForStateChange = true
+                                break
+                            }
+
+                            val combatStart = brain.state.combatStartedAtMs
+                            val elapsedMs = if (combatStart > 0L) {
+                                (System.currentTimeMillis() - combatStart).coerceAtLeast(0L)
+                            } else {
+                                0L
+                            }
+                            if (PowerPolicy.selectReadyPowerFromBrightness(fast.powerBrightness, elapsedMs, config) != null) {
+                                interruptedForPower = true
+                                break
+                            }
+                        }
+                    }
+
                     val spent = System.currentTimeMillis() - stepStart
                     val waitNext = (plan.intervalBetweenStartsMs - spent).coerceAtLeast(0L)
                     if (waitNext > 0L) {
@@ -1252,7 +1287,9 @@ class FloatingOverlayService : Service() {
                     step++
                 }
 
-                // Aguarda 300ms (POST_COMBO_POWER_DELAY_MS) apos terminar o combo antes de verificar/disparar o especial
+                if (interruptedForStateChange) return
+
+                // Aguarda 220ms (POST_COMBO_POWER_DELAY_MS) apos terminar o combo antes de verificar/disparar o especial
                 delay(PowerPolicy.POST_COMBO_POWER_DELAY_MS.milliseconds)
                 if (isPaused) return
 
@@ -1277,6 +1314,8 @@ class FloatingOverlayService : Service() {
                         return
                     }
                 }
+
+                if (interruptedForPower) return
 
                 val totalSpent = System.currentTimeMillis() - cycleStart
                 var restRemaining = (plan.cycleTotalMs - totalSpent).coerceAtLeast(0L)
@@ -1332,7 +1371,11 @@ class FloatingOverlayService : Service() {
     }
 
     private fun updateHud(text: String) {
-        val limitMs = cachedPower1AfterSec * 2200L; if (limitMs > 0L && lastSpecialTriggeredAtMs > 0L && (System.currentTimeMillis() - lastSpecialTriggeredAtMs) >= limitMs) { lastSpecialTriggeredAtMs = 0L }; val lastAt = lastSpecialTriggeredAtMs
+        val limitMs = cachedPower1AfterSec * 2200L
+        if (limitMs > 0L && lastSpecialTriggeredAtMs > 0L && (System.currentTimeMillis() - lastSpecialTriggeredAtMs) >= limitMs) {
+            lastSpecialTriggeredAtMs = 0L
+        }
+        val lastAt = lastSpecialTriggeredAtMs
         val timerLabel = if (lastAt > 0L) {
             val elapsedSec = ((System.currentTimeMillis() - lastAt).coerceAtLeast(0L)) / 1000.0
             String.format(Locale.US, "Ult. esp: %.1fs", elapsedSec)
@@ -1384,9 +1427,13 @@ class FloatingOverlayService : Service() {
     }
 
     private suspend fun waitAndProbeMiniGame(): Boolean {
-        repeat(16) {
+        repeat(18) { idx ->
             if (isPaused) return false
-            delay(PowerPolicy.MINIGAME_POLL_INTERVAL_MS.milliseconds)
+            if (idx > 0) {
+                delay(PowerPolicy.MINIGAME_POLL_INTERVAL_MS.milliseconds)
+            } else {
+                delay(15.milliseconds)
+            }
             val probe = captureSnapshot()
             if (probe != null && (!probe.isCombatHudDetected || probe.detectedMiniGame != MiniGameKind.NONE)) {
                 pendingSnapshot = probe
@@ -1395,7 +1442,6 @@ class FloatingOverlayService : Service() {
         }
         return false
     }
-
 }
 
 
@@ -1666,7 +1712,7 @@ object LobbyEquipmentSelector {
     val LOBBY_CARD_X = listOf(0.130f, 0.285f, 0.440f)
     const val LOBBY_CARD_Y = 0.480f
 
-    fun nextActionIfNeeded(screen: ScreenSnapshot, state: BotRuntimeState): ScreenAction? {
+    fun nextActionIfNeeded(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction? {
         if (!state.needsEquipmentCheckInCycle || state.pendingEquipmentSlots.isEmpty()) return null
 
         if ((screen.timestampMs - state.lastMenuTapAtMs) < 750L &&
@@ -1675,17 +1721,28 @@ object LobbyEquipmentSelector {
             return ScreenAction.Wait("Aguardando abrir detalhes do personagem", delayMs = 250L)
         }
 
-        val isDeadSlot = { idx: Int -> screen.teamSlots.getOrNull(idx) == TeamSlotState.DEAD }
+        val valid = config.validated()
+        val teamGears = if (state.usingBackupTeam) valid.team2GearSpecs() else valid.team1GearSpecs()
+        val hasAnyConfiguredGear = teamGears.any { slot -> slot.any { it.isNotBlank() } }
+
+        val isSlotSkippable = { idx: Int ->
+            val slotState = screen.teamSlots.getOrNull(idx)
+            val isDeadOrEmpty = slotState == TeamSlotState.DEAD || slotState == TeamSlotState.EMPTY
+            val slotHasNoConfiguredGear = hasAnyConfiguredGear &&
+                teamGears.getOrNull(idx).orEmpty().all { it.isBlank() }
+            isDeadOrEmpty || slotHasNoConfiguredGear
+        }
+
         val skipStuckActive = state.lastMenuTapLabel == "OPEN_LOBBY_SLOT_${state.activeEquipmentSlot}" &&
             (screen.timestampMs - state.lastMenuTapAtMs) in 750L..3500L &&
             state.pendingEquipmentSlots.size > 1
 
         val orderedCandidates = buildList {
-            if (!skipStuckActive && state.activeEquipmentSlot in state.pendingEquipmentSlots && !isDeadSlot(state.activeEquipmentSlot)) {
+            if (!skipStuckActive && state.activeEquipmentSlot in state.pendingEquipmentSlots && !isSlotSkippable(state.activeEquipmentSlot)) {
                 add(state.activeEquipmentSlot)
             }
             for (idx in state.pendingEquipmentSlots) {
-                if (idx !in this && !isDeadSlot(idx)) add(idx)
+                if (idx !in this && !isSlotSkippable(idx)) add(idx)
             }
         }
 
@@ -1703,6 +1760,7 @@ object LobbyEquipmentSelector {
         )
     }
 }
+
 
 // ========================================================
 // ARQUIVO: app\src\main\java\com\matheus\bot\LobbyFightParser.kt
@@ -1729,11 +1787,12 @@ object LobbyFightParser {
 
         return state.copy(
             fightsStarted = completedFights,
-            hasBackupTeamAvailable = (parsedFightNum == 1) || state.hasBackupTeamAvailable,
-            usingBackupTeam = (parsedFightNum != 1) && state.usingBackupTeam
+            hasBackupTeamAvailable = if (newRunStarted) true else state.hasBackupTeamAvailable,
+            usingBackupTeam = if (newRunStarted) false else state.usingBackupTeam
         )
     }
 }
+
 
 // ========================================================
 // ARQUIVO: app\src\main\java\com\matheus\bot\MainActivity.kt
@@ -2353,6 +2412,8 @@ data class MiniGameHint(
 package com.matheus.bot
 
 import android.graphics.Bitmap
+import android.graphics.Color
+import androidx.core.graphics.get
 
 object MiniGameExecutor {
 
@@ -2363,15 +2424,50 @@ object MiniGameExecutor {
         captureFrame: (() -> Bitmap?)? = null
     ) {
         val now = System.currentTimeMillis()
-        val deadline = now + timeLimitMs.coerceAtMost(PowerPolicy.MINIGAME_EXECUTION_LIMIT_MS)
+        val deadline = now + timeLimitMs.coerceAtMost(1800L)
+
+        val stillActive: (() -> Boolean)? = if (captureFrame != null) {
+            {
+                val bmp = captureFrame()
+                if (bmp == null) {
+                    true
+                } else {
+                    try {
+                        hasActiveMiniGameVisual(bmp, hint)
+                    } finally {
+                        if (!bmp.isRecycled) bmp.recycle()
+                    }
+                }
+            }
+        } else null
 
         when (hint.kind) {
             MiniGameKind.BAR,
-            MiniGameKind.TAP_CIRCLE -> TapSpam.execute(hint.targetPoint, deadline, gestureDriver)
+            MiniGameKind.TAP_CIRCLE -> TapSpam.execute(hint.targetPoint, deadline, gestureDriver, stillActive)
             MiniGameKind.PING_PONG -> PingPongSolver.execute(hint.targetPoint, gestureDriver, captureFrame)
             MiniGameKind.ARROW -> ArrowSolver.execute(hint.arrowDirection, deadline, gestureDriver, captureFrame)
             MiniGameKind.NONE -> Unit
         }
+    }
+
+    private fun hasActiveMiniGameVisual(bitmap: Bitmap, hint: MiniGameHint): Boolean {
+        val w = bitmap.width
+        val h = bitmap.height
+        if (w <= 0 || h <= 0) return false
+        val cx = (hint.targetPoint.x * (w - 1)).toInt().coerceIn(0, w - 1)
+        val cy = (hint.targetPoint.y * (h - 1)).toInt().coerceIn(0, h - 1)
+        var brightPixels = 0
+        for (dx in -12..12 step 6) {
+            for (dy in -12..12 step 6) {
+                val x = (cx + dx).coerceIn(0, w - 1)
+                val y = (cy + dy).coerceIn(0, h - 1)
+                val c = bitmap[x, y]
+                if (Color.red(c) > 180 && Color.green(c) > 180 && Color.blue(c) > 200) {
+                    brightPixels++
+                }
+            }
+        }
+        return brightPixels >= 2
     }
 }
 
@@ -2415,7 +2511,7 @@ object PingPongSolver {
         captureFrame: (() -> Bitmap?)?
     ) {
         if (captureFrame == null) {
-            delay(160L)
+            delay(140L)
             gestureDriver.tap(targetPoint)
             return
         }
@@ -2428,6 +2524,7 @@ object PingPongSolver {
         val startMs = System.currentTimeMillis()
         val observeDeadline = startMs + 1500L
         val samples = mutableListOf<Pair<Long, Float>>()
+        var lastVySign = 0
 
         while (System.currentTimeMillis() < observeDeadline) {
             val bmp = captureFrame()
@@ -2440,20 +2537,35 @@ object PingPongSolver {
                 }
 
                 if (markerY != null) {
-                    samples.add(sampleTime to markerY)
-
-                    if (abs(markerY - centerY) <= 0.022f && samples.size >= 2) {
+                    if (abs(markerY - centerY) <= 0.036f) {
                         gestureDriver.tap(targetPoint)
                         return
                     }
 
-                    if (samples.size >= 3) {
-                        val (tPrev, yPrev) = samples[samples.size - 2]
+                    if (samples.isNotEmpty()) {
+                        val (tPrev, yPrev) = samples.last()
                         val dt = (sampleTime - tPrev).coerceAtLeast(1L).toFloat()
                         val dy = markerY - yPrev
                         val vy = dy / dt
+                        val vySign = when {
+                            vy > 0.00012f -> 1
+                            vy < -0.00012f -> -1
+                            else -> 0
+                        }
 
-                        if (abs(vy) in 0.00015f..0.0035f) {
+                        if (vySign != 0 && lastVySign != 0 && vySign != lastVySign) {
+                            samples.clear()
+                        }
+                        if (vySign != 0) {
+                            lastVySign = vySign
+                        }
+
+                        samples.add(sampleTime to markerY)
+                        if (samples.size > 6) {
+                            samples.removeAt(0)
+                        }
+
+                        if (samples.size >= 2 && abs(vy) in 0.00015f..0.0040f) {
                             val movingTowardCenter = (markerY < centerY && vy > 0f) || (markerY > centerY && vy < 0f)
                             val predictedWaitMs = if (movingTowardCenter) {
                                 (abs(centerY - markerY) / abs(vy)).toLong()
@@ -2464,16 +2576,18 @@ object PingPongSolver {
                             }
 
                             val remainingWindow = observeDeadline - System.currentTimeMillis()
-                            if (predictedWaitMs in 35L..remainingWindow) {
-                                delay((predictedWaitMs - 25L).coerceAtLeast(10L))
+                            if (predictedWaitMs in 22L..remainingWindow) {
+                                delay((predictedWaitMs - 18L).coerceAtLeast(6L))
                                 gestureDriver.tap(targetPoint)
                                 return
                             }
                         }
+                    } else {
+                        samples.add(sampleTime to markerY)
                     }
                 }
             }
-            delay(45L)
+            delay(12L)
         }
 
         gestureDriver.tap(targetPoint)
@@ -2519,6 +2633,7 @@ object PingPongSolver {
     }
 }
 
+
 // ========================================================
 // ARQUIVO: app\src\main\java\com\matheus\bot\PowerPolicy.kt
 // ========================================================
@@ -2553,17 +2668,17 @@ class PowerAttemptGuard(
 
 object PowerPolicy {
     const val EV_WINDOW_DURATION_MS = 5000L
-    const val POST_COMBO_POWER_DELAY_MS = 300L
-    const val MINIGAME_POLL_INTERVAL_MS = 55L
+    const val POST_COMBO_POWER_DELAY_MS = 220L
+    const val MINIGAME_POLL_INTERVAL_MS = 20L
     const val MINIGAME_EXECUTION_LIMIT_MS = 2600L
 
     val attemptGuard = PowerAttemptGuard()
 
     // 1 a direita, 2 no meio, 3 (Ult) a esquerda
     val POWER_POINTS = mapOf(
-        1 to NormPoint(0.340f, 0.910f),
-        2 to NormPoint(0.230f, 0.910f),
-        3 to NormPoint(0.115f, 0.910f)
+        1 to NormPoint(0.365f, 0.910f),
+        2 to NormPoint(0.232f, 0.910f),
+        3 to NormPoint(0.100f, 0.910f)
     )
 
     fun selectReadyPower(
@@ -2575,20 +2690,29 @@ object PowerPolicy {
             return null
         }
 
-        val valid = config.validated()
-        val threshold = valid.powerPct / 100f
-        val resetCycleMs = valid.power1AfterSec * 2200L
-        val elapsedSec = if (state.combatStartedAtMs > 0L) {
-            val rawMs = (screen.timestampMs - state.combatStartedAtMs).coerceAtLeast(0L)
-            val effectiveMs = if (resetCycleMs > 0L) rawMs % resetCycleMs else rawMs
-            effectiveMs / 1000L
+        val elapsedMs = if (state.combatStartedAtMs > 0L) {
+            (screen.timestampMs - state.combatStartedAtMs).coerceAtLeast(0L)
         } else {
             0L
         }
 
-        val b1 = screen.powerBrightness.getOrNull(0) ?: 0f
-        val b2 = screen.powerBrightness.getOrNull(1) ?: 0f
-        val b3 = screen.powerBrightness.getOrNull(2) ?: 0f
+        return selectReadyPowerFromBrightness(screen.powerBrightness, elapsedMs, config)
+    }
+
+    fun selectReadyPowerFromBrightness(
+        powerBrightness: FloatArray,
+        elapsedMs: Long,
+        config: BotConfig
+    ): Pair<Int, NormPoint>? {
+        val valid = config.validated()
+        val threshold = valid.powerPct / 100f
+        val resetCycleMs = valid.power1AfterSec * 2200L
+        val effectiveMs = if (resetCycleMs > 0L) elapsedMs % resetCycleMs else elapsedMs
+        val elapsedSec = effectiveMs / 1000L
+
+        val b1 = powerBrightness.getOrNull(0) ?: 0f
+        val b2 = powerBrightness.getOrNull(1) ?: 0f
+        val b3 = powerBrightness.getOrNull(2) ?: 0f
 
         val p1Charged = b1 >= threshold
         val p2Charged = p1Charged && b2 >= threshold
@@ -2743,9 +2867,30 @@ import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 
+data class FastCombatProbe(
+    val hasHud: Boolean,
+    val powerBrightness: FloatArray,
+    val hasVisualMiniGame: Boolean
+)
+
 class ScreenCaptureAnalyzer {
 
     private val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+
+    fun probeCombatFast(bitmap: Bitmap): FastCombatProbe {
+        val powerBrightness = measurePowerByDigitsAndColor(bitmap, emptyList())
+        val hasVisualMiniGame = hasVerticalBarTrack(bitmap) ||
+            hasGlowingTapDot(bitmap, 0.585f, 0.655f) ||
+            hasGlowingTapDot(bitmap, 0.585f, 0.580f) ||
+            (hasGlowingTapDot(bitmap, 0.675f, 0.490f) && hasGlowingTapDot(bitmap, 0.625f, 0.490f))
+        val miniHint = if (hasVisualMiniGame) MiniGameHint(MiniGameKind.BAR) else MiniGameHint(MiniGameKind.NONE)
+        val hasHud = detectCombatHud(bitmap, emptyList(), miniHint)
+        return FastCombatProbe(
+            hasHud = hasHud,
+            powerBrightness = powerBrightness,
+            hasVisualMiniGame = hasVisualMiniGame
+        )
+    }
 
     suspend fun analyze(bitmap: Bitmap, timestampMs: Long): ScreenSnapshot {
         val rawWords = runOcr(bitmap)
@@ -2827,12 +2972,11 @@ class ScreenCaptureAnalyzer {
         return (0.299f * Color.red(c) + 0.587f * Color.green(c) + 0.114f * Color.blue(c)) / 255f
     }
 
-
     /**
-     * Analisa os 3 slots superiores da equipe (x = 0.10, 0.27, 0.45):
-     * - EMPTY: interior escuro uniforme (sem carta)
-     * - DEAD: carta com X vermelho + caveira branca ou texto NOCAUTEADO/DERROTADO
-     * - ALIVE: carta ativa viva
+- Analisa os 3 slots superiores da equipe (x = 0.10, 0.27, 0.45):
+- - EMPTY: interior escuro uniforme (sem carta)
+- - DEAD: carta com X vermelho + caveira branca ou texto NOCAUTEADO/DERROTADO
+- - ALIVE: carta ativa viva
      */
     private fun inspectTopTeamSlots(bitmap: Bitmap, words: List<OcrWord>): List<TeamSlotState> {
         val isLobbyScreen = words.any {
@@ -2901,7 +3045,6 @@ class ScreenCaptureAnalyzer {
     private fun inspectBottomRosterCards(bitmap: Bitmap, words: List<OcrWord>): List<RosterCardInfo> {
         val portraitYs = listOf(0.55f, 0.63f, 0.71f)
 
-        // Filtra apenas linhas de variante e nome dentro da faixa inferior das cartas (ignora nivel no topo e dano/vida embaixo)
         val textLines = words
             .filter { w ->
                 w.bounds.centerY in 0.66f..0.81f &&
@@ -2915,7 +3058,6 @@ class ScreenCaptureAnalyzer {
             }
             .sortedBy { it.bounds.centerX }
 
-        // Agrupa variante (linha de cima) e nome (linha de baixo) pela proximidade horizontal (largura da carta ~0.145)
         val groups = mutableListOf<MutableList<OcrWord>>()
         for (w in textLines) {
             val bestGroup = groups.minByOrNull { g ->
@@ -2927,7 +3069,6 @@ class ScreenCaptureAnalyzer {
                 kotlin.math.abs(w.bounds.centerX - gCenter)
             } ?: Float.MAX_VALUE
 
-            // Evita juntar duas linhas na mesma altura Y (que pertencem a cartas vizinhas)
             val sameRowConflict = bestGroup?.any { kotlin.math.abs(it.bounds.centerY - w.bounds.centerY) < 0.018f } == true
             if (bestGroup != null && bestDist < 0.068f && !sameRowConflict) {
                 bestGroup.add(w)
@@ -2977,7 +3118,6 @@ class ScreenCaptureAnalyzer {
             }
             val isKnockedOutCard = whiteTombHits >= 4
 
-            // Ignora linhas de atributos (ex: "9.022 23K 141", "35K 87K 209") e nivel/promocao
             val nameLines = lines.filter { line ->
                 val txt = line.normalized
                 val letters = txt.count { it in 'A'..'Z' }
@@ -3001,18 +3141,26 @@ class ScreenCaptureAnalyzer {
             )
         }.sortedBy { it.centerX }
     }
+
+    private data class PowerBadgeMetrics(
+        val crimsonHits: Int,
+        val purpleHits: Int,
+        val goldHits: Int,
+        val diamondPeakHits: Int
+    )
+
     private fun measurePowerByDigitsAndColor(
         bitmap: Bitmap,
         rawWords: List<OcrWord>
     ): FloatArray {
         // Posicao real das 3 caixas no rodape (da direita para a esquerda):
-        // Poder 1: centro x = 0.342 (faixa 0.290..0.395)
-        // Poder 2: centro x = 0.230 (faixa 0.175..0.285)
-        // Poder 3 (Ult): centro x = 0.110 (faixa 0.045..0.165)
+        // Poder 1: centro x = 0.365 (faixa 0.305..0.430)
+        // Poder 2: centro x = 0.232 (faixa 0.172..0.292)
+        // Poder 3 (Ult): centro x = 0.100 (faixa 0.040..0.160)
         val slots = listOf(
-            Triple(1, 0.342f, 0.290f..0.395f),
-            Triple(2, 0.230f, 0.175f..0.285f),
-            Triple(3, 0.110f, 0.045f..0.165f)
+            Triple(1, 0.365f, 0.305f..0.430f),
+            Triple(2, 0.232f, 0.172f..0.292f),
+            Triple(3, 0.100f, 0.040f..0.160f)
         )
 
         val result = FloatArray(3)
@@ -3030,21 +3178,29 @@ class ScreenCaptureAnalyzer {
                 continue
             }
 
-            val badgeScore = measureCenterBadgeScore(bitmap, centerX)
+            val metrics = measureCenterBadgeMetrics(bitmap, centerX)
             val digitDetected = hasBottomPowerDigit(rawWords, powerIndex, xRange)
 
-            // No print real, quando carregado, o centro da caixa exibe o emblema roxo/vermelho (badgeScore >= 0.12)
-            // Enquanto vazio/carregando (como a caixa da esquerda), badgeScore fica ~0.00
+            // Evita falso positivo de roupas/fundo roxo atras da barra semitransparente:
+            // Poder 1 e 2 exigem o icone/numero vermelho vivo no miolo + contorno/losango roxo
             val isReady = if (powerIndex == 3) {
-                badgeScore >= 0.18f || (digitDetected && badgeScore >= 0.12f)
+                metrics.goldHits >= 6 && metrics.diamondPeakHits >= 1
             } else {
-                (digitDetected && badgeScore >= 0.08f) || badgeScore >= 0.12f
+                val hasCrimsonIcon = metrics.crimsonHits >= 2
+                val hasDiamondBody = metrics.purpleHits >= 3 || digitDetected
+                val hasDiamondFrame = metrics.diamondPeakHits >= 1 || digitDetected
+                hasCrimsonIcon && hasDiamondBody && hasDiamondFrame
             }
 
             result[powerIndex - 1] = if (isReady) {
                 1.0f
             } else {
-                (badgeScore / 0.14f).coerceIn(0f, 0.90f)
+                val partial = if (powerIndex == 3) {
+                    (metrics.goldHits / 8f).coerceIn(0f, 0.85f)
+                } else {
+                    ((metrics.crimsonHits * 2 + metrics.purpleHits) / 14f).coerceIn(0f, 0.85f)
+                }
+                partial
             }
         }
 
@@ -3070,38 +3226,50 @@ class ScreenCaptureAnalyzer {
         }
     }
 
-    private fun measureCenterBadgeScore(bitmap: Bitmap, centerX: Float): Float {
-        // Amostra o miolo do losango onde aparecem o fundo roxo/lil�s e o raio/numero vermelho
+    private fun measureCenterBadgeMetrics(bitmap: Bitmap, centerX: Float): PowerBadgeMetrics {
         val dxOffsets = listOf(-0.018f, -0.012f, -0.006f, 0.0f, 0.006f, 0.012f, 0.018f)
         val dyOffsets = listOf(0.896f, 0.906f, 0.916f, 0.926f)
-        var hits = 0f
-        var total = 0
+        var crimsonHits = 0
+        var purpleHits = 0
+        var goldHits = 0
 
         for (dx in dxOffsets) {
+            val isInnerCore = kotlin.math.abs(dx) <= 0.012f
             for (ny in dyOffsets) {
                 val c = samplePixel(bitmap, centerX + dx, ny)
                 val r = Color.red(c) / 255f
                 val g = Color.green(c) / 255f
                 val b = Color.blue(c) / 255f
-                total++
 
-                // Fundo roxo/magenta do losango ativo (b e r maiores que g)
-                val isPurpleEmblem = b >= 0.34f && r >= 0.26f && (b - g) >= 0.10f
-                // Raio / numero vermelho vivo dentro do losango ativo
-                val isCrimsonIcon = r >= 0.45f && (r - g) >= 0.18f && (r - b) >= 0.08f
+                // Raio / numero vermelho vivo dentro do miolo do losango
+                val isCrimsonIcon = isInnerCore && r >= 0.48f && (r - g) >= 0.22f && (r - b) >= 0.12f
+                // Fundo roxo/magenta do losango ativo
+                val isPurpleEmblem = b >= 0.34f && r >= 0.26f && (b - g) >= 0.10f && (r - g) >= 0.06f
                 // Brilho dourado/laranja quando o Ult (3) esta cheio
-                val isGoldUlt = r >= 0.62f && g >= 0.34f && b <= 0.28f && (r - b) >= 0.34f
+                val isGoldUlt = r >= 0.64f && g >= 0.36f && b <= 0.26f && (r - b) >= 0.36f
 
-                if (isPurpleEmblem || isCrimsonIcon || isGoldUlt) {
-                    hits += 1f
-                }
+                if (isCrimsonIcon) crimsonHits++
+                if (isPurpleEmblem) purpleHits++
+                if (isGoldUlt) goldHits++
             }
         }
 
-        return if (total == 0) 0f else (hits / total.toFloat()).coerceIn(0f, 1f)
+        // Ponta superior prateada do losango que sobressai acima da barra (y ~ 0.874..0.882)
+        var diamondPeakHits = 0
+        for (dx in listOf(-0.004f, 0.0f, 0.004f)) {
+            for (ny in listOf(0.874f, 0.878f, 0.882f)) {
+                val lum = sampleLuminance(bitmap, centerX + dx, ny)
+                if (lum >= 0.55f) diamondPeakHits++
+            }
+        }
+
+        return PowerBadgeMetrics(
+            crimsonHits = crimsonHits,
+            purpleHits = purpleHits,
+            goldHits = goldHits,
+            diamondPeakHits = diamondPeakHits
+        )
     }
-
-
 
     private fun detectMiniGame(
         bitmap: Bitmap,
@@ -3132,7 +3300,7 @@ class ScreenCaptureAnalyzer {
             )
         }
 
-        // 3. BARRA vs BOLINHA (exige texto de minigame, trilha/ponto de barra ou pontos da bolinha)
+        // 3. BARRA vs BOLINHA
         val hasTapText = has("TOQUE RAPIDO", "TOQUE RAPID", "T0QUE RAPID", "TOQUE")
         val hasBarTrack = hasVerticalBarTrack(bitmap)
         val hasBarDot = hasGlowingTapDot(bitmap, 0.585f, 0.655f) || hasGlowingTapDot(bitmap, 0.585f, 0.580f)
@@ -3151,7 +3319,6 @@ class ScreenCaptureAnalyzer {
     }
 
     private fun hasGlowingTapDot(bitmap: Bitmap, cx: Float, cy: Float): Boolean {
-        // Verifica nucleo branco/azulado brilhante da bolinha de toque e fundo escuro ao redor
         var brightCoreHits = 0
         for (dx in listOf(-0.006f, 0f, 0.006f)) {
             for (dy in listOf(-0.010f, 0f, 0.010f)) {
@@ -3166,7 +3333,6 @@ class ScreenCaptureAnalyzer {
         }
         if (brightCoreHits < 3) return false
 
-        // Confirma o interior escuro do anel em volta da bolinha (evita confundir com efeito claro de golpe)
         var darkRingHits = 0
         for ((dx, dy) in listOf(-0.032f to 0f, 0.032f to 0f, 0f to -0.055f, 0f to 0.055f)) {
             if (sampleLuminance(bitmap, cx + dx, cy + dy) < 0.48f) {
@@ -3202,7 +3368,6 @@ class ScreenCaptureAnalyzer {
         if (words.any { it.bounds.centerX in 0.72f..0.96f && (it.normalized.contains("LAST") || it.normalized.contains("LAUGH")) }) {
             return true
         }
-        // Visor verde de bilhetes "00" a esquerda (x = 0.13..0.21, y = 0.46..0.66)
         var greenHits = 0
         for (ix in 0 until 6) {
             val x = 0.13f + (0.08f * ix / 5f)
@@ -3215,7 +3380,6 @@ class ScreenCaptureAnalyzer {
                 if (g > 45 && g > r + 10 && g > b + 8) greenHits++
             }
         }
-        // Cartas roxas/magenta nas duas colunas laterais (evitando o simbolo preto central)
         var magentaHits = 0
         for (x in listOf(0.245f, 0.265f, 0.340f, 0.355f, 0.625f, 0.640f, 0.715f, 0.735f)) {
             for (i in 0 until 14) {
@@ -3299,13 +3463,7 @@ class ScreenCaptureAnalyzer {
         return hasPauseEmblem && hudFrameHits >= 12
     }
 
-    /**
-     * Verifica brilho do botão CONFIRMAR ALTERACOES (y=0.270, x=0.685..0.81)
-     * ou CRIE SUA EQUIPE (y=0.340, x=0.62..0.78).
-     */
     private fun detectConfirmButtonEnabled(bitmap: Bitmap): Boolean {
-        // Quando habilitado, o botao CRIE SUA EQUIPE / CONFIRMAR fica branco brilhante
-        // Amostra pontos dentro do botao evitando o texto escuro no meio (x = 0.56..0.82, y = 0.25..0.37)
         var brightHits = 0
         val sampleXs = listOf(0.57f, 0.60f, 0.66f, 0.72f, 0.78f, 0.81f)
         val sampleYs = listOf(0.24f, 0.27f, 0.32f, 0.36f)
@@ -3322,8 +3480,6 @@ class ScreenCaptureAnalyzer {
     }
 
     private fun countEmptyEquipmentSlots(bitmap: Bitmap): Int {
-        // Coordenadas calibradas por apocalipce_contencao_equipamentos.jpg:
-        // Os 3 slots superiores ficam em x = 0.330, 0.495, 0.660 e as estrelas do item em y = 0.220
         val slotCentersX = listOf(0.330f, 0.495f, 0.660f)
         var emptyCount = 0
         for (cx in slotCentersX) {
@@ -3333,7 +3489,6 @@ class ScreenCaptureAnalyzer {
                 val r = Color.red(c)
                 val g = Color.green(c)
                 val b = Color.blue(c)
-                // Estrela dourada/amarela: R e G altos e bem maiores que B
                 if (r > 130 && g > 100 && (r - b) > 55 && (g - b) > 35) {
                     goldStarHits++
                 }
@@ -3367,7 +3522,6 @@ class ScreenCaptureAnalyzer {
             GearCardInfo(index = idx, centerX = cx, name = name)
         }
     }
-
 }
 
 
@@ -3713,6 +3867,7 @@ class EquipmentScreen : ScreenModule {
     @Volatile private var lastTrackedSlot: Int = -1
     @Volatile private var localSearchStartedAtMs: Long = 0L
     @Volatile private var localSearchForward: Boolean = true
+    @Volatile private var sweepDirectionFlips: Int = 0
     @Volatile private var seenGeneration: Int = 0
 
     private fun isOtherScreen(screen: ScreenSnapshot): Boolean {
@@ -3741,6 +3896,41 @@ class EquipmentScreen : ScreenModule {
             hasConjunto
     }
 
+    private fun resolveActiveTeamAndSlot(
+        screen: ScreenSnapshot,
+        state: BotRuntimeState,
+        valid: BotConfig
+    ): Pair<Boolean, Int> {
+        val fallbackSlot = state.activeEquipmentSlot.coerceIn(0, 2)
+        val leftPanelText = screen.words
+            .filter { w -> w.bounds.centerX in 0.0f..0.38f && w.bounds.centerY in 0.05f..0.85f }
+            .sortedWith(compareBy({ it.bounds.centerY }, { it.bounds.centerX }))
+            .joinToString(" ") { it.normalized }
+
+        if (leftPanelText.isNotBlank()) {
+            val t1Targets = valid.team1Specs().map { HeroTarget(it) }
+            val t2Targets = valid.team2Specs().map { HeroTarget(it) }
+
+            val t2MatchedSlot = t2Targets.indexOfFirst { !it.isEmpty && HeroMatching.coversTarget(leftPanelText, it) }
+            val t1MatchedSlot = t1Targets.indexOfFirst { !it.isEmpty && HeroMatching.coversTarget(leftPanelText, it) }
+
+            if (t2MatchedSlot >= 0 && t1MatchedSlot < 0) {
+                return true to t2MatchedSlot
+            }
+            if (t1MatchedSlot >= 0 && t2MatchedSlot < 0) {
+                return false to t1MatchedSlot
+            }
+            if (t2MatchedSlot >= 0 && state.usingBackupTeam) {
+                return true to t2MatchedSlot
+            }
+            if (t1MatchedSlot >= 0 && !state.usingBackupTeam) {
+                return false to t1MatchedSlot
+            }
+        }
+
+        return state.usingBackupTeam to fallbackSlot
+    }
+
     override fun decide(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction {
         if (seenGeneration != globalResetGeneration) {
             seenGeneration = globalResetGeneration
@@ -3750,6 +3940,7 @@ class EquipmentScreen : ScreenModule {
             lastTrackedSlot = -1
             localSearchStartedAtMs = 0L
             localSearchForward = true
+            sweepDirectionFlips = 0
         }
         if (lastTrackedSlot != state.activeEquipmentSlot ||
             (lastStepAtMs > 0L && (screen.timestampMs - lastStepAtMs) > 7000L)
@@ -3759,6 +3950,7 @@ class EquipmentScreen : ScreenModule {
             lastTrackedSlot = state.activeEquipmentSlot
             localSearchStartedAtMs = 0L
             localSearchForward = true
+            sweepDirectionFlips = 0
         }
 
         val sinceLastGesture = screen.timestampMs - state.lastGestureAtMs
@@ -3775,12 +3967,7 @@ class EquipmentScreen : ScreenModule {
         }
 
         val valid = config.validated()
-        val charSlot = state.activeEquipmentSlot.coerceIn(0, 2)
-        val t2Hero = valid.team2Specs().getOrNull(charSlot)
-        val isT2HeroOnScreen = t2Hero != null &&
-            t2Hero.mainName.isNotBlank() &&
-            screen.hasWord(t2Hero.mainName, xRange = 0.0f..0.40f, yRange = 0.05f..0.85f)
-        val useTeam2 = state.usingBackupTeam || isT2HeroOnScreen
+        val (useTeam2, charSlot) = resolveActiveTeamAndSlot(screen, state, valid)
         val teamGears = if (useTeam2) valid.team2GearSpecs() else valid.team1GearSpecs()
         val rawSlotSpecs: List<String> = teamGears.getOrNull(charSlot).orEmpty().take(3)
         val desiredGears: List<String> = rawSlotSpecs.map { it.trim() }.filter { it.isNotEmpty() }
@@ -3802,13 +3989,14 @@ class EquipmentScreen : ScreenModule {
                 actionAttempts = 0
                 lastStepAtMs = 0L
                 waitingPostDrag = false
+                sweepDirectionFlips = 0
                 val exitBtn = screen.findWord("VOLTAR", "CANCELAR", xRange = 0.0f..0.34f, yRange = 0.85f..1.0f)
                 val exitPoint = exitBtn?.let { NormPoint(it.bounds.centerX, it.bounds.centerY) }
                     ?: NormPoint(0.16f, 0.94f)
                 return ScreenAction.Tap(
                     point = exitPoint,
                     label = "EQUIP_CONCLUIR_VOLTAR",
-                    reason = "Equipamentos do personagem ${charSlot + 1} concluidos; voltar",
+                    reason = "Equipamentos do personagem ${charSlot + 1} (${if (useTeam2) "Eq2" else "Eq1"}) concluidos; voltar",
                     postDelayMs = 600L
                 )
             }
@@ -3849,20 +4037,24 @@ class EquipmentScreen : ScreenModule {
             if ((screen.timestampMs - localSearchStartedAtMs) >= phaseMs) {
                 localSearchForward = !localSearchForward
                 localSearchStartedAtMs = screen.timestampMs
+                sweepDirectionFlips += 1
             }
-            val forward = localSearchForward
-            val startX = if (forward) SEARCH_SWIPE_FROM_X else SEARCH_SWIPE_TO_X
-            val endX = if (forward) SEARCH_SWIPE_TO_X else SEARCH_SWIPE_FROM_X
-            lastStepAtMs = screen.timestampMs
 
-            return ScreenAction.Swipe(
-                start = NormPoint(startX, GEAR_ROW_Y),
-                end = NormPoint(endX, GEAR_ROW_Y),
-                durationMs = SEARCH_SWIPE_DURATION_MS,
-                reason = "Procurar ${missingBySlot.joinToString("/") { it.second }} (${if (forward) "proximos" else "voltar"})",
-                postDelayMs = SCROLL_SETTLE_MS,
-                isCardDrag = false
-            )
+            if (sweepDirectionFlips < 3) {
+                val forward = localSearchForward
+                val startX = if (forward) SEARCH_SWIPE_FROM_X else SEARCH_SWIPE_TO_X
+                val endX = if (forward) SEARCH_SWIPE_TO_X else SEARCH_SWIPE_FROM_X
+                lastStepAtMs = screen.timestampMs
+
+                return ScreenAction.Swipe(
+                    start = NormPoint(startX, GEAR_ROW_Y),
+                    end = NormPoint(endX, GEAR_ROW_Y),
+                    durationMs = SEARCH_SWIPE_DURATION_MS,
+                    reason = "Procurar ${missingBySlot.joinToString("/") { it.second }} (${if (forward) "proximos" else "voltar"})",
+                    postDelayMs = SCROLL_SETTLE_MS,
+                    isCardDrag = false
+                )
+            }
         } else {
             val emptySlotIndices = slotTexts.indices.filter { slotTexts[it].isBlank() }
             if (emptySlotIndices.isNotEmpty() && actionAttempts < 5) {
@@ -3886,6 +4078,7 @@ class EquipmentScreen : ScreenModule {
         actionAttempts = 0
         lastStepAtMs = 0L
         waitingPostDrag = false
+        sweepDirectionFlips = 0
         val backBtn = screen.findWord("VOLTAR", "CANCELAR", xRange = 0.0f..0.34f, yRange = 0.85f..1.0f)
         val backPoint = backBtn?.let { NormPoint(it.bounds.centerX, it.bounds.centerY) }
             ?: NormPoint(0.16f, 0.94f)
@@ -3898,6 +4091,7 @@ class EquipmentScreen : ScreenModule {
         )
     }
 }
+
 
 // ========================================================
 // ARQUIVO: app\src\main\java\com\matheus\bot\screens\GhostZoneScreen.kt
@@ -4103,7 +4297,7 @@ class ReplacementScreen(
 
     override fun decide(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction {
         val confirmBtn = findConfirmButton(screen)
-            ?: return ScreenAction.Wait("Botão de confirmação não encontrado")
+            ?: return ScreenAction.Wait("Botao de confirmacao nao encontrado")
 
         val isCreate = confirmBtn.normalized.contains("CRIE")
         val targetPoint = if (isCreate) {
@@ -4113,8 +4307,8 @@ class ReplacementScreen(
             )
         } else {
             NormPoint(
-                x = (confirmBtn.bounds.left - 0.030f).coerceIn(0.625f, 0.665f),
-                y = confirmBtn.bounds.centerY.coerceIn(0.25f, 0.29f)
+                x = (confirmBtn.bounds.left + 0.040f).coerceIn(0.665f, 0.725f),
+                y = confirmBtn.bounds.centerY.coerceIn(0.245f, 0.285f)
             )
         }
 
@@ -4123,12 +4317,12 @@ class ReplacementScreen(
             return ScreenAction.Tap(
                 point = targetPoint,
                 label = "CONFIRMAR_EQUIPE",
-                reason = "Tocar no C de ${confirmBtn.normalized} (2 leituras seguidas)"
+                reason = "Confirmar ${confirmBtn.normalized} (2 leituras seguidas)"
             )
         }
         return ScreenAction.Wait(
-            reason = "Validando equipe pronta; aguardando 2ª leitura",
-            delayMs = 250L
+            reason = "Validando equipe pronta; aguardando 2a leitura",
+            delayMs = 220L
         )
     }
 }
@@ -4221,19 +4415,19 @@ class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
     private fun isLobbyHeader(screen: ScreenSnapshot): Boolean {
         return screen.hasWord("SOBREVIVENTE", "SUBREVIVEN", "SUDNEVIVEN", "SUBKEYIVEN", "JUBREYIVEN", "LUTA DE", yRange = 0.0f..0.18f) ||
             screen.hasWord("PARAR E RECEBER", "AUMENTO DE SAUDE", yRange = 0.72f..0.92f) ||
-            screen.hasWord("LUTAR", "REPETIR", xRange = 0.45f..0.78f, yRange = 0.30f..0.65f)
+            findFightButton(screen) != null
     }
 
     private fun findFightButton(screen: ScreenSnapshot): OcrWord? {
         return screen.findWord(
             "LUTAR", "REPETIR",
-            xRange = 0.45f..0.78f,
-            yRange = 0.30f..0.65f
+            xRange = 0.44f..0.80f,
+            yRange = 0.28f..0.66f
         )
     }
 
     private fun isEntireTeamDead(screen: ScreenSnapshot): Boolean {
-        if (findFightButton(screen) != null || screen.hasWord("LUTAR", "REPETIR")) return false
+        if (findFightButton(screen) != null) return false
         if (screen.teamSlots.size == 3 && screen.teamSlots.all { it == TeamSlotState.DEAD }) return true
         return screen.hasWord("EQUIPE", xRange = 0.28f..0.55f, yRange = 0.75f..0.92f) &&
             screen.hasWord("PARAR E RECEBER", "AUMENTO DE SAUDE", yRange = 0.72f..0.92f)
@@ -4267,7 +4461,7 @@ class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
         }
 
         if (aliveMode) {
-            LobbyEquipmentSelector.nextActionIfNeeded(screen, state)?.let { return it }
+            LobbyEquipmentSelector.nextActionIfNeeded(screen, state, config)?.let { return it }
         }
 
         val fightBtn = findFightButton(screen)
@@ -4276,6 +4470,7 @@ class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
         return ScreenAction.Tap(fightPoint, label = "LUTAR", reason = "Iniciar luta #${state.fightsStarted + 1}")
     }
 }
+
 
 // ========================================================
 // ARQUIVO: app\src\main\java\com\matheus\bot\screens\TeamScreen.kt
@@ -4365,10 +4560,12 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
         }
 
     private fun confirmAction(screen: ScreenSnapshot, slots: List<TeamSlotState>, why: String): ScreenAction {
+        emptySweeps = 0
         if (emptyMode && slots.all { it == TeamSlotState.EMPTY }) {
             return ScreenAction.Wait("Slots vazios; aguardando personagens antes de clicar em CRIE", delayMs = 350L)
         }
-        if (!emptyMode && !screen.isConfirmButtonEnabled) {
+        val hasAnyAlive = slots.any { it == TeamSlotState.ALIVE }
+        if (!emptyMode && (!screen.isConfirmButtonEnabled || !hasAnyAlive)) {
             val cancelBtn = screen.findWord("CANCELAR", "VOLTAR", xRange = 0.0f..0.34f, yRange = 0.85f..1.0f)
             val cancelPoint = cancelBtn?.let { NormPoint(it.bounds.centerX, it.bounds.centerY) }
                 ?: NormPoint(0.16f, 0.945f)
@@ -4491,7 +4688,6 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
         }
         emptySweeps++
         if (emptySweeps >= 10) {
-            emptySweeps = 0
             return confirmAction(screen, slots, "Limite de busca sem encontrar carta atingido")
         }
 
@@ -4519,6 +4715,7 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
         )
     }
 }
+
 
 // ========================================================
 // ARQUIVO: app\src\main\java\com\matheus\bot\screens\UnknownScreen.kt
@@ -4799,13 +4996,19 @@ object TapSpam {
     suspend fun execute(
         targetPoint: NormPoint,
         deadline: Long,
-        gestureDriver: GestureDriver
+        gestureDriver: GestureDriver,
+        shouldContinue: (() -> Boolean)? = null
     ) {
+        var checks = 0
         while (System.currentTimeMillis() < deadline) {
+            if (checks > 2 && shouldContinue != null && !shouldContinue()) {
+                break
+            }
             gestureDriver.tap(targetPoint)
             if (System.currentTimeMillis() < deadline) {
                 gestureDriver.tap(targetPoint)
             }
+            checks++
             delay(1L)
         }
     }
