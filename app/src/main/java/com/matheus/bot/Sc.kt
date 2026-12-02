@@ -1,0 +1,21 @@
+package com.matheus.bot
+
+enum class Sc {
+    HOME,
+    LOBBY_VIVO,
+    LOBBY_MORTO,
+    BATALHA_LUTAR,
+    EQUIPE_VAZIA,
+    SUBSTITUICOES,
+    DETALHE,
+    EQUIPAMENTO,
+    CONFIRMA,
+    AVANCAR,
+    CONTINUAR,
+    FECHAR,
+    ZONA_FANTASMA,
+    ROLETA,
+    CORINGA_LAST_LAUGH,
+    COMBATE,
+    DESCONHECIDA
+}
