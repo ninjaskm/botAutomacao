@@ -6,7 +6,15 @@ class GhostZoneScreen : ScreenModule {
     override val id: Sc = Sc.ZONA_FANTASMA
 
     override fun matches(screen: ScreenSnapshot): Boolean {
-        return screen.hasWord("ZONA FANTASMA", "PROJETOR", yRange = 0.0f..0.35f)
+        val isHomeScreen =
+            screen.hasWord("JOGAR", "SOBREVIVENTE", "BATALHA ONLINE", "COLECAO", "LOJA", yRange = 0.65f..0.90f) ||
+            screen.hasWord("SUPERACAO", yRange = 0.0f..0.25f) ||
+            screen.hasWord("CONJUNTO DE PERSONAGENS", "TOQUE PARA VER")
+
+        if (isHomeScreen) return false
+
+        return screen.hasWord("CONDICOES DA ZONA FANTASMA", "BONUS X2", "BONUS X3", "SORTEAR", yRange = 0.0f..0.55f) ||
+            screen.hasWord("ZONA FANTASMA", "PROJETOR", yRange = 0.0f..0.35f)
     }
 
     override fun decide(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction {

@@ -4,6 +4,7 @@ import com.matheus.bot.*
 
 class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
     override val id: Sc = if (emptyMode) Sc.EQUIPE_VAZIA else Sc.SUBSTITUICOES
+    private var emptySweeps = 0
 
     companion object {
         val TEAM_SLOT_X = listOf(0.10f, 0.27f, 0.45f)
@@ -193,6 +194,7 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
         }
 
         if (pairs.isNotEmpty()) {
+            emptySweeps = 0
             val (slotIndex, card) = pairs[state.rosterSkipOffset % pairs.size]
             val slotStateLabel = if (slots[slotIndex] == TeamSlotState.DEAD) "morto" else "vazio"
 
@@ -204,6 +206,11 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
                 postDelayMs = EQUIP_PAUSE_MS,
                 isCardDrag = true
             )
+        }
+        emptySweeps++
+        if (emptySweeps >= 10) {
+            emptySweeps = 0
+            return confirmAction(screen, slots, "Limite de busca sem encontrar carta atingido")
         }
 
         val phaseMs = minOf(valid.phaseSec, 20) * 1000L

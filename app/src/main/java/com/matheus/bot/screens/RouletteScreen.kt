@@ -5,7 +5,10 @@ import com.matheus.bot.*
 class RouletteScreen : ScreenModule {
     override val id: Sc = Sc.ROLETA
 
-    @Volatile private var spinAttempt: Int = 0
+    companion object {
+        @Volatile private var spinAttempt: Int = 0
+        fun resetCounters() { spinAttempt = 0 }
+    }
 
     override fun matches(screen: ScreenSnapshot): Boolean {
         return screen.hasWord("PARTIDA", "GIRE A RODA", yRange = 0.0f..0.16f)

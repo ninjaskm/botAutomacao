@@ -1,4 +1,4 @@
-﻿package com.matheus.bot.screens
+package com.matheus.bot.screens
 
 import com.matheus.bot.*
 
@@ -67,9 +67,9 @@ class CharacterDetailScreen : ScreenModule {
         }
 
         return when (attempt) {
-            0 -> NormPoint(0.680f, baseY)
-            1 -> NormPoint(0.785f, baseY)
-            else -> NormPoint(0.890f, baseY)
+            0 -> NormPoint(0.675f, baseY)
+            1 -> NormPoint(0.675f, (baseY + 0.025f).coerceAtMost(0.57f))
+            else -> NormPoint(0.675f, (baseY - 0.020f).coerceAtLeast(0.49f))
         }
     }
 

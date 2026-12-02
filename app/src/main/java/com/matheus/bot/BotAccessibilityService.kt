@@ -77,7 +77,7 @@ class BotAccessibilityService : AccessibilityService(), GestureDriver {
         val px = (point.x.coerceIn(0.01f, 0.99f) * w)
         val py = (point.y.coerceIn(0.01f, 0.99f) * h)
         val path = Path().apply { moveTo(px, py) }
-        val stroke = GestureDescription.StrokeDescription(path, 0L, 20L)
+        val stroke = GestureDescription.StrokeDescription(path, 0L, 60L)
         return dispatchSingleGesture(stroke)
     }
 

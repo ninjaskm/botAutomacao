@@ -5,7 +5,10 @@ import com.matheus.bot.*
 class JokerLastLaughScreen : ScreenModule {
     override val id: Sc = Sc.CORINGA_LAST_LAUGH
 
-    @Volatile private var cardIndex: Int = 0
+    companion object {
+        @Volatile private var cardIndex: Int = 0
+        fun resetCounters() { cardIndex = 0 }
+    }
 
     private val cardPoints = listOf(
         NormPoint(0.30f, 0.30f),

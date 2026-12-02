@@ -12,6 +12,8 @@ class Brain(
         com.matheus.bot.screens.CharacterDetailScreen.resetCounters()
         com.matheus.bot.screens.EquipmentScreen.resetCounters()
         com.matheus.bot.screens.ReplacementScreen.resetVotes()
+        com.matheus.bot.screens.JokerLastLaughScreen.resetCounters()
+        com.matheus.bot.screens.RouletteScreen.resetCounters()
         state = BotRuntimeState(
             idleMarkAtMs = nowMs,
             needsEquipmentCheckInCycle = false,
@@ -59,7 +61,7 @@ class Brain(
         val effectiveModule = CombatTracking.resolveEffectiveModule(module, screen, state, classifier)
         state = CombatTracking.updateState(effectiveModule.id, screen, state)
 
-        if ((module.id == Sc.DETALHE || module.id == Sc.EQUIPAMENTO) &&
+        if ((effectiveModule.id == Sc.EQUIPAMENTO) &&
             state.activeEquipmentSlot >= 0 &&
             state.activeEquipmentSlot in state.pendingEquipmentSlots
         ) {

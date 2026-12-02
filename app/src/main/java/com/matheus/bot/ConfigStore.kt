@@ -39,16 +39,16 @@ object ConfigStore {
             usePower3 = p.getBoolean("usePower3", true),
             powerPct = p.getInt("powerPct", 55),
             comboSwipesPerCycle = p.getInt("comboSwipesPerCycle", 8),
-            comboSwipeDurationMs = 130,
-            comboSwipeIntervalMs = 159,
-            comboCycleMs = 1250,
+            comboSwipeDurationMs = p.getInt("comboSwipeDurationMs", 130),
+            comboSwipeIntervalMs = p.getInt("comboSwipeIntervalMs", 159),
+            comboCycleMs = p.getInt("comboCycleMs", 1250),
             phaseSec = p.getInt("phaseSec", 25),
             equipmentPhaseSec = p.getInt("equipmentPhaseSec", 30),
             barGame = p.getBoolean("barGame", true),
             team1Heroes = p.getString("team1Heroes", null) ?: BotConfig().team1Heroes,
             team2Heroes = p.getString("team2Heroes", null) ?: BotConfig().team2Heroes,
-            team1Gears = p.getString("team1Gears", null) ?: "BAST�ES DE ESGRIMA ENERGIZADOS;ESTRELA DA MANH� DE METAL EN�SIMO;KAMA DO REINO INFERIOR|RIFLE PERSONALIZADO;ARMADURA PEITORAL LEXCORP V1;TRAJE DO CA�ADOR DE MARTE|PLACA PEITORAL DIVINA DO QUARTO MUNDO;MA�A DIVINA DO QUARTO MUNDO;MANOPLAS LEXCORP V2",
-            team2Gears = p.getString("team2Gears", null) ?: "PLACA PEITORAL DIVINA DO QUARTO MUNDO;MA�A DIVINA DO QUARTO MUNDO;ARMADURA PEITORAL LEXCORP V1|RIFLE PERSONALIZADO;KAMA DO REINO INFERIOR;ESTRELA DA MANH� DE METAL EN�SIMO|BAST�ES DE ESGRIMA ENERGIZADOS;TRAJE DO CA�ADOR DE MARTE;MARCA DE LADY SHIVA"
+            team1Gears = p.getString("team1Gears", null) ?: "BASTOES DE ESGRIMA ENERGIZADOS;ESTRELA DA MANHA DE METAL ENESIMO;KAMA DO REINO INFERIOR|RIFLE PERSONALIZADO;ARMADURA PEITORAL LEXCORP V1;TRAJE DO CACADOR DE MARTE|PLACA PEITORAL DIVINA DO QUARTO MUNDO;MACA DIVINA DO QUARTO MUNDO;MANOPLAS LEXCORP V2",
+            team2Gears = p.getString("team2Gears", null) ?: "PLACA PEITORAL DIVINA DO QUARTO MUNDO;MACA DIVINA DO QUARTO MUNDO;ARMADURA PEITORAL LEXCORP V1|RIFLE PERSONALIZADO;KAMA DO REINO INFERIOR;ESTRELA DA MANHA DE METAL ENESIMO|BASTOES DE ESGRIMA ENERGIZADOS;TRAJE DO CACADOR DE MARTE;MARCA DE LADY SHIVA"
         ).validated()
     }
 }

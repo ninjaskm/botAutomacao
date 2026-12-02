@@ -42,19 +42,19 @@ class CombatScreen(
             return ScreenAction.Wait("Fim de luta detectado; aguardando botao de avanco", delayMs = 350L)
         }
 
-        val plan = ComboPlan.calculate(config)
-        if (plan.swipesInCycle > 0) {
-            return ScreenAction.RunComboCycle(plan, reason = "Executar ciclo de combo")
-        }
-
         val readyPower = PowerPolicy.selectReadyPower(screen, state, config)
         if (readyPower != null && powerGuard.tryAllow(screen.timestampMs)) {
             val (index, point) = readyPower
             return ScreenAction.TriggerPower(
                 powerIndex = index,
                 point = point,
-                reason = "Ativar poder $index carregado"
+                reason = "Ativar poder $index carregado antes do combo"
             )
+        }
+
+        val plan = ComboPlan.calculate(config)
+        if (plan.swipesInCycle > 0) {
+            return ScreenAction.RunComboCycle(plan, reason = "Executar ciclo de combo")
         }
 
         return ScreenAction.Wait("Aguardando acao de combate", delayMs = 100L)

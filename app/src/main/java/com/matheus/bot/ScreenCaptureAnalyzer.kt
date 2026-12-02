@@ -409,7 +409,7 @@ class ScreenCaptureAnalyzer {
             return if (isVerticalBar) {
                 MiniGameHint(kind = MiniGameKind.BAR, targetPoint = NormPoint(0.585f, 0.655f))
             } else {
-                MiniGameHint(kind = MiniGameKind.TAP_CIRCLE, targetPoint = NormPoint(0.650f, 0.490f))
+                MiniGameHint(kind = MiniGameKind.TAP_CIRCLE, targetPoint = if (hasCircleDot) NormPoint(0.650f, 0.490f) else NormPoint(0.585f, 0.500f))
             }
         }
 

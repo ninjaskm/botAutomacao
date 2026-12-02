@@ -1,4 +1,4 @@
-package com.matheus.bot
+﻿package com.matheus.bot
 
 import android.app.Activity
 import android.app.Notification
@@ -55,6 +55,8 @@ class FloatingOverlayService : Service() {
 
     @Volatile
     private var lastSpecialTriggeredAtMs: Long = 0L
+
+    @Volatile private var cachedPower1AfterSec: Int = 0
 
     private var debugOverlayView: LinearLayout? = null
     private var debugBodyView: LinearLayout? = null
@@ -262,7 +264,7 @@ class FloatingOverlayService : Service() {
         }
 
         val header = TextView(this).apply {
-            text = "BOT ▼"
+            text = "BOT â–¼"
             setTextColor("#93C5FD".toColorInt())
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 7.2f)
             typeface = Typeface.MONOSPACE
@@ -280,7 +282,7 @@ class FloatingOverlayService : Service() {
         debugBodyView = body
 
         debugScreenText = createDebugLine("Tela: Aguardando", "#F9FAFB")
-        debugActionText = createDebugLine("Ação: Parado", "#34D399")
+        debugActionText = createDebugLine("AÃ§Ã£o: Parado", "#34D399")
         debugOcrText = createDebugLine("OCR: -", "#D1D5DB")
         debugSensorsText = createDebugLine("HUD: -", "#FBBF24")
 
@@ -312,7 +314,7 @@ class FloatingOverlayService : Service() {
         val toggleDebugTab = {
             isDebugExpanded = !isDebugExpanded
             body.visibility = if (isDebugExpanded) View.VISIBLE else View.GONE
-            header.text = if (isDebugExpanded) "BOT ▼" else "◀ BOT"
+            header.text = if (isDebugExpanded) "BOT â–¼" else "â—€ BOT"
             debugParams.width = if (isDebugExpanded) expandedWidth else WindowManager.LayoutParams.WRAP_CONTENT
             runCatching { windowManager?.updateViewLayout(root, debugParams) }
         }
@@ -387,7 +389,7 @@ class FloatingOverlayService : Service() {
                         updateHud("Sem acessibilidade")
                         updateDebugHud(
                             screen = "Sem Acessibilidade",
-                            action = "Ative o serviço",
+                            action = "Ative o serviÃ§o",
                             ocr = "-",
                             sensors = "-"
                         )
@@ -408,6 +410,7 @@ class FloatingOverlayService : Service() {
                     }
 
                     val config = ConfigStore.load(this@FloatingOverlayService)
+                    cachedPower1AfterSec = config.power1AfterSec
                     val queued = pendingSnapshot
                     val snapshot = if (queued != null) {
                         pendingSnapshot = null
@@ -510,7 +513,8 @@ class FloatingOverlayService : Service() {
             }
             is ScreenAction.RunMiniGame -> {
                 MiniGameExecutor.execute(action.hint, action.timeLimitMs, driver) { acquireLatestBitmap() }
-            }
+                waitAndProbeMiniGame()
+            }}
             is ScreenAction.RunComboCycle -> {
                 val plan = action.plan
                 val cycleStart = System.currentTimeMillis()
@@ -543,7 +547,7 @@ class FloatingOverlayService : Service() {
                         val (index, point) = readyPower
                         val screenInfo = "L:${brain.state.fightsStarted} | ${brain.state.statusMessage}"
                         debugActionText?.post {
-                            debugActionText?.text = "Ação: Poder $index (pós-combo)"
+                            debugActionText?.text = "AÃ§Ã£o: Poder $index (pÃ³s-combo)"
                         }
                         driver.tap(point)
                         if (waitAndProbeMiniGame()) {
@@ -572,7 +576,7 @@ class FloatingOverlayService : Service() {
                     playPauseBtn?.text = "Play"
                     playPauseBtn?.background = pillBg("#2563EB".toColorInt())
                     statusText?.text = action.uiMessage
-                    debugActionText?.text = "Ação: ${action.uiMessage}"
+                    debugActionText?.text = "AÃ§Ã£o: ${action.uiMessage}"
                 }
             }
         }
@@ -608,7 +612,7 @@ class FloatingOverlayService : Service() {
     }
 
     private fun updateHud(text: String) {
-        val limitMs = ConfigStore.load(this).power1AfterSec * 2200L; if (limitMs > 0L && lastSpecialTriggeredAtMs > 0L && (System.currentTimeMillis() - lastSpecialTriggeredAtMs) >= limitMs) { lastSpecialTriggeredAtMs = 0L }; val lastAt = lastSpecialTriggeredAtMs
+        val limitMs = cachedPower1AfterSec * 2200L; if (limitMs > 0L && lastSpecialTriggeredAtMs > 0L && (System.currentTimeMillis() - lastSpecialTriggeredAtMs) >= limitMs) { lastSpecialTriggeredAtMs = 0L }; val lastAt = lastSpecialTriggeredAtMs
         val timerLabel = if (lastAt > 0L) {
             val elapsedSec = ((System.currentTimeMillis() - lastAt).coerceAtLeast(0L)) / 1000.0
             String.format(Locale.US, "Ult. esp: %.1fs", elapsedSec)
@@ -624,7 +628,7 @@ class FloatingOverlayService : Service() {
     private fun updateDebugHud(screen: String, action: String, ocr: String, sensors: String) {
         debugOverlayView?.post {
             debugScreenText?.text = "Tela: $screen"
-            debugActionText?.text = "Ação: $action"
+            debugActionText?.text = "AÃ§Ã£o: $action"
             debugOcrText?.text = "OCR: $ocr"
             debugSensorsText?.text = "HUD: $sensors"
         }
@@ -642,7 +646,7 @@ class FloatingOverlayService : Service() {
     private fun buildNotification(): Notification {
         return Notification.Builder(this, CHANNEL_ID)
             .setContentTitle("Bot Sobrevivente Ativo")
-            .setContentText("Controle flutuante em execução")
+            .setContentText("Controle flutuante em execuÃ§Ã£o")
             .setSmallIcon(android.R.drawable.ic_media_play)
             .build()
     }

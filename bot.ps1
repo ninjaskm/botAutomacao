@@ -1,6 +1,6 @@
 param(
     [Parameter(Position = 0, Mandatory = $true)]
-    [ValidateSet("start", "version", "release")]
+    [ValidateSet("start", "version", "release", "report")]
     [string]$Action,
 
     [Parameter()]
@@ -64,19 +64,28 @@ function Get-ProjectVersion {
     return [pscustomobject]@{ Code = [int]$code.Groups[1].Value; Name = $name.Groups[1].Value }
 }
 
-function Select-AndroidDevice([string]$adbPath, [string]$requestedSerial) {
+function Select-AndroidDevice([string]$adbPath, [string]$requestedSerial, [bool]$optional = $false) {
     $lines = & $adbPath devices
-    if ($LASTEXITCODE -ne 0) { throw "Não foi possível consultar os dispositivos ADB." }
+    if ($LASTEXITCODE -ne 0) {
+        if ($optional) { return $null }
+        throw "Não foi possível consultar os dispositivos ADB."
+    }
     $available = @(
         foreach ($line in $lines) {
             if ($line -match '^([^\s]+)\s+device$' -and $Matches[1] -ne "List") { $Matches[1] }
         }
     )
     if ($requestedSerial) {
-        if ($available -notcontains $requestedSerial) { throw "O dispositivo '$requestedSerial' não está conectado ou autorizado no ADB." }
+        if ($available -notcontains $requestedSerial) {
+            if ($optional) { return $null }
+            throw "O dispositivo '$requestedSerial' não está conectado ou autorizado no ADB."
+        }
         return $requestedSerial
     }
-    if ($available.Count -eq 0) { throw "Nenhum dispositivo Android autorizado. Conecte o celular/emulador e aceite a depuração USB." }
+    if ($available.Count -eq 0) {
+        if ($optional) { return $null }
+        throw "Nenhum dispositivo Android autorizado. Conecte o celular/emulador e aceite a depuração USB."
+    }
     if ($available.Count -eq 1) { return $available[0] }
 
     Write-Host "Dispositivos Android conectados:"
@@ -111,6 +120,56 @@ function Enable-BotAccessibility([string]$adbPath, [string]$deviceSerial) {
         Start-Sleep -Milliseconds 250
     }
     Write-Host "Acessibilidade do Bot Sobrevivente ativada via ADB." -ForegroundColor Cyan
+}
+
+if ($Action -eq "report") {
+    $timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
+    $reportDir = Join-Path $projectRoot "relatorios\relatorio_$timestamp"
+    New-Item -ItemType Directory -Path $reportDir -Force | Out-Null
+
+    $ver = Get-ProjectVersion
+    Write-Host "Gerando relatório do Bot Sobrevivente v$($ver.Name)..." -ForegroundColor Cyan
+
+    # 1. Consolida todos os arquivos .kt atuais
+    $codeReport = Join-Path $reportDir "codigo_fonte_atual.txt"
+    $ktFiles = Get-ChildItem -Path (Join-Path $projectRoot "app\src\main") -Recurse -Filter "*.kt" | Sort-Object FullName
+    $sb = [System.Text.StringBuilder]::new()
+    [void]$sb.AppendLine("=== RELATORIO DO CODIGO - BOT SOBREVIVENTE v$($ver.Name) (code $($ver.Code)) ===")
+    [void]$sb.AppendLine("Gerado em: $(Get-Date -Format 'dd/MM/yyyy HH:mm:ss')`n")
+    foreach ($f in $ktFiles) {
+        $rel = $f.FullName.Substring($projectRoot.Length + 1)
+        [void]$sb.AppendLine("// ========================================================")
+        [void]$sb.AppendLine("// ARQUIVO: $rel")
+        [void]$sb.AppendLine("// ========================================================")
+        [void]$sb.AppendLine([System.IO.File]::ReadAllText($f.FullName, [System.Text.UTF8Encoding]::new($false)))
+        [void]$sb.AppendLine("")
+    }
+    [System.IO.File]::WriteAllText($codeReport, $sb.ToString(), [System.Text.UTF8Encoding]::new($false))
+    Write-Host "[OK] Código consolidado ($($ktFiles.Count) arquivos) -> $codeReport" -ForegroundColor Green
+
+    # 2. Se houver dispositivo Android conectado, puxa logs e arquivos salvos pelo app
+    try {
+        $adb = Find-Adb
+        $device = Select-AndroidDevice $adb $Serial $true
+        if ($device) {
+            $logFile = Join-Path $reportDir "android_logcat.txt"
+            & $adb -s $device logcat -d -v time | Select-String -Pattern "com\.matheus\.bot|BotAccessibility|Brain|ScreenCapture|FloatingOverlay|AndroidRuntime" | Out-File -FilePath $logFile -Encoding utf8
+            Write-Host "[OK] Logs do Android ($device) -> $logFile" -ForegroundColor Green
+
+            $appFilesDir = Join-Path $reportDir "android_files"
+            & $adb -s $device pull "/sdcard/Android/data/com.matheus.bot/files" $appFilesDir 2>$null | Out-Null
+            if (Test-Path $appFilesDir) {
+                Write-Host "[OK] Arquivos/gravações do app puxados -> $appFilesDir" -ForegroundColor Green
+            }
+        } else {
+            Write-Host "[INFO] Nenhum dispositivo ADB conectado; gerado apenas o relatório do projeto local." -ForegroundColor Yellow
+        }
+    } catch {
+        Write-Host "[WARN] Não foi possível coletar dados via ADB: $($_.Exception.Message)" -ForegroundColor Yellow
+    }
+
+    Write-Host "`nRelatório concluído em: $reportDir" -ForegroundColor Cyan
+    return
 }
 
 if ($Action -eq "version") {

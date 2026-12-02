@@ -1,4 +1,4 @@
-package com.matheus.bot
+﻿package com.matheus.bot
 
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -40,7 +40,7 @@ object PingPongSolver {
                 if (markerY != null) {
                     samples.add(sampleTime to markerY)
 
-                    if (abs(markerY - centerY) <= 0.022f && samples.size >= 2) {
+                    if (abs(markerY - centerY) <= 0.032f) {
                         gestureDriver.tap(targetPoint)
                         return
                     }

@@ -35,6 +35,7 @@ object BotTraceLogger {
     ) {
         try {
             val file = logFile() ?: return
+            if (file.length() > 2_000_000L) file.writeText("=== RELATORIO TRUNCADO ===\n")
             val actionDesc = when (action) {
                 is ScreenAction.Tap -> "TAP[${action.label}] (${"%.3f".format(Locale.US, action.point.x)}, ${"%.3f".format(Locale.US, action.point.y)}) | ${action.reason}"
                 is ScreenAction.Swipe -> "SWIPE (${"%.3f".format(Locale.US, action.start.x)},${"%.3f".format(Locale.US, action.start.y)})->(${"%.3f".format(Locale.US, action.end.x)},${"%.3f".format(Locale.US, action.end.y)}) drag=${action.isCardDrag} | ${action.reason}"

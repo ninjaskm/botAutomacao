@@ -1,0 +1,1872 @@
+﻿
+12-01 22:33:19.636 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{454ad12 u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:33:19.668 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{454ad12 u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:33:19.674 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{454ad12 u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:33:19.714 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{454ad12 u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:33:19.727 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{454ad12 u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:33:19.738 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{454ad12 u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:33:19.748 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{454ad12 u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:33:19.759 I/Transition( 1729): forceAddToTransition Task{4971fd5 #543 type=standard 
+A=10421:com.matheus.bot}
+12-01 22:33:19.759 D/WindowManager( 1729): Final targets: [Task{ad27283 #1 type=home}, Task{4971fd5 #543 
+type=standard A=10421:com.matheus.bot}, WallpaperWindowToken{b841fd7 token=android.os.Binder@5319356}]
+12-01 22:33:19.774 E/WindowManager( 1729):  source = Task{4971fd5 #543 type=standard A=10421:com.matheus.bot} 
+excludeMiuiNavBar = true excludeMiuiStatusBar = true excludeIme = true excludeNavBar = true 
+miuiNavSurfaceControl = Surface(name=Miui Fake NavBar#48)/@0x87ee93d miuiStatusSurfaceControl = 
+Surface(name=Miui Fake StatusBar#47)/@0xf41cee7
+12-01 22:33:19.797 D/WindowManager( 1729): snapshot isNothing = false source = Task{4971fd5 #543 type=standard 
+A=10421:com.matheus.bot}
+12-01 22:33:19.802 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{454ad12 u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:33:19.840 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{454ad12 u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:33:19.856 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{454ad12 u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:33:19.863 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{454ad12 u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:33:20.692 D/Transition( 1729): setToBackByHome for Task{4971fd5 #543 type=standard 
+A=10421:com.matheus.bot}
+12-01 22:33:20.692 E/WindowManager( 1729): setClientVisible ActivityRecord{3beb19 u0 
+com.matheus.bot/.MainActivity t543} false
+12-01 22:33:20.790 D/WindowManager( 1729): Set the mSyncState to SYNC_STATE_READY Window{454ad12 u0 
+com.matheus.bot/com.matheus.bot.MainActivity}
+12-01 22:33:20.885 I/WindowManager( 1729): finishDrawing of orientation change: Window{ec9a2c u0 
+com.matheus.bot} 140ms
+12-01 22:33:20.885 D/WindowManager( 1729): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING 
+Window{ec9a2c u0 com.matheus.bot} in Surface(name=#21036)/@0x19a4d65
+12-01 22:33:20.940 I/WindowManager( 1729): finishDrawing of orientation change: Window{e520e2 u0 
+com.matheus.bot} 195ms
+12-01 22:33:20.940 D/WindowManager( 1729): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING 
+Window{e520e2 u0 com.matheus.bot} in Surface(name=#21037)/@0x34db6c7
+12-01 22:33:20.991 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:33:20.991 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:33:21.037 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:33:21.037 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:33:21.125 D/Aurogon ( 1729):  onForegroundActivitiesChanged packageName = com.matheus.bot
+12-01 22:33:22.125 I/WindowManager( 1729): finishDrawing of orientation change: Window{ec9a2c u0 
+com.matheus.bot} 76ms
+12-01 22:33:22.128 D/WindowManager( 1729): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING 
+Window{ec9a2c u0 com.matheus.bot} in Surface(name=#21036)/@0x19a4d65
+12-01 22:33:22.163 I/WindowManager( 1729): finishDrawing of orientation change: Window{e520e2 u0 
+com.matheus.bot} 114ms
+12-01 22:33:22.166 D/WindowManager( 1729): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING 
+Window{e520e2 u0 com.matheus.bot} in Surface(name=#21037)/@0x34db6c7
+12-01 22:35:34.327 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:34.327 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:35:34.658 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:34.658 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:35:34.765 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:34.765 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:35:35.073 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:35.073 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:35:35.367 I/PackageManager( 1729): Update package com.matheus.bot code path from 
+/data/app/~~s0A1QoYvZOsW5XJ4R3LGbg==/com.matheus.bot-3adYtKnuV5znSrK3dkgXaw== to 
+/data/app/~~tBqfv5kvQzOiu1WQrv-8TA==/com.matheus.bot-JNC6eMiEFS7zwQC09DG7zg==; Retain data and using new
+12-01 22:35:35.386 I/AppsFilter( 1729): interaction: PackageSetting{a7d496 com.masterdriver.app.debug/10355} -> 
+PackageSetting{f9d02d8 com.matheus.bot/10421} BLOCKED
+12-01 22:35:35.387 I/AppsFilter( 1729): interaction: PackageSetting{31ec30e 
+com.android.microdroid.empty_payload/10260} -> PackageSetting{f9d02d8 com.matheus.bot/10421} BLOCKED
+12-01 22:35:35.387 I/AppsFilter( 1729): interaction: PackageSetting{506703 
+com.masterdriver.app.debug.test/10312} -> PackageSetting{f9d02d8 com.matheus.bot/10421} BLOCKED
+12-01 22:35:35.388 I/AppsFilter( 1729): interaction: PackageSetting{5f07076 com.example.carlens/10439} -> 
+PackageSetting{f9d02d8 com.matheus.bot/10421} BLOCKED
+12-01 22:35:35.391 I/AppsFilter( 1729): interaction: PackageSetting{a7d496 com.masterdriver.app.debug/10355} -> 
+PackageSetting{c0c403f com.matheus.bot/10421} BLOCKED
+12-01 22:35:35.392 I/AppsFilter( 1729): interaction: PackageSetting{31ec30e 
+com.android.microdroid.empty_payload/10260} -> PackageSetting{c0c403f com.matheus.bot/10421} BLOCKED
+12-01 22:35:35.392 I/AppsFilter( 1729): interaction: PackageSetting{506703 
+com.masterdriver.app.debug.test/10312} -> PackageSetting{c0c403f com.matheus.bot/10421} BLOCKED
+12-01 22:35:35.392 I/AppsFilter( 1729): interaction: PackageSetting{5f07076 com.example.carlens/10439} -> 
+PackageSetting{c0c403f com.matheus.bot/10421} BLOCKED
+12-01 22:35:35.412 I/ActivityManager( 1729): Force stopping com.matheus.bot appid=10421 user=-1: 
+installPackageLI
+12-01 22:35:35.429 I/ActivityManager( 1729): Killing 18934:com.matheus.bot/u0a421 (adj 200): stop 
+com.matheus.bot due to installPackageLI
+12-01 22:35:35.445 I/ActivityManager( 1729): Cancel FGS notification userId: 0 definingUid: 10421 packageName: 
+com.matheus.bot processName:com.matheus.bot ChannelId:bot_overlay_channel foregroundNotiWhen:1796175198834 
+Notiflags:64
+12-01 22:35:35.456 W/ActivityTaskManager( 1729): Force removing ActivityRecord{3beb19 u0 
+com.matheus.bot/.MainActivity t543 f}}: app died, no saved state
+12-01 22:35:35.460 D/WindowManager( 1729): setParent old=ActivityRecord{3beb19 u0 com.matheus.bot/.MainActivity 
+t543 f}},new=null,this window=Window{454ad12 u0 
+com.matheus.bot/com.matheus.bot.MainActivity},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.ActivityRecord.removeChild:5529 com.android.server.wm.ActivityRecord.removeChild:504 
+com.android.server.wm.WindowContainer.removeImmediately:984 
+com.android.server.wm.WindowState.removeImmediately:2536 
+com.android.server.wm.WindowState.removeIfPossible:2724 
+12-01 22:35:35.468 W/UsageStatsService( 1729): Unexpected activity event reported! 
+(com.matheus.bot/com.matheus.bot.MainActivity event : 23 instanceId : 63546346)
+12-01 22:35:35.470 D/WindowManager( 1729): setParent old=Task{4971fd5 #543 type=standard 
+A=10421:com.matheus.bot},new=null,this window=ActivityRecord{3beb19 u0 com.matheus.bot/.MainActivity t543 
+f}},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.TaskFragment.removeChild:3343 com.android.server.wm.Task.removeChild:1913 
+com.android.server.wm.Task.removeChild:1892 com.android.server.wm.WindowContainer.removeImmediately:984 
+com.android.server.wm.WindowToken.removeImmediately:395 
+12-01 22:35:35.475 D/WindowManager( 1729): setParent old=DefaultTaskDisplayArea@123384047,new=null,this 
+window=Task{4971fd5 #543 type=standard 
+A=10421:com.matheus.bot},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.TaskDisplayArea.removeChildTask:360 com.android.server.wm.TaskDisplayArea.removeChild:351 
+com.android.server.wm.WindowContainer.removeImmediately:984 
+com.android.server.wm.TaskFragment.removeImmediately:3423 com.android.server.wm.Task.removeImmediately:3402 
+12-01 22:35:35.551 I/VirtualDisplayAdapter( 1729): Virtual display device released because application token 
+died: com.matheus.bot
+12-01 22:35:35.552 I/WindowManager( 1729): WIN DEATH: Window{e520e2 u0 com.matheus.bot}
+12-01 22:35:35.555 W/MediaProjectionManagerServiceStubImpl( 1729): finish media_projection for 
+com.matheus.bot,10421
+12-01 22:35:35.555 D/WindowManager( 1729): setParent old=WindowToken{1e602c4 type=2038 
+android.os.BinderProxy@864a9d7},new=null,this window=Window{e520e2 u0 
+com.matheus.bot},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.WindowContainer.removeImmediately:984 
+com.android.server.wm.WindowState.removeImmediately:2536 
+com.android.server.wm.WindowState.removeIfPossible:2724 com.android.server.wm.Session.binderDied:248 
+android.os.IBinder$DeathRecipient.binderDied:333 
+12-01 22:35:35.662 E/AppOps  ( 1729): Operation not started: uid=10421 pkg=com.matheus.bot(null) 
+op=MIUIOP(10042)
+12-01 22:35:35.664 I/WindowManager( 1729): WIN DEATH: Window{ec9a2c u0 com.matheus.bot}
+12-01 22:35:35.665 D/WindowManager( 1729): setParent old=WindowToken{50be47e type=2038 
+android.os.BinderProxy@7f67639},new=null,this window=Window{ec9a2c u0 
+com.matheus.bot},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.WindowContainer.removeImmediately:984 
+com.android.server.wm.WindowState.removeImmediately:2536 
+com.android.server.wm.WindowState.removeIfPossible:2724 com.android.server.wm.Session.binderDied:248 
+android.os.IBinder$DeathRecipient.binderDied:333 
+12-01 22:35:35.665 E/AppOps  ( 1729): Operation not started: uid=10421 pkg=com.matheus.bot(null) 
+op=SYSTEM_ALERT_WINDOW
+12-01 22:35:35.695 I/DisplayDeviceRepository( 1729): Display device removed: 
+DisplayDeviceInfo{"BotScreenCapture": uniqueId="virtual:com.matheus.bot,10421,BotScreenCapture,40", 2400 x 
+1080, modeId 78, renderFrameRate 60.0, defaultModeId 78, userPreferredModeId -1, supportedModes [{id=78, 
+width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, 
+gameContentTypeSupported false, density 450, 450.0 x 450.0 dpi, appVsyncOff 0, presDeadline 16666666, touch 
+NONE, rotation 0, type VIRTUAL, deviceProductInfo null, state ON, committedState UNKNOWN, owner com.matheus.bot 
+(uid 10421), frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+hdrSdrRatio NaN, FLAG_PRIVATE, FLAG_PRESENTATION, installOrientation 0, displayShape DisplayShape{ 
+spec=-1464947851 displayWidth=2400 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 
+offsetY=0 scale=1.0}}
+12-01 22:35:35.701 W/PackageFreezer( 1729): Freeze package com.matheus.bot about 0.344 seconds for reason: 
+installPackageLI
+12-01 22:35:35.707 I/InstallationTiming( 1729): com.matheus.bot|null|3313|1498|106|3|0|37|6
+12-01 22:35:35.714 I/AppsFilter( 1729): interaction: PackageSetting{cc476b6 com.masterdriver.app.debug/10355} 
+-> PackageSetting{152cd38 com.matheus.bot/10421} BLOCKED
+12-01 22:35:35.714 I/AppsFilter( 1729): interaction: PackageSetting{b064324 
+com.android.microdroid.empty_payload/10260} -> PackageSetting{152cd38 com.matheus.bot/10421} BLOCKED
+12-01 22:35:35.714 I/AppsFilter( 1729): interaction: PackageSetting{7f66d90 
+com.masterdriver.app.debug.test/10312} -> PackageSetting{152cd38 com.matheus.bot/10421} BLOCKED
+12-01 22:35:35.714 I/AppsFilter( 1729): interaction: PackageSetting{6aeb689 com.example.carlens/10439} -> 
+PackageSetting{152cd38 com.matheus.bot/10421} BLOCKED
+12-01 22:35:35.741 D/BaselineProfile( 1729): com.matheus.bot prepareDexMetadata success: false
+12-01 22:35:35.758 I/ActivityManager( 1729): Force stopping com.matheus.bot appid=10421 user=0: pkg removed
+12-01 22:35:35.796 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:35.826 D/GreezeManager( 1729): uid: 10421  pkg:com.matheus.bot package added.
+12-01 22:35:35.826 I/MiuiCompatModePackages( 1729): package com.matheus.bot updated, removing config
+12-01 22:35:35.830 D/ShortcutService( 1729): replacing package: com.matheus.bot userId0
+12-01 22:35:35.831 W/PackageConfigPersister( 1729): App-specific configuration not found for packageName: 
+com.matheus.bot and userId: 0
+12-01 22:35:35.842 D/ShortcutService( 1729): handlePackageUpdateFinished: com.matheus.bot user=0
+12-01 22:35:35.853 I/Telecom ( 1729): CarModeTracker: Package com.matheus.bot is not tracked.: SSH.oR@C9o
+12-01 22:35:35.870 D/ShortcutService( 1729): rescanPackageIfNeeded 0@com.matheus.bot, forceRescan=true , 
+isNewApp=true
+12-01 22:35:35.881 D/ShortcutService( 1729): Package com.matheus.bot has 0 manifest shortcut(s), and 0 share 
+target(s)
+12-01 22:35:35.893 D/ActivityThread(12152): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.893 D/ActivityThread( 2217): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.893 D/ActivityThread( 4233): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.893 D/ActivityThread(19208): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.893 D/ActivityThread( 4003): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.893 D/ActivityThread( 3874): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.894 D/ActivityThread(14437): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.894 D/ActivityThread(23279): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.894 D/ActivityThread( 3037): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.894 D/ActivityThread( 2365): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.894 D/ActivityThread(14181): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.894 D/ActivityThread( 5457): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.895 D/ActivityThread( 7678): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.895 D/ActivityThread(24229): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.895 D/ActivityThread(24041): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.895 D/ActivityThread(20378): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.895 D/ActivityThread( 7847): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.896 D/ActivityThread(13850): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.896 D/ActivityThread(15394): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.896 D/ActivityThread(17430): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.897 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:35.897 D/ActivityThread(13292): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.897 D/ActivityThread( 6391): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.897 D/ActivityThread(13752): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.898 D/ActivityThread( 3941): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.898 D/ActivityThread(26127): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.899 D/ActivityThread(16088): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.899 D/ActivityThread(21155): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.899 D/ActivityThread(10992): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.899 D/ActivityThread(25466): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.899 D/ActivityThread(22921): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.899 D/ActivityThread(24243): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.900 D/ActivityThread(16781): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.900 D/ActivityThread(24603): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.901 D/ActivityThread(24134): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.901 D/ActivityThread( 6864): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.902 D/ActivityThread(22334): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.902 D/ActivityThread( 8191): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.903 D/ActivityThread(25182): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.903 D/ActivityThread(24276): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.903 D/ActivityThread(24859): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.903 D/ActivityThread( 4517): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.903 D/ActivityThread(24254): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.903 D/ActivityThread(25626): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.904 D/ActivityThread(22213): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.904 D/ActivityThread(22054): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.904 D/ActivityThread(23973): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.905 D/ActivityThread(20757): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.907 D/ActivityThread( 3914): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.911 D/ActivityThread( 9787): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.911 D/ActivityThread( 3967): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.912 D/ActivityThread( 6266): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.912 D/ActivityThread(24024): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.912 D/ActivityThread( 4496): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.912 D/ActivityThread( 3891): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.911 D/ActivityThread(22625): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.912 D/ActivityThread( 2644): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.913 D/ActivityThread( 5061): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.913 D/ActivityThread(20692): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.913 D/ActivityThread(10375): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.913 D/ActivityThread( 5553): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.913 D/ActivityThread(32623): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.914 D/ActivityThread(25376): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.914 D/ActivityThread( 5507): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.914 D/ActivityThread(16674): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.914 D/ActivityThread( 3030): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.914 D/ActivityThread(10743): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.914 D/ActivityThread( 3835): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.915 D/ActivityThread( 4990): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.915 D/ActivityThread( 5472): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.916 D/ActivityThread(23142): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.917 D/ActivityThread( 4218): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.917 D/ActivityThread( 6116): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.918 D/ActivityThread( 6906): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.918 D/ActivityThread( 4167): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.918 D/ActivityThread( 6218): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.918 D/ActivityThread( 4031): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.918 D/ActivityThread( 4105): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.919 D/ActivityThread( 4140): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.919 D/ActivityThread( 4076): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.919 D/ActivityThread( 7113): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.919 D/ActivityThread( 4047): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.920 D/ActivityThread( 2423): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.920 D/ActivityThread( 2407): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.921 D/ActivityThread( 2341): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.921 D/ActivityThread(20117): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.922 D/ActivityThread( 7987): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.920 D/ActivityThread(12173): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.923 D/ActivityThread(27096): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.928 D/ActivityThread( 4178): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.929 D/ActivityThread(24518): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.930 D/ActivityThread( 2387): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.936 D/ActivityThread( 2441): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:35.993 D/ActivityThread( 3572): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.001 D/ActivityThread( 7847): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.001 D/ActivityThread(13850): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.001 D/ActivityThread(19208): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.001 D/ActivityThread(12152): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.002 D/ActivityThread( 4003): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.002 D/ActivityThread(14437): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.003 D/ActivityThread(10992): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.003 D/ActivityThread( 2217): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.004 D/ActivityThread(23279): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.004 D/ActivityThread( 7678): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.004 D/ActivityThread( 3874): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.004 D/ActivityThread( 3037): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.004 D/ActivityThread(24518): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.004 D/ActivityThread( 3572): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.004 D/ActivityThread( 7113): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.005 D/ActivityThread(16088): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.005 D/ActivityThread(24041): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.005 D/ActivityThread(24229): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.005 D/ActivityThread( 6391): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.006 D/ActivityThread(15394): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.006 D/ActivityThread(21155): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.006 D/ActivityThread(24243): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.006 D/ActivityThread(25182): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.006 D/ActivityThread(24254): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.007 D/ActivityThread( 4517): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.007 D/ActivityThread(22213): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.007 D/ActivityThread(13292): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.007 D/ActivityThread(16781): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.007 D/ActivityThread(22921): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.007 D/ActivityThread(17430): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.008 D/ActivityThread(25626): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.008 D/ActivityThread(22625): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.008 D/ActivityThread( 5507): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.008 D/ActivityThread( 3030): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.008 D/ActivityThread(16674): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.008 D/ActivityThread(20692): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.008 D/ActivityThread( 4233): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.008 D/ActivityThread(27096): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.008 D/ActivityThread( 7987): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.008 D/ActivityThread(24276): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.008 D/ActivityThread(24134): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.008 D/ActivityThread( 6864): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.008 D/ActivityThread(23142): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.009 D/ActivityThread(24603): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.009 D/ActivityThread(32623): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.009 D/ActivityThread( 4178): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.009 D/ActivityThread( 4105): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.009 D/ActivityThread(20378): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.009 D/ActivityThread( 4047): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.010 D/ActivityThread( 5472): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.010 D/ActivityThread(10743): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.010 D/ActivityThread(22334): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.010 D/ActivityThread( 2387): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.010 D/ActivityThread(23973): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.010 D/ActivityThread( 2644): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.010 D/ActivityThread(24024): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.010 D/ActivityThread( 8191): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.011 D/ActivityThread(14181): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.011 D/ActivityThread(13752): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.011 D/ActivityThread(12173): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.011 D/ActivityThread(26127): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.011 D/ActivityThread(20757): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.011 D/ActivityThread( 3967): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.011 D/ActivityThread( 6218): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.011 D/ActivityThread( 6266): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.011 D/ActivityThread(22054): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.011 D/ActivityThread( 4496): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.012 D/ActivityThread( 9787): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.012 D/ActivityThread(10375): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.012 D/ActivityThread( 5457): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.012 D/ActivityThread( 2365): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.012 D/ActivityThread(24859): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.012 D/ActivityThread( 5061): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.012 D/ActivityThread( 6116): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.013 D/ActivityThread(25466): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.013 D/ActivityThread( 2423): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.014 D/ActivityThread( 3835): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.014 D/ActivityThread( 3914): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.014 D/ActivityThread( 6906): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.014 D/ActivityThread(20117): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.014 D/ActivityThread( 3941): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.039 D/ActivityThread( 2441): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.045 D/ActivityThread( 3891): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.045 D/ActivityThread( 5553): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.046 D/ActivityThread(25376): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.046 D/ActivityThread( 4990): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.046 D/ActivityThread( 4218): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.047 D/ActivityThread( 4167): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.047 D/ActivityThread( 4140): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.047 D/ActivityThread( 4031): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.047 D/ActivityThread( 4076): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.050 D/ActivityThread( 2341): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.050 D/ActivityThread( 2407): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.066 D/ActivityThread( 2178): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.069 D/ActivityThread( 2178): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.101 D/ActivityThread( 1729): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.111 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:36.112 D/ActivityThread( 1729): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.150 D/ActivityThread(25499): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.150 D/ActivityThread(25499): Package [com.matheus.bot] reported as REPLACED, but missing 
+application info. Assuming REMOVED.
+12-01 22:35:36.479 D/ShortcutService( 1729): Getting shortcuts for launcher= com.mi.globalminusscreenuser=0 
+pkg=com.matheus.bot
+12-01 22:35:37.872 E/WindowManager( 1729): setClientVisible ActivityRecord{f0318bf u0 
+com.matheus.bot/.MainActivity true
+12-01 22:35:37.874 D/WindowManager( 1729): Collecting in transition 1584: ActivityRecord{f0318bf u0 
+com.matheus.bot/.MainActivity t-1} init visibleRequested:false
+12-01 22:35:37.884 D/WindowManager( 1729): setLockTaskAuth: task=Task{c7c2024 #546 type=standard 
+A=10421:com.matheus.bot} mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+12-01 22:35:37.884 D/WindowManager( 1729): Collecting in transition 1584: Task{c7c2024 #546 type=standard 
+A=10421:com.matheus.bot} init visibleRequested:false
+12-01 22:35:37.889 D/WindowManager( 1729): setLockTaskAuth: task=Task{c7c2024 #546 type=standard 
+A=10421:com.matheus.bot} mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+12-01 22:35:37.890 D/MiuiFreeFormManagerService( 1729): onStartActivityInner as = Task{c7c2024 #546 
+type=standard A=10421:com.matheus.bot} op = null
+12-01 22:35:37.898 I/WindowManager( 1729): Try to add startingWindow type = STARTING_WINDOW_TYPE_SPLASH_SCREEN 
+this = ActivityRecord{f0318bf u0 com.matheus.bot/.MainActivity t546} preAllowTaskSnapshot = true 
+afterAllowTaskSnapshot = true newTask = true taskSwitch = true processRunning = false activityCreated = false 
+activityAllDrawn = false isSnapshotCompatible = false resolvedTheme = 16974392 theme = 16974392
+12-01 22:35:37.900 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:37.900 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:35:37.903 D/WindowManager( 1729): Collecting in transition 1584: ActivityRecord{f0318bf u0 
+com.matheus.bot/.MainActivity t546} init visibleRequested:false
+12-01 22:35:37.904 I/ActivityTaskManager( 1729): START u0 {act=android.intent.action.MAIN 
+cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.matheus.bot/.MainActivity} with LAUNCH_MULTIPLE 
+from uid 2000 from pid 25616 callingPackage com.android.shell (BAL_ALLOW_PERMISSION) result code=0
+12-01 22:35:37.905 I/SoScStageCoordinator( 2441): Transition requested:TransitionRequestInfo { type = OPEN, 
+triggerTask = TaskInfo{userId=0 taskId=546 displayId=0 isRunning=true baseIntent=Intent { 
+act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 
+cmp=com.matheus.bot/.MainActivity } baseActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} 
+topActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} origActivity=null 
+realActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} numActivities=1 
+lastActiveTime=53152553 supportsSplitScreenMultiWindow=true supportsMultiWindow=true resizeMode=1 
+isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=200 
+token=WCT{android.window.IWindowContainerToken$Stub$Proxy@7370619} topActivityType=1 
+pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 
+displayCutoutSafeInsets=Rect(104, 0 - 0, 0) topActivityInfo=ActivityInfo{69f66de com.matheus.bot.MainActivity} 
+launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false 
+isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false 
+appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= 
+falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false 
+topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false 
+isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 
+topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=2400 topActivityLetterboxHeight=1080 
+isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false 
+cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}} 
+isImmersive=false mTopActivityRequestOrientation=-2 mBehindAppLockPkg=null mOriginatingUid=0 isEmbedded=false 
+shouldBeVisible=true isCreatedByOrganizer=false mIsCastMode=false mTopActivityMediaSize=null 
+mTopActivityRecordName=ActivityRecord{f0318bf u0 com.matheus.bot/.MainActivity t546} 
+mTopActivityOrientation=-2}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId 
+= 1584 } isSoScActive:false triggerTask:TaskInfo{userId=0 taskId=546 displayId=0 isRunning=true 
+baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 
+cmp=com.matheus.bot/.MainActivity } baseActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} 
+topActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} origActivity=null 
+realActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} numActivities=1 
+lastActiveTime=53152553 supportsSplitScreenMultiWindow=true supportsMultiWindow=true resizeMode=1 
+isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=200 
+token=WCT{android.window.IWindowContainerToken$Stub$Proxy@7370619} topActivityType=1 
+pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 
+displayCutoutSafeInsets=Rect(104, 0 - 0, 0) topActivityInfo=ActivityInfo{69f66de com.matheus.bot.MainActivity} 
+launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false 
+isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false 
+appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= 
+falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false 
+topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false 
+isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 
+topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=2400 topActivityLetterboxHeight=1080 
+isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false 
+cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}} 
+isImmersive=
+12-01 22:35:37.938 D/PreStartingManager( 1729): Successfully loaded mColorSurfaceControl. color: fff8f8f8  key: 
+com.matheus.bot_night  containColor: true  isNextTransitionForward: true  isLetterboxed: false  
+colorSurfaceControl: Surface(name=preStarting#21105)/@0xcaf3cf9  ColorSurfaceSize: 1
+12-01 22:35:37.939 I/WindowManager( 1729): Add startingWindow, surfaceControl = Surface(name=b1fbdfd Splash 
+Screen com.matheus.bot#21104)/@0x88447c0 layerId = 21104
+12-01 22:35:37.950 D/WindowManager( 1729): Collecting in transition 1584: ActivityRecord{f0318bf u0 
+com.matheus.bot/.MainActivity t546} init visibleRequested:false
+12-01 22:35:37.950 E/WindowManager( 1729): setClientVisible ActivityRecord{f0318bf u0 
+com.matheus.bot/.MainActivity t546} true
+12-01 22:35:37.971 D/CoreBackPreview( 1729): Window{b1fbdfd u0 Splash Screen com.matheus.bot}: Setting back 
+callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@afd5d16, 
+mPriority=0, mIsAnimationCallback=false}
+12-01 22:35:37.993 I/ActivityManager( 1729): Start proc 23426:com.matheus.bot/u0a421 for next-top-activity 
+{com.matheus.bot/com.matheus.bot.MainActivity} caller=com.android.shell
+12-01 22:35:38.041 I/SmartPower: com.matheus.bot/10421(0)( 1729): died->visible(2622ms) R(become visible) 
+adj=-10000.
+12-01 22:35:38.042 E/WindowManager( 1729): setClientVisible ActivityRecord{f0318bf u0 
+com.matheus.bot/.MainActivity t546} true
+12-01 22:35:38.042 I/WindowManager( 1729): wms.showSurfaceRobustly mWin:Window{b1fbdfd u0 Splash Screen 
+com.matheus.bot}
+12-01 22:35:38.050 D/WindowManager( 1729): Final targets: [Task{c7c2024 #546 type=standard 
+A=10421:com.matheus.bot}, Task{51f3a5b #539 type=standard A=10307:com.wb.goog.injustice}]
+12-01 22:35:38.092 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b1fbdfd u0 Splash Screen com.matheus.bot} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-01 22:35:38.109 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b1fbdfd u0 Splash Screen com.matheus.bot} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-01 22:35:38.420 I/UiModeManager( 1729): systemserver package:com.matheus.bot null
+12-01 22:35:38.531 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:38.531 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:35:38.664 D/PreStartingCapture( 1729): Save bitmap to disk, fileName: 
+/data/system_ce/0/pre_starting_bitmap/com.matheus.bot_1_normal_night.webp, count: 131
+12-01 22:35:38.951 I/Transition( 1729): finishTransition: updateLastSurfacePosition tf=Task{c7c2024 #546 
+type=standard A=10421:com.matheus.bot}
+12-01 22:35:38.987 D/MiuiFreeformModeController( 2441): onFocusTaskChanged taskInfo: TaskInfo{userId=0 
+taskId=546 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN 
+cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.matheus.bot/.MainActivity } 
+baseActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} 
+topActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} origActivity=null 
+realActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} numActivities=1 
+lastActiveTime=53153171 supportsSplitScreenMultiWindow=true supportsMultiWindow=true resizeMode=1 
+isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=200 
+token=WCT{android.window.IWindowContainerToken$Stub$Proxy@900b1a1} topActivityType=1 
+pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 
+displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{ef0dfc6 com.matheus.bot.MainActivity} 
+launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true 
+isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false 
+appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= 
+falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false 
+topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false 
+isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 
+topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=2400 topActivityLetterboxHeight=1080 
+isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false 
+cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}} 
+isImmersive=false mTopActivityRequestOrientation=-1 mBehindAppLockPkg=null mOriginatingUid=0 isEmbedded=false 
+shouldBeVisible=true isCreatedByOrganizer=false mIsCastMode=false mTopActivityMediaSize=null 
+mTopActivityRecordName=ActivityRecord{f0318bf u0 com.matheus.bot/.MainActivity t546} mTopActivityOrientation=-1}
+12-01 22:35:39.174 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b1fbdfd u0 Splash Screen com.matheus.bot} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-01 22:35:39.425 W/Activity(23426): PerfMonitor: Slow Operation: Activity com.matheus.bot/.MainActivity 
+onCreate took 828ms
+12-01 22:35:39.494 I/ForceDarkHelperStubImpl(23426): setViewRootImplForceDark: false for 
+com.matheus.bot.MainActivity@ad4ef9b, reason: AppDarkModeEnable
+12-01 22:35:39.569 D/CoreBackPreview( 1729): Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity}: 
+Setting back callback 
+OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6cf3050, mPriority=0, 
+mIsAnimationCallback=false}
+12-01 22:35:39.772 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b1fbdfd u0 Splash Screen com.matheus.bot} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-01 22:35:39.774 W/WindowManager( 1729): Changing focus from null to Window{b8fad4c u0 
+com.matheus.bot/com.matheus.bot.MainActivity} displayId=0 
+Callers=com.android.server.wm.RootWindowContainer.updateFocusedWindowLocked:594 
+com.android.server.wm.WindowManagerService.updateFocusedWindowLocked:7177 
+com.android.server.wm.WindowManagerService.relayoutWindowInner:3078 
+com.android.server.wm.WindowManagerService.relayoutWindow:2726 
+12-01 22:35:39.780 D/WindowManager( 1729): wms.Input focus has changed to Window{b8fad4c u0 
+com.matheus.bot/com.matheus.bot.MainActivity} display=0 updateInputWindows = true
+12-01 22:35:39.780 I/WindowManager( 1729): Relayout Window{b8fad4c u0 
+com.matheus.bot/com.matheus.bot.MainActivity}: oldVis=4 newVis=0 focusMayChange = true requestedWidth = 2400 
+requestedHeight = 1080 outFrames = ClientWindowFrames{frame=[0,0][2400,1080] display=[0,0][2400,1080] 
+parentFrame=[0,0][0,0]} outSurfaceControl = 
+Surface(name=com.matheus.bot/com.matheus.bot.MainActivity#21112)/@0xe4875e3
+12-01 22:35:40.167 D/WindowManager( 1729): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} in 
+Surface(name=com.matheus.bot/com.matheus.bot.MainActivity#21112)/@0xe508a12
+12-01 22:35:40.169 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b1fbdfd u0 Splash Screen com.matheus.bot} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-01 22:35:40.171 I/WindowManager( 1729): onFirstWindowDrawn, try to remove startingWindow. this = 
+ActivityRecord{f0318bf u0 com.matheus.bot/.MainActivity t546} associatedTask = null isMainWindow = true 
+mStartingWindow = Window{b1fbdfd u0 Splash Screen com.matheus.bot} mStartingData = 
+SplashScreenStartingData{6b26b45 waitForSyncTransactionCommit=false removeAfterTransaction= 0}
+12-01 22:35:40.177 I/ATMSImpl( 1729): No snapshot since not start by launcher, 
+activity=com.matheus.bot/.MainActivity
+12-01 22:35:40.186 I/SmartPower( 1729): Miui monitor launch : com.matheus.bot/.MainActivity  transitionTime:206 
+ launchTime:2328  launchFrom:com.android.shell  launchType:1
+12-01 22:35:40.215 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b1fbdfd u0 Splash Screen com.matheus.bot} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-01 22:35:40.218 I/WindowManager( 1729): wms.showSurfaceRobustly mWin:Window{b8fad4c u0 
+com.matheus.bot/com.matheus.bot.MainActivity}
+12-01 22:35:40.223 D/CoreBackPreview( 1729): Window{b1fbdfd u0 Splash Screen com.matheus.bot}: Setting back 
+callback null
+12-01 22:35:40.229 D/WindowManager( 1729): Starting window removed Window{b1fbdfd u0 Splash Screen 
+com.matheus.bot}
+12-01 22:35:40.250 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b1fbdfd u0 Splash Screen com.matheus.bot EXITING} isEnable = false appearance = 24 getRecordAppearance() 
+= 0
+12-01 22:35:40.418 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b1fbdfd u0 Splash Screen com.matheus.bot EXITING} isEnable = false appearance = 24 getRecordAppearance() 
+= 0
+12-01 22:35:40.435 I/WindowManager( 1729): StartingWindow exit animation finished, win = Window{b1fbdfd u0 
+Splash Screen com.matheus.bot EXITING} remove = true
+12-01 22:35:40.438 D/WindowManager( 1729): setParent old=ActivityRecord{f0318bf u0 
+com.matheus.bot/.MainActivity t546},new=null,this window=Window{b1fbdfd u0 Splash Screen 
+com.matheus.bot},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.ActivityRecord.removeChild:5529 com.android.server.wm.ActivityRecord.removeChild:504 
+com.android.server.wm.WindowContainer.removeImmediately:984 
+com.android.server.wm.WindowState.removeImmediately:2536 com.android.server.wm.WindowState.destroySurface:3613 
+12-01 22:35:40.439 D/WindowManager( 1729): postWindowRemoveCleanupLocked: Removing startingWindow 
+Window{b1fbdfd u0 Splash Screen com.matheus.bot} from ActivityRecord{f0318bf u0 com.matheus.bot/.MainActivity 
+t546} activity = ActivityRecord{f0318bf u0 com.matheus.bot/.MainActivity t546}
+12-01 22:35:40.440 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:40.445 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:46.174 D/MiuiFreeformServiceImpl( 1729): addLaunchFreeformActivityOptionIfNeed skip due to not find 
+sourceTask: null sourceFfas: null sourceFreeFormActivity: ActivityRecord{f0318bf u0 
+com.matheus.bot/.MainActivity t546}
+12-01 22:35:46.178 D/WindowManager( 1729): setLockTaskAuth: task=Task{c7c2024 #546 type=standard 
+A=10421:com.matheus.bot} mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+12-01 22:35:46.178 D/MiuiFreeFormManagerService( 1729): onStartActivityInner as = Task{c7c2024 #546 
+type=standard A=10421:com.matheus.bot} op = null
+12-01 22:35:46.186 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:46.186 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:35:46.188 I/ActivityTaskManager( 1729): START u0 
+{cmp=com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity (has extras)} with 
+LAUNCH_SINGLE_TOP from uid 10421 from pid 23426 callingPackage com.matheus.bot (BAL_ALLOW_VISIBLE_WINDOW) 
+result code=0
+12-01 22:35:46.189 I/SoScStageCoordinator( 2441): Transition requested:TransitionRequestInfo { type = OPEN, 
+triggerTask = TaskInfo{userId=0 taskId=546 displayId=0 isRunning=true baseIntent=Intent { 
+act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 
+cmp=com.matheus.bot/.MainActivity } baseActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} top
+Activity=ComponentInfo{com.android.systemui/com.android.systemui.mediaprojection.permission.MediaProjectionPermi
+ssionActivity} origActivity=null realActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} 
+numActivities=2 lastActiveTime=53160835 supportsSplitScreenMultiWindow=true supportsMultiWindow=true 
+resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=200 
+token=WCT{android.window.IWindowContainerToken$Stub$Proxy@e7bbe4} topActivityType=1 pictureInPictureParams=null 
+shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 
+displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{442a84d 
+com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity} launchCookies=[] 
+positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true 
+isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true 
+appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= 
+falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false 
+topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false 
+isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 
+topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=2400 topActivityLetterboxHeight=1080 
+isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false 
+cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}} 
+isImmersive=false mTopActivityRequestOrientation=-1 mBehindAppLockPkg=null mOriginatingUid=0 isEmbedded=false 
+shouldBeVisible=true isCreatedByOrganizer=false mIsCastMode=false mTopActivityMediaSize=null 
+mTopActivityRecordName=ActivityRecord{1a321bc u0 
+com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity t546} 
+mTopActivityOrientation=-2}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId 
+= 1585 } isSoScActive:false triggerTask:TaskInfo{userId=0 taskId=546 displayId=0 isRunning=true 
+baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 
+cmp=com.matheus.bot/.MainActivity } baseActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} top
+Activity=ComponentInfo{com.android.systemui/com.android.systemui.mediaprojection.permission.MediaProjectionPermi
+ssionActivity} origActivity=null realActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} 
+numActivities=2 lastActiveTime=53160835 supportsSplitScreenMultiWindow=true supportsMultiWindow=true 
+resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=200 
+token=WCT{android.window.IWindowContainerToken$Stub$Proxy@e7bbe4} topActivityType=1 pictureInPictureParams=null 
+shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 
+displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{442a84d 
+com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity} launchCookies=[] 
+positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true 
+isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true 
+appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= 
+falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false 
+topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false 
+isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 
+topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=2400
+12-01 22:35:46.203 W/WindowManager( 1729): Changing focus from Window{b8fad4c u0 
+com.matheus.bot/com.matheus.bot.MainActivity} to null displayId=0 
+Callers=com.android.server.wm.RootWindowContainer.updateFocusedWindowLocked:594 
+com.android.server.wm.WindowManagerService.updateFocusedWindowLocked:7177 
+com.android.server.wm.ActivityTaskManagerService.setLastResumedActivityUncheckLocked:5845 
+com.android.server.wm.ActivityTaskSupervisor.updateTopResumedActivityIfNeeded:2452 
+12-01 22:35:46.207 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:46.207 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:35:46.211 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:46.343 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:46.368 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:46.373 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:46.377 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:46.382 I/SmartPower( 1729): Miui monitor launch : 
+com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity  transitionTime:267  
+launchTime:263  launchFrom:com.matheus.bot  launchType:2
+12-01 22:35:46.382 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:47.061 D/MiuiFreeFormGestureController( 1729): deliverResultForFinishActivity resultTo: 
+ActivityRecord{f0318bf u0 com.matheus.bot/.MainActivity t546} resultFrom: ActivityRecord{1a321bc u0 
+com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity t546 f}} 
+isInVideoOrGameScene: false intent: Intent { flg=0x800000 
+cmp=com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity (has extras) }
+12-01 22:35:47.065 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:47.065 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:35:47.081 W/WindowManager( 1729): Changing focus from null to Window{b8fad4c u0 
+com.matheus.bot/com.matheus.bot.MainActivity} displayId=0 
+Callers=com.android.server.wm.RootWindowContainer.updateFocusedWindowLocked:594 
+com.android.server.wm.WindowManagerService.updateFocusedWindowLocked:7177 
+com.android.server.wm.ActivityTaskManagerService.setLastResumedActivityUncheckLocked:5845 
+com.android.server.wm.ActivityTaskSupervisor.updateTopResumedActivityIfNeeded:2452 
+12-01 22:35:47.082 D/WindowManager( 1729): wms.Input focus has changed to Window{b8fad4c u0 
+com.matheus.bot/com.matheus.bot.MainActivity} display=0 updateInputWindows = true
+12-01 22:35:47.084 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:47.084 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:35:47.106 I/ActivityManager( 1729): Background started FGS: Allowed [callingPackage: com.matheus.bot; 
+callingUid: 10421; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { 
+cmp=com.matheus.bot/.FloatingOverlayService (has extras) }; code:PROC_STATE_TOP; 
+tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; 
+targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: 
+isBindService:false]
+12-01 22:35:47.214 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:47.218 W/AppOps  ( 1729): Noting op not finished: uid 10421 pkg com.matheus.bot code 24 startTime 
+of in progress event=1796175347196
+12-01 22:35:47.222 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:47.229 D/WindowManager( 1729): setParent old=Task{c7c2024 #546 type=standard 
+A=10421:com.matheus.bot},new=null,this window=ActivityRecord{1a321bc u0 
+com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity t546 
+f}},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.TaskFragment.removeChild:3343 com.android.server.wm.Task.removeChild:1913 
+com.android.server.wm.Task.removeChild:1892 com.android.server.wm.WindowContainer.removeImmediately:984 
+com.android.server.wm.WindowToken.removeImmediately:395 
+12-01 22:35:47.229 D/WindowManager( 1729): setLockTaskAuth: task=Task{c7c2024 #546 type=standard 
+A=10421:com.matheus.bot} mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+12-01 22:35:47.242 W/MediaProjectionManagerServiceStubImpl( 1729): start media_projection for 
+com.matheus.bot,10421
+12-01 22:35:47.246 I/DisplayDeviceRepository( 1729): Display device added: 
+DisplayDeviceInfo{"BotScreenCapture": uniqueId="virtual:com.matheus.bot,10421,BotScreenCapture,41", 2400 x 
+1080, modeId 79, renderFrameRate 60.0, defaultModeId 79, userPreferredModeId -1, supportedModes [{id=79, 
+width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, 
+gameContentTypeSupported false, density 450, 450.0 x 450.0 dpi, appVsyncOff 0, presDeadline 16666666, touch 
+NONE, rotation 0, type VIRTUAL, deviceProductInfo null, state ON, committedState UNKNOWN, owner com.matheus.bot 
+(uid 10421), frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+hdrSdrRatio NaN, FLAG_PRIVATE, FLAG_PRESENTATION, installOrientation 0, displayShape DisplayShape{ 
+spec=-1464947851 displayWidth=2400 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 
+offsetY=0 scale=1.0}}
+12-01 22:35:47.268 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:47.271 I/DisplayDevice( 1729): [43] Layerstack set to 43 for 
+virtual:com.matheus.bot,10421,BotScreenCapture,41
+12-01 22:35:47.324 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:47.327 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:47.336 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:47.344 W/WindowManager( 1729):  displayMetricsChanged=false physicalDisplayChanged=false 
+displayId=43 newUniqueId=virtual:com.matheus.bot,10421,BotScreenCapture,41 
+currentUnique=virtual:com.matheus.bot,10421,BotScreenCapture,41
+12-01 22:35:47.347 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:47.353 I/DisplayPowerController2[43]( 1729): BrightnessEvent: disp=43, 
+physDisp=virtual:com.matheus.bot,10421,BotScreenCapture,41, displayState=ON, displayPolicy=BRIGHT, 
+brt=0.001538837, initBrt=NaN, rcmdBrt=NaN, preBrt=NaN, lux=0.0, preLux=0.0, hbmMax=1.0, hbmMode=off, 
+rbcStrength=-1, thrmMax=1.0, powerFactor=0.9, wasShortTermModelActive=false, flags=low_power_mode , 
+reason=manual [ low_pwr ], autoBrightness=false, strategy=InvalidBrightnessStrategy, autoBrightnessMode=default
+12-01 22:35:47.354 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:47.370 D/CoreBackPreview( 1729): Window{5ad1d6 u0 com.matheus.bot}: Setting back callback 
+OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@dd1ff46, mPriority=0, 
+mIsAnimationCallback=false}
+12-01 22:35:47.380 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:47.405 D/WindowManager( 1729): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING 
+Window{5ad1d6 u0 com.matheus.bot} in Surface(name=#21153)/@0xe9ec9d2
+12-01 22:35:47.406 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:47.408 D/CoreBackPreview( 1729): Window{7e956dc u0 com.matheus.bot}: Setting back callback 
+OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5091159, mPriority=0, 
+mIsAnimationCallback=false}
+12-01 22:35:47.417 I/WindowManager( 1729): wms.showSurfaceRobustly mWin:Window{5ad1d6 u0 com.matheus.bot}
+12-01 22:35:47.423 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:47.443 D/WindowManager( 1729): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING 
+Window{7e956dc u0 com.matheus.bot} in Surface(name=#21154)/@0x9adc12a
+12-01 22:35:47.444 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:47.454 I/WindowManager( 1729): wms.showSurfaceRobustly mWin:Window{7e956dc u0 com.matheus.bot}
+12-01 22:35:47.475 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:47.481 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:49.641 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:49.641 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:35:49.642 D/WindowManager( 1729): Collecting in transition 1587: ActivityRecord{f0318bf u0 
+com.matheus.bot/.MainActivity t546} init visibleRequested:true
+12-01 22:35:49.646 W/WindowManager( 1729): Changing focus from Window{b8fad4c u0 
+com.matheus.bot/com.matheus.bot.MainActivity} to null displayId=0 
+Callers=com.android.server.wm.RootWindowContainer.updateFocusedWindowLocked:594 
+com.android.server.wm.WindowManagerService.updateFocusedWindowLocked:7177 
+com.android.server.wm.ActivityTaskManagerService.setLastResumedActivityUncheckLocked:5845 
+com.android.server.wm.ActivityTaskSupervisor.updateTopResumedActivityIfNeeded:2452 
+12-01 22:35:49.665 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:49.673 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:49.673 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:35:49.677 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:49.721 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:49.747 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:49.753 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:49.826 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:49.876 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:49.894 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:49.897 I/Transition( 1729): forceAddToTransition Task{c7c2024 #546 type=standard 
+A=10421:com.matheus.bot}
+12-01 22:35:49.897 D/WindowManager( 1729): Final targets: [Task{ad27283 #1 type=home}, Task{c7c2024 #546 
+type=standard A=10421:com.matheus.bot}, WallpaperWindowToken{b841fd7 token=android.os.Binder@5319356}]
+12-01 22:35:49.915 E/WindowManager( 1729):  source = Task{c7c2024 #546 type=standard A=10421:com.matheus.bot} 
+excludeMiuiNavBar = true excludeMiuiStatusBar = true excludeIme = true excludeNavBar = true 
+miuiNavSurfaceControl = Surface(name=Miui Fake NavBar#48)/@0x87ee93d miuiStatusSurfaceControl = 
+Surface(name=Miui Fake StatusBar#47)/@0xf41cee7
+12-01 22:35:49.972 D/WindowManager( 1729): snapshot isNothing = false source = Task{c7c2024 #546 type=standard 
+A=10421:com.matheus.bot}
+12-01 22:35:49.974 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:49.992 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:49.994 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:50.009 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:50.035 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:50.053 D/WindowManager( 1729):  applyPostLayoutPolicyLw modify AppearanceRegion  win = 
+Window{b8fad4c u0 com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 
+getRecordAppearance() = 0
+12-01 22:35:50.853 D/Transition( 1729): setToBackByHome for Task{c7c2024 #546 type=standard 
+A=10421:com.matheus.bot}
+12-01 22:35:50.853 E/WindowManager( 1729): setClientVisible ActivityRecord{f0318bf u0 
+com.matheus.bot/.MainActivity t546} false
+12-01 22:35:50.932 D/WindowManager( 1729): Set the mSyncState to SYNC_STATE_READY Window{b8fad4c u0 
+com.matheus.bot/com.matheus.bot.MainActivity}
+12-01 22:35:51.056 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:51.056 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:35:51.116 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:51.116 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:35:51.133 I/WindowManager( 1729): finishDrawing of orientation change: Window{5ad1d6 u0 
+com.matheus.bot} 213ms
+12-01 22:35:51.133 D/WindowManager( 1729): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING 
+Window{5ad1d6 u0 com.matheus.bot} in Surface(name=#21153)/@0xe9ec9d2
+12-01 22:35:51.144 I/WindowManager( 1729): finishDrawing of orientation change: Window{7e956dc u0 
+com.matheus.bot} 225ms
+12-01 22:35:51.145 D/WindowManager( 1729): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING 
+Window{7e956dc u0 com.matheus.bot} in Surface(name=#21154)/@0x9adc12a
+12-01 22:35:52.257 I/WindowManager( 1729): finishDrawing of orientation change: Window{5ad1d6 u0 
+com.matheus.bot} 269ms
+12-01 22:35:52.257 D/WindowManager( 1729): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING 
+Window{5ad1d6 u0 com.matheus.bot} in Surface(name=#21153)/@0xe9ec9d2
+12-01 22:35:52.260 I/WindowManager( 1729): finishDrawing of orientation change: Window{7e956dc u0 
+com.matheus.bot} 272ms
+12-01 22:35:52.260 D/WindowManager( 1729): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING 
+Window{7e956dc u0 com.matheus.bot} in Surface(name=#21154)/@0x9adc12a
+12-01 22:35:52.302 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:52.302 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:35:52.316 D/MBrainLocalService( 1729): isVendorFreezeConditionPass is false
+12-01 22:35:52.316 E/MBrainLocalService( 1729): notifyAppSwitch failed
+12-01 22:35:52.511 D/Aurogon ( 1729):  onForegroundActivitiesChanged packageName = com.matheus.bot
+12-01 22:35:54.403 D/PerfShielderService( 1729): com.matheus.bot|com.matheus.bot-0|149|53166807784314|149|3|1
+12-01 22:35:54.404 W/MiuiPerfServiceClient( 4047): 
+interceptAndQueuing:23426|com.matheus.bot|149|149|53166807784314|Slow handle traversal|1
+12-01 22:35:56.234 D/PerfShielderService( 1729): com.matheus.bot|com.matheus.bot-0|170|53166829361237|170|3|1
+12-01 22:35:56.236 W/MiuiPerfServiceClient( 4047): 
+interceptAndQueuing:23426|com.matheus.bot|170|170|53166829361237|Slow handle traversal|1
+12-01 22:38:25.934 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:26.066 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:26.151 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:26.213 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:26.454 I/BufferQueueProducer(  993): [VDS-BotScreenCapture 
+SINK](this:0xb4000076ec95b5d0,id:-1,api:1,p:993,c:993) queueBuffer: fps=55.15 dur=1015.36 max=34.58 min=15.30
+12-01 22:38:26.482 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:26.514 I/com.matheus.bot(23426): Background young concurrent mark compact GC freed 5588KB 
+AllocSpace bytes, 18(296KB) LOS objects, 51% free, 5406KB/10MB, paused 116us,5.619ms total 29.222ms
+12-01 22:38:26.606 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:26.724 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:26.751 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:26.836 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:26.860 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:26.897 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:26.984 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:27.157 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:27.322 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:27.348 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:27.432 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:27.469 I/BufferQueueProducer(  993): [VDS-BotScreenCapture 
+SINK](this:0xb4000076ec95b5d0,id:-1,api:1,p:993,c:993) queueBuffer: fps=52.20 dur=1015.27 max=50.16 min=15.35
+12-01 22:38:27.539 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:27.672 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:27.739 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:28.227 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:28.277 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:28.484 I/BufferQueueProducer(  993): [VDS-BotScreenCapture 
+SINK](this:0xb4000076ec95b5d0,id:-1,api:1,p:993,c:993) queueBuffer: fps=60.09 dur=1015.21 max=18.20 min=15.68
+12-01 22:38:28.591 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:28.944 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:29.499 I/BufferQueueProducer(  993): [VDS-BotScreenCapture 
+SINK](this:0xb4000076ec95b5d0,id:-1,api:1,p:993,c:993) queueBuffer: fps=60.11 dur=1014.78 max=19.24 min=14.74
+12-01 22:38:30.004 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:30.073 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:30.115 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:30.487 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:30.515 I/BufferQueueProducer(  993): [VDS-BotScreenCapture 
+SINK](this:0xb4000076ec95b5d0,id:-1,api:1,p:993,c:993) queueBuffer: fps=56.09 dur=1016.31 max=50.55 min=14.06
+12-01 22:38:30.592 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:31.118 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:31.235 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:31.318 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:31.416 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:31.530 I/BufferQueueProducer(  993): [VDS-BotScreenCapture 
+SINK](this:0xb4000076ec95b5d0,id:-1,api:1,p:993,c:993) queueBuffer: fps=59.14 dur=1014.57 max=33.34 min=14.46
+12-01 22:38:31.640 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:31.689 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:31.788 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:31.811 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:31.957 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:32.176 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:32.204 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:32.293 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:32.535 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:32.546 I/BufferQueueProducer(  993): [VDS-BotScreenCapture 
+SINK](this:0xb4000076ec95b5d0,id:-1,api:1,p:993,c:993) queueBuffer: fps=58.05 dur=1016.31 max=33.90 min=15.05
+12-01 22:38:32.556 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:32.588 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:32.760 I/MIUIInput( 1729): [MotionEvent] publisher action=0x0, deviceId=4, 53327401, channel 
+'5ad1d6 com.matheus.bot (server)'
+12-01 22:38:32.767 E/RouteInfo( 7678): RouteInfo{ name=Telefone, description=null, status=null, 
+category=RouteCategory{ name=Sistema types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, 
+supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=Display id 43: 
+DisplayInfo{"BotScreenCapture", displayId 43, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 2400 x 
+1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 79, 
+renderFrameRate 60.0, defaultMode 79, userPreferredModeId -1, supportedModes [{id=79, width=2400, height=1080, 
+fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes 
+[{id=79, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, 
+rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,41", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, 
+layerStack 43, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), 
+removeMode 1, refreshRateOverride 60.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, 
+thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-01 22:38:32.915 I/MIUIInput( 1729): [MotionEvent] publisher action=0x1, deviceId=4, 53327563, channel 
+'5ad1d6 com.matheus.bot (server)'
+12-01 22:38:32.921 I/ActivityManager( 1729): Cancel FGS notification userId: 0 definingUid: 10421 packageName: 
+com.matheus.bot processName:com.matheus.bot ChannelId:bot_overlay_channel foregroundNotiWhen:1796175347233 
+Notiflags:64
+12-01 22:38:32.936 I/DisplayDeviceRepository( 1729): Display device removed: 
+DisplayDeviceInfo{"BotScreenCapture": uniqueId="virtual:com.matheus.bot,10421,BotScreenCapture,41", 2400 x 
+1080, modeId 79, renderFrameRate 60.0, defaultModeId 79, userPreferredModeId -1, supportedModes [{id=79, 
+width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], 
+supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, 
+gameContentTypeSupported false, density 450, 450.0 x 450.0 dpi, appVsyncOff 0, presDeadline 16666666, touch 
+NONE, rotation 0, type VIRTUAL, deviceProductInfo null, state ON, committedState UNKNOWN, owner com.matheus.bot 
+(uid 10421), frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, 
+hdrSdrRatio NaN, FLAG_PRIVATE, FLAG_PRESENTATION, installOrientation 0, displayShape DisplayShape{ 
+spec=-1464947851 displayWidth=2400 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 
+offsetY=0 scale=1.0}}
+12-01 22:38:32.947 D/BufferQueueConsumer(  993): [VDS: BotScreenCapture](id:3e10000004c,api:1,p:993,c:993) 
+disconnect
+12-01 22:38:32.947 I/BufferQueueDebug(  993): [VDS-BotScreenCapture 
+SINK](this:0xb4000076ec95b5d0,id:-1,api:1,p:993,c:993) onDestructor()
+12-01 22:38:32.947 I/BufferQueueDebug(  993): [VDS-BotScreenCapture 
+SCRATCH](this:0xb4000076ec95b660,id:-1,api:1,p:993,c:993) onDestructor()
+12-01 22:38:32.965 W/MediaProjectionManagerServiceStubImpl( 1729): finish media_projection for 
+com.matheus.bot,10421
+12-01 22:38:32.993 I/SurfaceFlinger(  993): onHandleDestroyed: name=Display 43 name="BotScreenCapture"#21146, 
+layerId=21146, parentId=0
+12-01 22:38:33.008 I/BufferQueueDebug(  993): [Display 43 
+name="BotScreenCapture"#21146](this:0xb40000776c6899d8,id:-1,api:0,p:-1,c:993) onDestructor()
+12-01 22:38:33.017 D/CoreBackPreview( 1729): Window{5ad1d6 u0 com.matheus.bot}: Setting back callback null
+12-01 22:38:33.022 W/InputManager-JNI( 1729): Input channel object '5ad1d6 com.matheus.bot (client)' was 
+disposed without first being removed with the input manager!
+12-01 22:38:33.022 I/PowerHalWrapper( 1729): amsBoostNotify pid:23426,activity:com.matheus.bot._67593083, 
+package:com.matheus.bot, mProcessCreatePackcom.matheus.bot 
+12-01 22:38:33.023 D/WindowManager( 1729): setParent old=WindowToken{3970598 type=2038 
+android.os.BinderProxy@407637b},new=null,this window=Window{5ad1d6 u0 
+com.matheus.bot},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.WindowContainer.removeImmediately:984 
+com.android.server.wm.WindowState.removeImmediately:2536 
+com.android.server.wm.WindowState.removeIfPossible:2724 
+com.android.server.wm.WindowManagerService.removeClientToken:2464 com.android.server.wm.Session.remove:290 
+12-01 22:38:33.031 I/ScnModule( 1729): [GameDetection] packname: com.matheus.bot, apkSize: 53897979. 
+12-01 22:38:33.032 I/mtkpower_client( 1729): [PowerHal_Wrap_notifyAppState] 
+com.matheus.bot/com.matheus.bot._67593083 pid=23426 activityId:-1 state:0
+12-01 22:38:33.032 I/libPowerHal(  950): [perfNotifyAppState] pack:com.matheus.bot, 
+act:com.matheus.bot._67593083, state:0, pid:23426, uid:10421, fps:60
+12-01 22:38:33.033 I/mtkpower_client( 1729): [Legacy][PowerHal_Wrap_notifyAppState] 
+com.matheus.bot/com.matheus.bot._67593083 pid=23426 state:-1
+12-01 22:38:33.033 D/CoreBackPreview( 1729): Window{7e956dc u0 com.matheus.bot}: Setting back callback null
+12-01 22:38:33.040 W/InputManager-JNI( 1729): Input channel object '7e956dc com.matheus.bot (client)' was 
+disposed without first being removed with the input manager!
+12-01 22:38:33.040 I/PowerHalWrapper( 1729): amsBoostNotify pid:23426,activity:com.matheus.bot._97115689, 
+package:com.matheus.bot, mProcessCreatePackcom.matheus.bot 
+12-01 22:38:33.041 D/WindowManager( 1729): setParent old=WindowToken{55a45ae type=2038 
+android.os.BinderProxy@5c9de29},new=null,this window=Window{7e956dc u0 
+com.matheus.bot},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.WindowContainer.removeImmediately:984 
+com.android.server.wm.WindowState.removeImmediately:2536 
+com.android.server.wm.WindowState.removeIfPossible:2724 
+com.android.server.wm.WindowManagerService.removeClientToken:2464 com.android.server.wm.Session.remove:290 
+12-01 22:38:33.041 I/SurfaceFlinger(  993): onHandleDestroyed: name=5ad1d6 com.matheus.bot#21137, 
+layerId=21137, parentId=0
+12-01 22:38:33.042 I/ScnModule( 1729): [GameDetection] packname: com.matheus.bot, apkSize: 53897979. 
+12-01 22:38:33.042 I/mtkpower_client( 1729): [PowerHal_Wrap_notifyAppState] 
+com.matheus.bot/com.matheus.bot._97115689 pid=23426 activityId:-1 state:0
+12-01 22:38:33.042 I/mtkpower_client( 1729): [Legacy][PowerHal_Wrap_notifyAppState] 
+com.matheus.bot/com.matheus.bot._97115689 pid=23426 state:-1
+12-01 22:38:33.046 I/SmartPower: com.matheus.bot/10421(23426)( 1729): visible->invisible(175004ms) R(become 
+invisible) adj=200.
+12-01 22:38:33.047 I/SmartPower: com.matheus.bot/10421(23426)( 1729): invisible->background(1ms) R(become 
+background) adj=200.
+12-01 22:38:33.048 I/libPowerHal(  950): [perfNotifyAppState] pack:com.matheus.bot, 
+act:com.matheus.bot._97115689, state:0, pid:23426, uid:10421, fps:60
+12-01 22:38:33.048 D/MiuiNetworkPolicy( 1729): onOpActiveChanged op:android:system_alert_window, uid:10421, 
+packageName:com.matheus.bot, active:false
+12-01 22:38:33.060 I/BufferQueueDebug(  993): [5ad1d6 
+com.matheus.bot#21137](this:0xb40000776c66dd58,id:-1,api:0,p:-1,c:993) onDestructor()
+12-01 22:38:33.062 I/SurfaceFlinger(  993): onHandleDestroyed: name=7e956dc com.matheus.bot#21139, 
+layerId=21139, parentId=0
+12-01 22:38:33.068 D/HideDeletedFocusController( 2441): onNotificationRemoved 8 
+0|android|0|com.android.server.wm.AlertWindowNotification - com.matheus.bot|1000
+12-01 22:38:33.076 I/BufferQueueDebug(  993): [7e956dc 
+com.matheus.bot#21139](this:0xb40000776c733c68,id:-1,api:0,p:-1,c:993) onDestructor()
+
+

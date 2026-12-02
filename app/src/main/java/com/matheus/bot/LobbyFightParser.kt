@@ -14,14 +14,14 @@ object LobbyFightParser {
         if (parsedFightNum < 1) return state
 
         val completedFights = (parsedFightNum - 1).coerceAtLeast(0)
-        return if (completedFights != state.fightsStarted) {
-            state.copy(
-                fightsStarted = completedFights,
-                hasBackupTeamAvailable = (parsedFightNum == 1) || state.hasBackupTeamAvailable,
-                usingBackupTeam = (parsedFightNum != 1) && state.usingBackupTeam
-            )
-        } else {
-            state
-        }
+        val advanced = completedFights > state.fightsStarted
+        val newRunStarted = parsedFightNum == 1 && state.fightsStarted > 1
+        if (!advanced && !newRunStarted) return state
+
+        return state.copy(
+            fightsStarted = completedFights,
+            hasBackupTeamAvailable = (parsedFightNum == 1) || state.hasBackupTeamAvailable,
+            usingBackupTeam = (parsedFightNum != 1) && state.usingBackupTeam
+        )
     }
 }

@@ -28,6 +28,7 @@ class EquipmentScreen : ScreenModule {
     @Volatile private var lastTrackedSlot: Int = -1
     @Volatile private var localSearchStartedAtMs: Long = 0L
     @Volatile private var localSearchForward: Boolean = true
+    @Volatile private var seenGeneration: Int = 0
 
     private fun isOtherScreen(screen: ScreenSnapshot): Boolean {
         return screen.hasWord("SOBREVIVENTE", yRange = 0.0f..0.15f) ||
@@ -56,6 +57,15 @@ class EquipmentScreen : ScreenModule {
     }
 
     override fun decide(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction {
+        if (seenGeneration != globalResetGeneration) {
+            seenGeneration = globalResetGeneration
+            actionAttempts = 0
+            lastStepAtMs = 0L
+            waitingPostDrag = false
+            lastTrackedSlot = -1
+            localSearchStartedAtMs = 0L
+            localSearchForward = true
+        }
         if (lastTrackedSlot != state.activeEquipmentSlot ||
             (lastStepAtMs > 0L && (screen.timestampMs - lastStepAtMs) > 7000L)
         ) {

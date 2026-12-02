@@ -23,5 +23,5 @@ data class BotRuntimeState(
     val sweepPhaseStartedAtMs: Long = 0L,
     val stopRequestedAfterCollect: Boolean = false,
     val isCycleFinished: Boolean = false,
-    val statusMessage: String = "Aguardando início"
+val statusMessage: String = "Aguardando inicio"
 )
