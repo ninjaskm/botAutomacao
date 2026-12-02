@@ -16,8 +16,8 @@ class Brain(
         com.matheus.bot.screens.RouletteScreen.resetCounters()
         state = BotRuntimeState(
             idleMarkAtMs = nowMs,
-            needsEquipmentCheckInCycle = false,
-            pendingEquipmentSlots = emptyList(),
+            needsEquipmentCheckInCycle = true,
+            pendingEquipmentSlots = listOf(0, 1, 2),
             activeEquipmentSlot = -1,
             usingBackupTeam = false,
             equipmentVisitedInCurrentDetail = false,

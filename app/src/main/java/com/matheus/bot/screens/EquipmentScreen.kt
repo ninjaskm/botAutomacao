@@ -28,6 +28,7 @@ class EquipmentScreen : ScreenModule {
     @Volatile private var lastTrackedSlot: Int = -1
     @Volatile private var localSearchStartedAtMs: Long = 0L
     @Volatile private var localSearchForward: Boolean = true
+    @Volatile private var sweepDirectionFlips: Int = 0
     @Volatile private var seenGeneration: Int = 0
 
     private fun isOtherScreen(screen: ScreenSnapshot): Boolean {
@@ -56,6 +57,41 @@ class EquipmentScreen : ScreenModule {
             hasConjunto
     }
 
+    private fun resolveActiveTeamAndSlot(
+        screen: ScreenSnapshot,
+        state: BotRuntimeState,
+        valid: BotConfig
+    ): Pair<Boolean, Int> {
+        val fallbackSlot = state.activeEquipmentSlot.coerceIn(0, 2)
+        val leftPanelText = screen.words
+            .filter { w -> w.bounds.centerX in 0.0f..0.38f && w.bounds.centerY in 0.05f..0.85f }
+            .sortedWith(compareBy({ it.bounds.centerY }, { it.bounds.centerX }))
+            .joinToString(" ") { it.normalized }
+
+        if (leftPanelText.isNotBlank()) {
+            val t1Targets = valid.team1Specs().map { HeroTarget(it) }
+            val t2Targets = valid.team2Specs().map { HeroTarget(it) }
+
+            val t2MatchedSlot = t2Targets.indexOfFirst { !it.isEmpty && HeroMatching.coversTarget(leftPanelText, it) }
+            val t1MatchedSlot = t1Targets.indexOfFirst { !it.isEmpty && HeroMatching.coversTarget(leftPanelText, it) }
+
+            if (t2MatchedSlot >= 0 && t1MatchedSlot < 0) {
+                return true to t2MatchedSlot
+            }
+            if (t1MatchedSlot >= 0 && t2MatchedSlot < 0) {
+                return false to t1MatchedSlot
+            }
+            if (t2MatchedSlot >= 0 && state.usingBackupTeam) {
+                return true to t2MatchedSlot
+            }
+            if (t1MatchedSlot >= 0 && !state.usingBackupTeam) {
+                return false to t1MatchedSlot
+            }
+        }
+
+        return state.usingBackupTeam to fallbackSlot
+    }
+
     override fun decide(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction {
         if (seenGeneration != globalResetGeneration) {
             seenGeneration = globalResetGeneration
@@ -65,6 +101,7 @@ class EquipmentScreen : ScreenModule {
             lastTrackedSlot = -1
             localSearchStartedAtMs = 0L
             localSearchForward = true
+            sweepDirectionFlips = 0
         }
         if (lastTrackedSlot != state.activeEquipmentSlot ||
             (lastStepAtMs > 0L && (screen.timestampMs - lastStepAtMs) > 7000L)
@@ -74,6 +111,7 @@ class EquipmentScreen : ScreenModule {
             lastTrackedSlot = state.activeEquipmentSlot
             localSearchStartedAtMs = 0L
             localSearchForward = true
+            sweepDirectionFlips = 0
         }
 
         val sinceLastGesture = screen.timestampMs - state.lastGestureAtMs
@@ -90,12 +128,7 @@ class EquipmentScreen : ScreenModule {
         }
 
         val valid = config.validated()
-        val charSlot = state.activeEquipmentSlot.coerceIn(0, 2)
-        val t2Hero = valid.team2Specs().getOrNull(charSlot)
-        val isT2HeroOnScreen = t2Hero != null &&
-            t2Hero.mainName.isNotBlank() &&
-            screen.hasWord(t2Hero.mainName, xRange = 0.0f..0.40f, yRange = 0.05f..0.85f)
-        val useTeam2 = state.usingBackupTeam || isT2HeroOnScreen
+        val (useTeam2, charSlot) = resolveActiveTeamAndSlot(screen, state, valid)
         val teamGears = if (useTeam2) valid.team2GearSpecs() else valid.team1GearSpecs()
         val rawSlotSpecs: List<String> = teamGears.getOrNull(charSlot).orEmpty().take(3)
         val desiredGears: List<String> = rawSlotSpecs.map { it.trim() }.filter { it.isNotEmpty() }
@@ -117,13 +150,14 @@ class EquipmentScreen : ScreenModule {
                 actionAttempts = 0
                 lastStepAtMs = 0L
                 waitingPostDrag = false
+                sweepDirectionFlips = 0
                 val exitBtn = screen.findWord("VOLTAR", "CANCELAR", xRange = 0.0f..0.34f, yRange = 0.85f..1.0f)
                 val exitPoint = exitBtn?.let { NormPoint(it.bounds.centerX, it.bounds.centerY) }
                     ?: NormPoint(0.16f, 0.94f)
                 return ScreenAction.Tap(
                     point = exitPoint,
                     label = "EQUIP_CONCLUIR_VOLTAR",
-                    reason = "Equipamentos do personagem ${charSlot + 1} concluidos; voltar",
+                    reason = "Equipamentos do personagem ${charSlot + 1} (${if (useTeam2) "Eq2" else "Eq1"}) concluidos; voltar",
                     postDelayMs = 600L
                 )
             }
@@ -164,20 +198,24 @@ class EquipmentScreen : ScreenModule {
             if ((screen.timestampMs - localSearchStartedAtMs) >= phaseMs) {
                 localSearchForward = !localSearchForward
                 localSearchStartedAtMs = screen.timestampMs
+                sweepDirectionFlips += 1
             }
-            val forward = localSearchForward
-            val startX = if (forward) SEARCH_SWIPE_FROM_X else SEARCH_SWIPE_TO_X
-            val endX = if (forward) SEARCH_SWIPE_TO_X else SEARCH_SWIPE_FROM_X
-            lastStepAtMs = screen.timestampMs
 
-            return ScreenAction.Swipe(
-                start = NormPoint(startX, GEAR_ROW_Y),
-                end = NormPoint(endX, GEAR_ROW_Y),
-                durationMs = SEARCH_SWIPE_DURATION_MS,
-                reason = "Procurar ${missingBySlot.joinToString("/") { it.second }} (${if (forward) "proximos" else "voltar"})",
-                postDelayMs = SCROLL_SETTLE_MS,
-                isCardDrag = false
-            )
+            if (sweepDirectionFlips < 3) {
+                val forward = localSearchForward
+                val startX = if (forward) SEARCH_SWIPE_FROM_X else SEARCH_SWIPE_TO_X
+                val endX = if (forward) SEARCH_SWIPE_TO_X else SEARCH_SWIPE_FROM_X
+                lastStepAtMs = screen.timestampMs
+
+                return ScreenAction.Swipe(
+                    start = NormPoint(startX, GEAR_ROW_Y),
+                    end = NormPoint(endX, GEAR_ROW_Y),
+                    durationMs = SEARCH_SWIPE_DURATION_MS,
+                    reason = "Procurar ${missingBySlot.joinToString("/") { it.second }} (${if (forward) "proximos" else "voltar"})",
+                    postDelayMs = SCROLL_SETTLE_MS,
+                    isCardDrag = false
+                )
+            }
         } else {
             val emptySlotIndices = slotTexts.indices.filter { slotTexts[it].isBlank() }
             if (emptySlotIndices.isNotEmpty() && actionAttempts < 5) {
@@ -201,6 +239,7 @@ class EquipmentScreen : ScreenModule {
         actionAttempts = 0
         lastStepAtMs = 0L
         waitingPostDrag = false
+        sweepDirectionFlips = 0
         val backBtn = screen.findWord("VOLTAR", "CANCELAR", xRange = 0.0f..0.34f, yRange = 0.85f..1.0f)
         val backPoint = backBtn?.let { NormPoint(it.bounds.centerX, it.bounds.centerY) }
             ?: NormPoint(0.16f, 0.94f)

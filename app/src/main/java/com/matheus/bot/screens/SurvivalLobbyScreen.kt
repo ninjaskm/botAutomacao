@@ -8,19 +8,19 @@ class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
     private fun isLobbyHeader(screen: ScreenSnapshot): Boolean {
         return screen.hasWord("SOBREVIVENTE", "SUBREVIVEN", "SUDNEVIVEN", "SUBKEYIVEN", "JUBREYIVEN", "LUTA DE", yRange = 0.0f..0.18f) ||
             screen.hasWord("PARAR E RECEBER", "AUMENTO DE SAUDE", yRange = 0.72f..0.92f) ||
-            screen.hasWord("LUTAR", "REPETIR", xRange = 0.45f..0.78f, yRange = 0.30f..0.65f)
+            findFightButton(screen) != null
     }
 
     private fun findFightButton(screen: ScreenSnapshot): OcrWord? {
         return screen.findWord(
             "LUTAR", "REPETIR",
-            xRange = 0.45f..0.78f,
-            yRange = 0.30f..0.65f
+            xRange = 0.44f..0.80f,
+            yRange = 0.28f..0.66f
         )
     }
 
     private fun isEntireTeamDead(screen: ScreenSnapshot): Boolean {
-        if (findFightButton(screen) != null || screen.hasWord("LUTAR", "REPETIR")) return false
+        if (findFightButton(screen) != null) return false
         if (screen.teamSlots.size == 3 && screen.teamSlots.all { it == TeamSlotState.DEAD }) return true
         return screen.hasWord("EQUIPE", xRange = 0.28f..0.55f, yRange = 0.75f..0.92f) &&
             screen.hasWord("PARAR E RECEBER", "AUMENTO DE SAUDE", yRange = 0.72f..0.92f)
@@ -54,7 +54,7 @@ class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
         }
 
         if (aliveMode) {
-            LobbyEquipmentSelector.nextActionIfNeeded(screen, state)?.let { return it }
+            LobbyEquipmentSelector.nextActionIfNeeded(screen, state, config)?.let { return it }
         }
 
         val fightBtn = findFightButton(screen)

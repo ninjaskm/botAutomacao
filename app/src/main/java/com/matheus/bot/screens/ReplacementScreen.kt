@@ -29,7 +29,7 @@ class ReplacementScreen(
 
     override fun decide(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction {
         val confirmBtn = findConfirmButton(screen)
-            ?: return ScreenAction.Wait("Botão de confirmação não encontrado")
+            ?: return ScreenAction.Wait("Botao de confirmacao nao encontrado")
 
         val isCreate = confirmBtn.normalized.contains("CRIE")
         val targetPoint = if (isCreate) {
@@ -39,8 +39,8 @@ class ReplacementScreen(
             )
         } else {
             NormPoint(
-                x = (confirmBtn.bounds.left - 0.030f).coerceIn(0.625f, 0.665f),
-                y = confirmBtn.bounds.centerY.coerceIn(0.25f, 0.29f)
+                x = (confirmBtn.bounds.left + 0.040f).coerceIn(0.665f, 0.725f),
+                y = confirmBtn.bounds.centerY.coerceIn(0.245f, 0.285f)
             )
         }
 
@@ -49,12 +49,12 @@ class ReplacementScreen(
             return ScreenAction.Tap(
                 point = targetPoint,
                 label = "CONFIRMAR_EQUIPE",
-                reason = "Tocar no C de ${confirmBtn.normalized} (2 leituras seguidas)"
+                reason = "Confirmar ${confirmBtn.normalized} (2 leituras seguidas)"
             )
         }
         return ScreenAction.Wait(
-            reason = "Validando equipe pronta; aguardando 2ª leitura",
-            delayMs = 250L
+            reason = "Validando equipe pronta; aguardando 2a leitura",
+            delayMs = 220L
         )
     }
 }

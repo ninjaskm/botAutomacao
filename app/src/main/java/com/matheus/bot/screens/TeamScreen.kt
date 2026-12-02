@@ -83,10 +83,12 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
         }
 
     private fun confirmAction(screen: ScreenSnapshot, slots: List<TeamSlotState>, why: String): ScreenAction {
+        emptySweeps = 0
         if (emptyMode && slots.all { it == TeamSlotState.EMPTY }) {
             return ScreenAction.Wait("Slots vazios; aguardando personagens antes de clicar em CRIE", delayMs = 350L)
         }
-        if (!emptyMode && !screen.isConfirmButtonEnabled) {
+        val hasAnyAlive = slots.any { it == TeamSlotState.ALIVE }
+        if (!emptyMode && (!screen.isConfirmButtonEnabled || !hasAnyAlive)) {
             val cancelBtn = screen.findWord("CANCELAR", "VOLTAR", xRange = 0.0f..0.34f, yRange = 0.85f..1.0f)
             val cancelPoint = cancelBtn?.let { NormPoint(it.bounds.centerX, it.bounds.centerY) }
                 ?: NormPoint(0.16f, 0.945f)
@@ -209,7 +211,6 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
         }
         emptySweeps++
         if (emptySweeps >= 10) {
-            emptySweeps = 0
             return confirmAction(screen, slots, "Limite de busca sem encontrar carta atingido")
         }
 
