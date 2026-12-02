@@ -2,86 +2,6 @@ package com.matheus.bot.screens
 
 import com.matheus.bot.*
 
-private class HeroTarget(val spec: SlotHeroSpec) {
-    val subTokens: List<String> = tokenizeHeroText(spec.subName)
-    val mainTokens: List<String> = tokenizeHeroText(spec.mainName)
-    val isEmpty: Boolean get() = subTokens.isEmpty() && mainTokens.isEmpty()
-}
-
-private fun tokenizeHeroText(text: String): List<String> =
-    OcrWord.normalizeText(text)
-        .replace(Regex("[^A-Z0-9 ]"), " ")
-        .split(' ')
-        .filter { it.length >= 3 && it.any { ch -> ch.isLetter() } }
-
-private fun editDistance(a: String, b: String): Int {
-    val dp = IntArray(b.length + 1) { it }
-    for (i in 1..a.length) {
-        var prev = dp[0]
-        dp[0] = i
-        for (j in 1..b.length) {
-            val tmp = dp[j]
-            dp[j] = minOf(dp[j] + 1, dp[j - 1] + 1, prev + if (a[i - 1] == b[j - 1]) 0 else 1)
-            prev = tmp
-        }
-    }
-    return dp[b.length]
-}
-
-private fun sameToken(a: String, b: String): Boolean {
-    if (a == b) return true
-    val minLen = minOf(a.length, b.length)
-    val maxLen = maxOf(a.length, b.length)
-    if (minLen < 4 || (maxLen - minLen) > 2) return false
-    val dist = editDistance(a, b)
-    if (dist <= 1) return true
-    return minLen >= 5 && a.first() == b.first() && dist <= 2
-}
-
-private fun tokensMatch(cardTokens: List<String>, targetTokens: List<String>): Boolean {
-    if (targetTokens.isEmpty()) return true
-    if (cardTokens.isEmpty()) return false
-    return targetTokens.all { t -> cardTokens.any { c -> sameToken(c, t) } }
-}
-
-private fun matchScore(card: RosterCardInfo, target: HeroTarget): Int? {
-    if (target.isEmpty) return null
-    val cardSub = tokenizeHeroText(card.subName)
-    val cardMain = tokenizeHeroText(card.name)
-    val cardAll = cardSub + cardMain
-    if (cardAll.isEmpty()) return null
-
-    if (target.mainTokens.isNotEmpty() && !tokensMatch(cardMain, target.mainTokens) && !tokensMatch(cardAll, target.mainTokens)) {
-        return null
-    }
-
-    if (target.subTokens.isEmpty()) {
-        if (cardSub.isNotEmpty()) return null
-        return cardMain.count { c -> target.mainTokens.none { t -> sameToken(c, t) } }
-    }
-
-    val subMatched = tokensMatch(cardSub, target.subTokens) || tokensMatch(cardAll, target.subTokens)
-    if (!subMatched) {
-        // Se o OCR nao leu a linha pequena da variante (cardSub vazio), aceita o nome principal com penalidade
-        if (cardSub.isEmpty() && target.mainTokens.isNotEmpty() && tokensMatch(cardMain, target.mainTokens)) {
-            return 10 + cardMain.count { c -> target.mainTokens.none { t -> sameToken(c, t) } }
-        }
-        return null
-    }
-
-    val extraSub = cardSub.count { c -> target.subTokens.none { t -> sameToken(c, t) } }
-    val extraMain = cardMain.count { c -> target.mainTokens.none { t -> sameToken(c, t) } }
-    return extraSub + extraMain
-}
-
-private fun coversTarget(placedText: String, target: HeroTarget): Boolean {
-    if (target.isEmpty) return false
-    val placed = tokenizeHeroText(placedText)
-    if (placed.isEmpty()) return false
-    val needed = target.subTokens + target.mainTokens
-    return needed.all { t -> placed.any { p -> sameToken(p, t) } }
-}
-
 class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
     override val id: Sc = if (emptyMode) Sc.EQUIPE_VAZIA else Sc.SUBSTITUICOES
 
@@ -96,7 +16,6 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
         const val SCROLL_SETTLE_MS = 550L
         const val EQUIP_PAUSE_MS = 1600L
 
-        // Coordenadas exatas sobre a palavra "CRIE" (longe do CLASSIFICAR POR)
         val CREATE_BUTTON_CRIE_POINT = NormPoint(0.600f, 0.335f)
         val CONFIRM_BUTTON_C_POINT = NormPoint(0.700f, 0.260f)
     }
@@ -224,7 +143,7 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
 
         val nonEmptyTargets = slotTargets.filter { !it.isEmpty }
         val allConfiguredHeroesInPlace = nonEmptyTargets.isNotEmpty() &&
-            nonEmptyTargets.all { target -> placedTexts.any { coversTarget(it, target) } }
+            nonEmptyTargets.all { target -> placedTexts.any { HeroMatching.coversTarget(it, target) } }
 
         if (allConfiguredHeroesInPlace) {
             return confirmAction(screen, slots, "Todos os personagens da equipe estao nos slots; clicar em CRIE")
@@ -241,7 +160,7 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
 
         val activeOpen = openSlots.filter { i ->
             val target = slotTargets.getOrNull(i)
-            target != null && !target.isEmpty && placedTexts.none { coversTarget(it, target) }
+            target != null && !target.isEmpty && placedTexts.none { HeroMatching.coversTarget(it, target) }
         }
         if (activeOpen.isEmpty()) {
             return confirmAction(screen, slots, "Nada mais a preencher nos slots abertos; clicar em CRIE")
@@ -253,16 +172,16 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
 
         val pairs: List<Pair<Int, RosterCardInfo>> = activeOpen.flatMap { slotIndex ->
             val target = slotTargets[slotIndex]
-            if (alivePlacedTexts.any { coversTarget(it, target) }) {
+            if (alivePlacedTexts.any { HeroMatching.coversTarget(it, target) }) {
                 emptyList()
             } else {
                 screen.rosterCards
                     .filter { card ->
                         card.name.isNotBlank() &&
                             card.isAvailable &&
-                            alivePlacedTexts.none { placed -> coversTarget(placed, target) }
+                            alivePlacedTexts.none { placed -> HeroMatching.coversTarget(placed, target) }
                     }
-                    .mapNotNull { card -> matchScore(card, target)?.let { card to it } }
+                    .mapNotNull { card -> HeroMatching.matchScore(card, target)?.let { card to it } }
                     .sortedWith(
                         compareBy(
                             { it.second },
