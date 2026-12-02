@@ -5,11 +5,6 @@ import com.matheus.bot.*
 class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
     override val id: Sc = if (aliveMode) Sc.LOBBY_VIVO else Sc.LOBBY_MORTO
 
-    companion object {
-        val LOBBY_CARD_X = listOf(0.130f, 0.285f, 0.440f)
-        const val LOBBY_CARD_Y = 0.480f
-    }
-
     private fun isLobbyHeader(screen: ScreenSnapshot): Boolean {
         return screen.hasWord("SOBREVIVENTE", "SUBREVIVEN", "SUDNEVIVEN", "SUBKEYIVEN", "JUBREYIVEN", "LUTA DE", yRange = 0.0f..0.18f) ||
             screen.hasWord("PARAR E RECEBER", "AUMENTO DE SAUDE", yRange = 0.72f..0.92f) ||
@@ -58,39 +53,8 @@ class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
             return ScreenAction.Tap(point, label = "EQUIPE", reason = "Abrir equipe para substituir time nocauteado")
         }
 
-        if (aliveMode && state.needsEquipmentCheckInCycle && state.pendingEquipmentSlots.isNotEmpty()) {
-            if ((screen.timestampMs - state.lastMenuTapAtMs) < 750L &&
-                state.lastMenuTapLabel?.startsWith("OPEN_LOBBY_SLOT_") == true
-            ) {
-                return ScreenAction.Wait("Aguardando abrir detalhes do personagem", delayMs = 250L)
-            }
-
-            // LOBBY_SLOT_RETRY_GUARD
-            val isDeadSlot = { idx: Int -> screen.teamSlots.getOrNull(idx) == TeamSlotState.DEAD }
-            val skipStuckActive = state.lastMenuTapLabel == "OPEN_LOBBY_SLOT_${state.activeEquipmentSlot}" &&
-                (screen.timestampMs - state.lastMenuTapAtMs) in 750L..3500L &&
-                state.pendingEquipmentSlots.size > 1
-            val orderedCandidates = buildList {
-                if (!skipStuckActive && state.activeEquipmentSlot in state.pendingEquipmentSlots && !isDeadSlot(state.activeEquipmentSlot)) {
-                    add(state.activeEquipmentSlot)
-                }
-                for (idx in state.pendingEquipmentSlots) {
-                    if (idx !in this && !isDeadSlot(idx)) add(idx)
-                }
-            }
-            val nextSlot = orderedCandidates.firstOrNull()
-            if (nextSlot != null) {
-                val targetX = LOBBY_CARD_X.getOrElse(nextSlot) { 0.130f }
-                val targetY = screen.findWord("LUTAR", "REPETIR", xRange = 0.45f..0.78f, yRange = 0.30f..0.65f)
-                    ?.let { (it.bounds.centerY + 0.01f).coerceIn(0.42f, 0.56f) }
-                    ?: LOBBY_CARD_Y
-                return ScreenAction.Tap(
-                    point = NormPoint(targetX, targetY),
-                    label = "OPEN_LOBBY_SLOT_$nextSlot",
-                    reason = "Abrir detalhes do personagem ${nextSlot + 1} para equipar",
-                    postDelayMs = 900L
-                )
-            }
+        if (aliveMode) {
+            LobbyEquipmentSelector.nextActionIfNeeded(screen, state)?.let { return it }
         }
 
         val fightBtn = findFightButton(screen)
