@@ -9,9 +9,30 @@ import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 
+data class FastCombatProbe(
+    val hasHud: Boolean,
+    val powerBrightness: FloatArray,
+    val hasVisualMiniGame: Boolean
+)
+
 class ScreenCaptureAnalyzer {
 
     private val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+
+    fun probeCombatFast(bitmap: Bitmap): FastCombatProbe {
+        val powerBrightness = measurePowerByDigitsAndColor(bitmap, emptyList())
+        val hasVisualMiniGame = hasVerticalBarTrack(bitmap) ||
+            hasGlowingTapDot(bitmap, 0.585f, 0.655f) ||
+            hasGlowingTapDot(bitmap, 0.585f, 0.580f) ||
+            (hasGlowingTapDot(bitmap, 0.675f, 0.490f) && hasGlowingTapDot(bitmap, 0.625f, 0.490f))
+        val miniHint = if (hasVisualMiniGame) MiniGameHint(MiniGameKind.BAR) else MiniGameHint(MiniGameKind.NONE)
+        val hasHud = detectCombatHud(bitmap, emptyList(), miniHint)
+        return FastCombatProbe(
+            hasHud = hasHud,
+            powerBrightness = powerBrightness,
+            hasVisualMiniGame = hasVisualMiniGame
+        )
+    }
 
     suspend fun analyze(bitmap: Bitmap, timestampMs: Long): ScreenSnapshot {
         val rawWords = runOcr(bitmap)
@@ -95,10 +116,10 @@ class ScreenCaptureAnalyzer {
 
 
     /**
-     * Analisa os 3 slots superiores da equipe (x = 0.10, 0.27, 0.45):
-     * - EMPTY: interior escuro uniforme (sem carta)
-     * - DEAD: carta com X vermelho + caveira branca ou texto NOCAUTEADO/DERROTADO
-     * - ALIVE: carta ativa viva
+- Analisa os 3 slots superiores da equipe (x = 0.10, 0.27, 0.45):
+- - EMPTY: interior escuro uniforme (sem carta)
+- - DEAD: carta com X vermelho + caveira branca ou texto NOCAUTEADO/DERROTADO
+- - ALIVE: carta ativa viva
      */
     private fun inspectTopTeamSlots(bitmap: Bitmap, words: List<OcrWord>): List<TeamSlotState> {
         val isLobbyScreen = words.any {
@@ -337,7 +358,7 @@ class ScreenCaptureAnalyzer {
     }
 
     private fun measureCenterBadgeScore(bitmap: Bitmap, centerX: Float): Float {
-        // Amostra o miolo do losango onde aparecem o fundo roxo/lil�s e o raio/numero vermelho
+        // Amostra o miolo do losango onde aparecem o fundo roxo/lilas e o raio/numero vermelho
         val dxOffsets = listOf(-0.018f, -0.012f, -0.006f, 0.0f, 0.006f, 0.012f, 0.018f)
         val dyOffsets = listOf(0.896f, 0.906f, 0.916f, 0.926f)
         var hits = 0f
@@ -566,8 +587,8 @@ class ScreenCaptureAnalyzer {
     }
 
     /**
-     * Verifica brilho do botão CONFIRMAR ALTERACOES (y=0.270, x=0.685..0.81)
-     * ou CRIE SUA EQUIPE (y=0.340, x=0.62..0.78).
+- Verifica brilho do botao CONFIRMAR ALTERACOES (y=0.270, x=0.685..0.81)
+- ou CRIE SUA EQUIPE (y=0.340, x=0.62..0.78).
      */
     private fun detectConfirmButtonEnabled(bitmap: Bitmap): Boolean {
         // Quando habilitado, o botao CRIE SUA EQUIPE / CONFIRMAR fica branco brilhante

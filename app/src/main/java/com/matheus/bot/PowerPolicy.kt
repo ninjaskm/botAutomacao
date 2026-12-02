@@ -29,8 +29,8 @@ class PowerAttemptGuard(
 
 object PowerPolicy {
     const val EV_WINDOW_DURATION_MS = 5000L
-    const val POST_COMBO_POWER_DELAY_MS = 300L
-    const val MINIGAME_POLL_INTERVAL_MS = 55L
+    const val POST_COMBO_POWER_DELAY_MS = 220L
+    const val MINIGAME_POLL_INTERVAL_MS = 20L
     const val MINIGAME_EXECUTION_LIMIT_MS = 2600L
 
     val attemptGuard = PowerAttemptGuard()
@@ -51,20 +51,29 @@ object PowerPolicy {
             return null
         }
 
-        val valid = config.validated()
-        val threshold = valid.powerPct / 100f
-        val resetCycleMs = valid.power1AfterSec * 2200L
-        val elapsedSec = if (state.combatStartedAtMs > 0L) {
-            val rawMs = (screen.timestampMs - state.combatStartedAtMs).coerceAtLeast(0L)
-            val effectiveMs = if (resetCycleMs > 0L) rawMs % resetCycleMs else rawMs
-            effectiveMs / 1000L
+        val elapsedMs = if (state.combatStartedAtMs > 0L) {
+            (screen.timestampMs - state.combatStartedAtMs).coerceAtLeast(0L)
         } else {
             0L
         }
 
-        val b1 = screen.powerBrightness.getOrNull(0) ?: 0f
-        val b2 = screen.powerBrightness.getOrNull(1) ?: 0f
-        val b3 = screen.powerBrightness.getOrNull(2) ?: 0f
+        return selectReadyPowerFromBrightness(screen.powerBrightness, elapsedMs, config)
+    }
+
+    fun selectReadyPowerFromBrightness(
+        powerBrightness: FloatArray,
+        elapsedMs: Long,
+        config: BotConfig
+    ): Pair<Int, NormPoint>? {
+        val valid = config.validated()
+        val threshold = valid.powerPct / 100f
+        val resetCycleMs = valid.power1AfterSec * 2200L
+        val effectiveMs = if (resetCycleMs > 0L) elapsedMs % resetCycleMs else elapsedMs
+        val elapsedSec = effectiveMs / 1000L
+
+        val b1 = powerBrightness.getOrNull(0) ?: 0f
+        val b2 = powerBrightness.getOrNull(1) ?: 0f
+        val b3 = powerBrightness.getOrNull(2) ?: 0f
 
         val p1Charged = b1 >= threshold
         val p2Charged = p1Charged && b2 >= threshold

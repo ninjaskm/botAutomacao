@@ -1,4 +1,4 @@
-﻿package com.matheus.bot
+package com.matheus.bot
 
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -13,7 +13,7 @@ object PingPongSolver {
         captureFrame: (() -> Bitmap?)?
     ) {
         if (captureFrame == null) {
-            delay(160L)
+            delay(140L)
             gestureDriver.tap(targetPoint)
             return
         }
@@ -26,6 +26,7 @@ object PingPongSolver {
         val startMs = System.currentTimeMillis()
         val observeDeadline = startMs + 1500L
         val samples = mutableListOf<Pair<Long, Float>>()
+        var lastVySign = 0
 
         while (System.currentTimeMillis() < observeDeadline) {
             val bmp = captureFrame()
@@ -38,20 +39,35 @@ object PingPongSolver {
                 }
 
                 if (markerY != null) {
-                    samples.add(sampleTime to markerY)
-
-                    if (abs(markerY - centerY) <= 0.032f) {
+                    if (abs(markerY - centerY) <= 0.036f) {
                         gestureDriver.tap(targetPoint)
                         return
                     }
 
-                    if (samples.size >= 3) {
-                        val (tPrev, yPrev) = samples[samples.size - 2]
+                    if (samples.isNotEmpty()) {
+                        val (tPrev, yPrev) = samples.last()
                         val dt = (sampleTime - tPrev).coerceAtLeast(1L).toFloat()
                         val dy = markerY - yPrev
                         val vy = dy / dt
+                        val vySign = when {
+                            vy > 0.00012f -> 1
+                            vy < -0.00012f -> -1
+                            else -> 0
+                        }
 
-                        if (abs(vy) in 0.00015f..0.0035f) {
+                        if (vySign != 0 && lastVySign != 0 && vySign != lastVySign) {
+                            samples.clear()
+                        }
+                        if (vySign != 0) {
+                            lastVySign = vySign
+                        }
+
+                        samples.add(sampleTime to markerY)
+                        if (samples.size > 6) {
+                            samples.removeAt(0)
+                        }
+
+                        if (samples.size >= 2 && abs(vy) in 0.00015f..0.0040f) {
                             val movingTowardCenter = (markerY < centerY && vy > 0f) || (markerY > centerY && vy < 0f)
                             val predictedWaitMs = if (movingTowardCenter) {
                                 (abs(centerY - markerY) / abs(vy)).toLong()
@@ -62,16 +78,18 @@ object PingPongSolver {
                             }
 
                             val remainingWindow = observeDeadline - System.currentTimeMillis()
-                            if (predictedWaitMs in 35L..remainingWindow) {
-                                delay((predictedWaitMs - 25L).coerceAtLeast(10L))
+                            if (predictedWaitMs in 22L..remainingWindow) {
+                                delay((predictedWaitMs - 18L).coerceAtLeast(6L))
                                 gestureDriver.tap(targetPoint)
                                 return
                             }
                         }
+                    } else {
+                        samples.add(sampleTime to markerY)
                     }
                 }
             }
-            delay(45L)
+            delay(12L)
         }
 
         gestureDriver.tap(targetPoint)
