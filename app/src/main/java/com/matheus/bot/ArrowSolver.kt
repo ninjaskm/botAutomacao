@@ -34,7 +34,7 @@ object ArrowSolver {
         }
     }
 
-    private fun detectDirectionFromBitmap(bitmap: Bitmap): SwipeDirection {
+    fun detectDirectionFromBitmap(bitmap: Bitmap): SwipeDirection {
         fun blueWhiteEnergy(nx: Float, ny: Float): Float {
             val x = (nx * (bitmap.width - 1)).toInt().coerceIn(0, bitmap.width - 1)
             val y = (ny * (bitmap.height - 1)).toInt().coerceIn(0, bitmap.height - 1)

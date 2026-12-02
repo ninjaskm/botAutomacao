@@ -337,7 +337,7 @@ class ScreenCaptureAnalyzer {
     }
 
     private fun measureCenterBadgeScore(bitmap: Bitmap, centerX: Float): Float {
-        // Amostra o miolo do losango onde aparecem o fundo roxo/lilás e o raio/numero vermelho
+        // Amostra o miolo do losango onde aparecem o fundo roxo/lil�s e o raio/numero vermelho
         val dxOffsets = listOf(-0.018f, -0.012f, -0.006f, 0.0f, 0.006f, 0.012f, 0.018f)
         val dyOffsets = listOf(0.896f, 0.906f, 0.916f, 0.926f)
         var hits = 0f
@@ -382,7 +382,7 @@ class ScreenCaptureAnalyzer {
 
         // 1. SETA ("PASSE O DEDO RAPIDO!")
         if (has("PASSE O DEDO", "DEDO RAPIDO", "PASSE")) {
-            val dir = detectArrowDirection(bitmap)
+            val dir = ArrowSolver.detectDirectionFromBitmap(bitmap)
             return MiniGameHint(
                 kind = MiniGameKind.ARROW,
                 targetPoint = NormPoint(0.585f, 0.50f),
@@ -462,34 +462,6 @@ class ScreenCaptureAnalyzer {
         }
 
         return topBorderHits >= 4 || sideBorderHits >= 2
-    }
-
-    private fun detectArrowDirection(bitmap: Bitmap): SwipeDirection {
-        fun blueWhiteEnergy(nx: Float, ny: Float): Float {
-            val c = samplePixel(bitmap, nx, ny)
-            val r = Color.red(c) / 255f
-            val g = Color.green(c) / 255f
-            val b = Color.blue(c) / 255f
-            return (b * 0.60f) + (g * 0.25f) + (r * 0.15f)
-        }
-
-        // Mede as asas laterais da ponta da seta (que sao mais largas que o corpo) + centro
-        val downHead = blueWhiteEnergy(0.555f, 0.64f) + blueWhiteEnergy(0.615f, 0.64f) +
-            blueWhiteEnergy(0.585f, 0.67f) + blueWhiteEnergy(0.585f, 0.72f)
-        val upHead = blueWhiteEnergy(0.555f, 0.34f) + blueWhiteEnergy(0.615f, 0.34f) +
-            blueWhiteEnergy(0.585f, 0.31f) + blueWhiteEnergy(0.585f, 0.26f)
-        val leftHead = blueWhiteEnergy(0.47f, 0.44f) + blueWhiteEnergy(0.47f, 0.56f) +
-            blueWhiteEnergy(0.44f, 0.50f) + blueWhiteEnergy(0.41f, 0.50f)
-        val rightHead = blueWhiteEnergy(0.70f, 0.44f) + blueWhiteEnergy(0.70f, 0.56f) +
-            blueWhiteEnergy(0.73f, 0.50f) + blueWhiteEnergy(0.76f, 0.50f)
-
-        val best = maxOf(downHead, upHead, leftHead, rightHead)
-        return when (best) {
-            upHead -> SwipeDirection.UP
-            leftHead -> SwipeDirection.LEFT
-            rightHead -> SwipeDirection.RIGHT
-            else -> SwipeDirection.DOWN
-        }
     }
 
     private fun detectJokerLastLaugh(bitmap: Bitmap, words: List<OcrWord>): Boolean {
@@ -594,7 +566,7 @@ class ScreenCaptureAnalyzer {
     }
 
     /**
-     * Verifica brilho do botÃ£o CONFIRMAR ALTERACOES (y=0.270, x=0.685..0.81)
+     * Verifica brilho do botão CONFIRMAR ALTERACOES (y=0.270, x=0.685..0.81)
      * ou CRIE SUA EQUIPE (y=0.340, x=0.62..0.78).
      */
     private fun detectConfirmButtonEnabled(bitmap: Bitmap): Boolean {
