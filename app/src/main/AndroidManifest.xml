@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
 
     <application
+        android:icon="@android:drawable/sym_def_app_icon"
         android:allowBackup="true"
         android:label="Bot Sobrevivente"
         android:supportsRtl="true"
@@ -21,7 +23,7 @@
         </activity>
 
         <service
-            android:name=".BotAccessibilityService"
+            android:name=".BotAccessibilityService" tools:ignore="AccessibilityPolicy"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
             android:exported="true">
             <intent-filter>
@@ -33,7 +35,7 @@
         </service>
 
         <service
-            android:name=".FloatingOverlayService"
+            android:name=".FloatingOverlayService" tools:ignore="ForegroundServicePolicy"
             android:foregroundServiceType="mediaProjection"
             android:exported="false" />
 

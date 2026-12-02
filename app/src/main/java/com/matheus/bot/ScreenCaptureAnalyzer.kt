@@ -2,23 +2,22 @@ package com.matheus.bot
 
 import android.graphics.Bitmap
 import android.graphics.Color
+import androidx.core.graphics.get
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
-import kotlin.math.max
-import kotlin.math.min
 
 class ScreenCaptureAnalyzer {
 
     private val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
 
-    suspend fun analyze(bitmap: Bitmap, timestampMs: Long, config: BotConfig): ScreenSnapshot {
+    suspend fun analyze(bitmap: Bitmap, timestampMs: Long): ScreenSnapshot {
         val rawWords = runOcr(bitmap)
         val words = rawWords.filterNot { isInsideBotOverlay(it.bounds) }
         val powerBrightness = measurePowerByDigitsAndColor(bitmap, rawWords)
-        val miniGame = detectMiniGame(bitmap, rawWords, config)
+        val miniGame = detectMiniGame(bitmap, rawWords)
         val isJokerLastLaugh = detectJokerLastLaugh(bitmap, words)
         val isCombatHud = !isJokerLastLaugh && detectCombatHud(bitmap, words, miniGame)
         val confirmEnabled = detectConfirmButtonEnabled(bitmap)
@@ -86,7 +85,7 @@ class ScreenCaptureAnalyzer {
     private fun samplePixel(bitmap: Bitmap, nx: Float, ny: Float): Int {
         val x = (nx * (bitmap.width - 1)).toInt().coerceIn(0, bitmap.width - 1)
         val y = (ny * (bitmap.height - 1)).toInt().coerceIn(0, bitmap.height - 1)
-        return bitmap.getPixel(x, y)
+        return bitmap[x, y]
     }
 
     private fun sampleLuminance(bitmap: Bitmap, nx: Float, ny: Float): Float {
@@ -94,14 +93,6 @@ class ScreenCaptureAnalyzer {
         return (0.299f * Color.red(c) + 0.587f * Color.green(c) + 0.114f * Color.blue(c)) / 255f
     }
 
-    private fun pixelSaturation(c: Int): Float {
-        val r = Color.red(c) / 255f
-        val g = Color.green(c) / 255f
-        val b = Color.blue(c) / 255f
-        val maxC = max(r, max(g, b))
-        val minC = min(r, min(g, b))
-        return if (maxC <= 0.001f) 0f else (maxC - minC) / maxC
-    }
 
     /**
      * Analisa os 3 slots superiores da equipe (x = 0.10, 0.27, 0.45):
@@ -281,7 +272,7 @@ class ScreenCaptureAnalyzer {
         bitmap: Bitmap,
         rawWords: List<OcrWord>
     ): FloatArray {
-        // Ordem real no HUD do jogo (esquerda -> direita):
+        // Ordem real no HUD do jogo (esquerda -> direita) com validacao em cascata (P1 -> P2 -> Ult):
         // Ult/Poder 3 (0.115f), Poder 2 (0.230f), Poder 1 (0.340f)
         // Retorno: result[0]=Poder 1, result[1]=Poder 2, result[2]=Poder 3 (Ult)
         val slots = listOf(
@@ -294,16 +285,20 @@ class ScreenCaptureAnalyzer {
 
         for ((powerIndex, centerX, xRange) in slots) {
             val badgeScore = measureRedPurpleScore(bitmap, centerX, isUlt = (powerIndex == 3))
-            val combined = if (powerIndex == 3) {
-                if (badgeScore >= 0.18f) 1.0f else (badgeScore * 1.5f).coerceIn(0f, 0.45f)
+            val prevReady = when (powerIndex) {
+                1 -> true
+                2 -> result[0] >= 0.90f
+                3 -> result[0] >= 0.90f && result[1] >= 0.90f
+                else -> false
+            }
+            val combined = if (!prevReady) {
+                (badgeScore * 1.1f).coerceIn(0f, 0.40f)
+            } else if (powerIndex == 3) {
+                if (badgeScore >= 0.24f) 1.0f else (badgeScore * 1.3f).coerceIn(0f, 0.45f)
             } else {
                 val digitDetected = hasBottomPowerDigit(rawWords, powerIndex, xRange)
-                val isReady = (digitDetected && badgeScore >= 0.15f) || (badgeScore >= 0.22f)
-                if (isReady) {
-                    1.0f
-                } else {
-                    (badgeScore * 1.2f).coerceIn(0f, 0.45f)
-                }
+                val isReady = (digitDetected && badgeScore >= 0.11f) || (badgeScore >= 0.15f)
+                if (isReady) 1.0f else (badgeScore * 1.2f).coerceIn(0f, 0.45f)
             }
             result[powerIndex - 1] = combined
         }
@@ -335,9 +330,9 @@ class ScreenCaptureAnalyzer {
         var activeHits = 0f
 
         val dxOffsets = if (isUlt) {
-            listOf(-0.028f, -0.018f, -0.009f, 0.009f, 0.018f, 0.028f)
+            listOf(-0.032f, -0.022f, -0.012f, 0.012f, 0.022f, 0.032f)
         } else {
-            listOf(-0.018f, -0.011f, -0.006f, 0.006f, 0.011f, 0.018f)
+            listOf(-0.026f, -0.019f, -0.013f, 0.013f, 0.019f, 0.026f)
         }
         val dyOffsets = listOf(0.890f, 0.902f, 0.914f, 0.926f)
 
@@ -369,8 +364,7 @@ class ScreenCaptureAnalyzer {
 
     private fun detectMiniGame(
         bitmap: Bitmap,
-        words: List<OcrWord>,
-        config: BotConfig
+        words: List<OcrWord>
     ): MiniGameHint {
         fun has(vararg keys: String): Boolean {
             val targets = keys.map { OcrWord.normalizeText(it) }
@@ -397,13 +391,13 @@ class ScreenCaptureAnalyzer {
             )
         }
 
-        // 3. BARRA vs BOLINHA (exige texto de minigame ou trilha vertical clara para nao confundir faisca de golpe)
+        // 3. BARRA vs BOLINHA (exige texto de minigame, trilha/ponto de barra ou pontos da bolinha)
         val hasTapText = has("TOQUE RAPIDO", "TOQUE RAPID", "T0QUE RAPID", "TOQUE")
         val hasBarTrack = hasVerticalBarTrack(bitmap)
         val hasBarDot = hasGlowingTapDot(bitmap, 0.585f, 0.655f) || hasGlowingTapDot(bitmap, 0.585f, 0.580f)
         val hasCircleDot = hasGlowingTapDot(bitmap, 0.675f, 0.490f) && hasGlowingTapDot(bitmap, 0.625f, 0.490f)
 
-        if (hasTapText || (hasBarTrack && hasBarDot) || (hasTapText && hasCircleDot)) {
+        if (hasTapText || (hasBarTrack && hasBarDot) || hasCircleDot) {
             val isVerticalBar = hasBarTrack || (hasBarDot && !hasCircleDot)
             return if (isVerticalBar) {
                 MiniGameHint(kind = MiniGameKind.BAR, targetPoint = NormPoint(0.585f, 0.655f))
@@ -660,4 +654,5 @@ class ScreenCaptureAnalyzer {
             GearCardInfo(index = idx, centerX = cx, name = name)
         }
     }
+
 }

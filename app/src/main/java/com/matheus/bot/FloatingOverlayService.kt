@@ -9,7 +9,9 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.graphics.Bitmap
+import androidx.core.graphics.createBitmap
 import android.graphics.Color
+import androidx.core.graphics.toColorInt
 import android.graphics.PixelFormat
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -24,12 +26,14 @@ import android.os.IBinder
 import android.os.Looper
 import android.text.TextUtils
 import android.util.TypedValue
+import java.util.Locale
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.TextView
 import kotlinx.coroutines.*
+import kotlin.time.Duration.Companion.milliseconds
 
 class FloatingOverlayService : Service() {
 
@@ -147,7 +151,7 @@ class FloatingOverlayService : Service() {
 
         val specialTimer = TextView(this).apply {
             text = "Ult. esp: -"
-            setTextColor(Color.parseColor("#93C5FD"))
+            setTextColor("#93C5FD".toColorInt())
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 6.6f)
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
@@ -161,7 +165,7 @@ class FloatingOverlayService : Service() {
             gravity = Gravity.CENTER_VERTICAL
         }
 
-        val toggleBtn = createMiniPill("Play", Color.parseColor("#2563EB")).apply {
+        val toggleBtn = createMiniPill("Play", "#2563EB".toColorInt()).apply {
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -175,12 +179,12 @@ class FloatingOverlayService : Service() {
                     }
                     isPaused = false
                     text = "Pausa"
-                    background = pillBg(Color.parseColor("#D97706"))
+                    background = pillBg("#D97706".toColorInt())
                     info.text = "Lendo tela..."
                 } else {
                     isPaused = true
                     text = "Play"
-                    background = pillBg(Color.parseColor("#2563EB"))
+                    background = pillBg("#2563EB".toColorInt())
                     info.text = "Pausado (${brain.state.fightsStarted})"
                     updateDebugHud(
                         screen = "Pausado (${brain.state.fightsStarted})",
@@ -193,7 +197,7 @@ class FloatingOverlayService : Service() {
         }
         playPauseBtn = toggleBtn
 
-        val exitBtn = createMiniPill("Sair", Color.parseColor("#374151")).apply {
+        val exitBtn = createMiniPill("Sair", "#374151".toColorInt()).apply {
             setOnClickListener { stopSelf() }
         }
 
@@ -215,10 +219,8 @@ class FloatingOverlayService : Service() {
             gravity = Gravity.TOP or Gravity.START
             x = dp(6)
             y = dp(6)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                layoutInDisplayCutoutMode =
-                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
-            }
+            layoutInDisplayCutoutMode =
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
         }
         windowManager?.addView(container, params)
     }
@@ -261,7 +263,7 @@ class FloatingOverlayService : Service() {
 
         val header = TextView(this).apply {
             text = "BOT ▼"
-            setTextColor(Color.parseColor("#93C5FD"))
+            setTextColor("#93C5FD".toColorInt())
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 7.2f)
             typeface = Typeface.MONOSPACE
             setTypeface(typeface, Typeface.BOLD)
@@ -303,10 +305,8 @@ class FloatingOverlayService : Service() {
             gravity = Gravity.TOP or Gravity.END
             x = dp(6)
             y = dp(6)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                layoutInDisplayCutoutMode =
-                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
-            }
+            layoutInDisplayCutoutMode =
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
         }
 
         val toggleDebugTab = {
@@ -327,7 +327,7 @@ class FloatingOverlayService : Service() {
     private fun createDebugLine(initial: String, hexColor: String): TextView {
         return TextView(this).apply {
             text = initial
-            setTextColor(Color.parseColor(hexColor))
+            setTextColor(hexColor.toColorInt())
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 6.4f)
             typeface = Typeface.MONOSPACE
             maxLines = 1
@@ -371,14 +371,14 @@ class FloatingOverlayService : Service() {
             while (isActive) {
                 try {
                     if (isPaused) {
-                        delay(250L)
+                        delay(250.milliseconds)
                         continue
                     }
 
                     val bounds = windowManager?.currentWindowMetrics?.bounds
                     if (bounds != null && (bounds.width() != captureWidth || bounds.height() != captureHeight)) {
                         withContext(Dispatchers.Main) { setupVirtualDisplay() }
-                        delay(250L)
+                        delay(250.milliseconds)
                         continue
                     }
 
@@ -391,7 +391,7 @@ class FloatingOverlayService : Service() {
                             ocr = "-",
                             sensors = "-"
                         )
-                        delay(600L)
+                        delay(600.milliseconds)
                         continue
                     }
 
@@ -403,7 +403,7 @@ class FloatingOverlayService : Service() {
                             ocr = "-",
                             sensors = "-"
                         )
-                        delay(500L)
+                        delay(500.milliseconds)
                         continue
                     }
 
@@ -415,12 +415,12 @@ class FloatingOverlayService : Service() {
                     } else {
                         val bitmap = acquireLatestBitmap()
                         if (bitmap == null) {
-                            delay(50L)
+                            delay(50.milliseconds)
                             continue
                         }
                         val now = System.currentTimeMillis()
                         try {
-                            analyzer.analyze(bitmap, now, config)
+                            analyzer.analyze(bitmap, now)
                         } finally {
                             if (!bitmap.isRecycled) bitmap.recycle()
                         }
@@ -458,7 +458,7 @@ class FloatingOverlayService : Service() {
                         ocr = "-",
                         sensors = "-"
                     )
-                    delay(800L)
+                    delay(800.milliseconds)
                 }
             }
         }
@@ -476,32 +476,22 @@ class FloatingOverlayService : Service() {
         }
     }
 
-    private suspend fun captureSnapshot(config: BotConfig): ScreenSnapshot? {
+    private suspend fun captureSnapshot(): ScreenSnapshot? {
         val bitmap = acquireLatestBitmap() ?: return null
         val now = System.currentTimeMillis()
         return try {
-            analyzer.analyze(bitmap, now, config)
+            analyzer.analyze(bitmap, now)
         } finally {
             if (!bitmap.isRecycled) bitmap.recycle()
         }
     }
 
-    private suspend fun shouldInterruptCombo(config: BotConfig): Boolean {
-        if (isPaused) return true
-        val snap = captureSnapshot(config) ?: return false
-        val interrupt = !snap.isCombatHudDetected ||
-            snap.detectedMiniGame != MiniGameKind.NONE
-        if (interrupt) {
-            pendingSnapshot = snap
-        }
-        return interrupt
-    }
 
     private suspend fun executeAction(action: ScreenAction, driver: GestureDriver, config: BotConfig) {
         when (action) {
             is ScreenAction.Tap -> {
                 driver.tap(action.point)
-                delay(action.postDelayMs)
+                delay(action.postDelayMs.milliseconds)
             }
             is ScreenAction.Swipe -> {
                 if (action.isCardDrag) {
@@ -509,11 +499,11 @@ class FloatingOverlayService : Service() {
                 } else {
                     driver.swipe(action.start, action.end, action.durationMs)
                 }
-                delay(action.postDelayMs)
+                delay(action.postDelayMs.milliseconds)
             }
             is ScreenAction.TriggerPower -> {
                 driver.tap(action.point)
-                if (waitAndProbeMiniGame(config)) {
+                if (waitAndProbeMiniGame()) {
                     lastSpecialTriggeredAtMs = System.currentTimeMillis()
                 }
             }
@@ -532,16 +522,16 @@ class FloatingOverlayService : Service() {
                     val spent = System.currentTimeMillis() - stepStart
                     val waitNext = (plan.intervalBetweenStartsMs - spent).coerceAtLeast(0L)
                     if (waitNext > 0L) {
-                        delay(waitNext)
+                        delay(waitNext.milliseconds)
                     }
                     step++
                 }
 
-                // Aguarda 100ms apos terminar o combo antes de verificar/disparar o especial
-                delay(PowerPolicy.POST_COMBO_POWER_DELAY_MS)
+                // Aguarda 300ms (POST_COMBO_POWER_DELAY_MS) apos terminar o combo antes de verificar/disparar o especial
+                delay(PowerPolicy.POST_COMBO_POWER_DELAY_MS.milliseconds)
                 if (isPaused) return
 
-                val postComboSnap = captureSnapshot(config)
+                val postComboSnap = captureSnapshot()
                 if (postComboSnap != null) {
                     if (!postComboSnap.isCombatHudDetected || postComboSnap.detectedMiniGame != MiniGameKind.NONE) {
                         pendingSnapshot = postComboSnap
@@ -555,7 +545,7 @@ class FloatingOverlayService : Service() {
                             debugActionText?.text = "Ação: Poder $index (pós-combo)"
                         }
                         driver.tap(point)
-                        if (waitAndProbeMiniGame(config)) {
+                        if (waitAndProbeMiniGame()) {
                             lastSpecialTriggeredAtMs = System.currentTimeMillis()
                             updateHud(screenInfo)
                         }
@@ -568,18 +558,18 @@ class FloatingOverlayService : Service() {
                 while (restRemaining > 0L) {
                     if (isPaused) return
                     val chunk = restRemaining.coerceAtMost(25L)
-                    delay(chunk)
+                    delay(chunk.milliseconds)
                     restRemaining -= chunk
                 }
             }
             is ScreenAction.Wait -> {
-                delay(action.delayMs)
+                delay(action.delayMs.milliseconds)
             }
             is ScreenAction.Stop -> {
                 isPaused = true
                 withContext(Dispatchers.Main) {
                     playPauseBtn?.text = "Play"
-                    playPauseBtn?.background = pillBg(Color.parseColor("#2563EB"))
+                    playPauseBtn?.background = pillBg("#2563EB".toColorInt())
                     statusText?.text = action.uiMessage
                     debugActionText?.text = "Ação: ${action.uiMessage}"
                 }
@@ -596,7 +586,7 @@ class FloatingOverlayService : Service() {
             val rowStride = plane.rowStride
             if (pixelStride <= 0 || image.width <= 0 || image.height <= 0) return null
             val rowPadding = (rowStride - pixelStride * image.width).coerceAtLeast(0)
-            val bmp = Bitmap.createBitmap(
+            val bmp = createBitmap(
                 image.width + rowPadding / pixelStride,
                 image.height,
                 Bitmap.Config.ARGB_8888
@@ -620,7 +610,7 @@ class FloatingOverlayService : Service() {
         val limitMs = ConfigStore.load(this).power1AfterSec * 2200L; if (limitMs > 0L && lastSpecialTriggeredAtMs > 0L && (System.currentTimeMillis() - lastSpecialTriggeredAtMs) >= limitMs) { lastSpecialTriggeredAtMs = 0L }; val lastAt = lastSpecialTriggeredAtMs
         val timerLabel = if (lastAt > 0L) {
             val elapsedSec = ((System.currentTimeMillis() - lastAt).coerceAtLeast(0L)) / 1000.0
-            String.format(java.util.Locale.US, "Ult. esp: %.1fs", elapsedSec)
+            String.format(Locale.US, "Ult. esp: %.1fs", elapsedSec)
         } else {
             "Ult. esp: -"
         }
@@ -668,11 +658,11 @@ class FloatingOverlayService : Service() {
         super.onDestroy()
     }
 
-    private suspend fun waitAndProbeMiniGame(config: BotConfig): Boolean {
+    private suspend fun waitAndProbeMiniGame(): Boolean {
         repeat(16) {
             if (isPaused) return false
-            delay(PowerPolicy.MINIGAME_POLL_INTERVAL_MS)
-            val probe = captureSnapshot(config)
+            delay(PowerPolicy.MINIGAME_POLL_INTERVAL_MS.milliseconds)
+            val probe = captureSnapshot()
             if (probe != null && (!probe.isCombatHudDetected || probe.detectedMiniGame != MiniGameKind.NONE)) {
                 pendingSnapshot = probe
                 return true

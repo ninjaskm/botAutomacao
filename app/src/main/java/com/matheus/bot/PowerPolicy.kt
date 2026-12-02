@@ -30,9 +30,8 @@ class PowerAttemptGuard(
 object PowerPolicy {
     const val EV_WINDOW_DURATION_MS = 5000L
     const val POST_COMBO_POWER_DELAY_MS = 300L
-    const val COMBO_PAUSE_AFTER_POWER_MS = 130L
     const val MINIGAME_POLL_INTERVAL_MS = 55L
-    const val MINIGAME_EXECUTION_LIMIT_MS = 2700L
+    const val MINIGAME_EXECUTION_LIMIT_MS = 2600L
 
     val attemptGuard = PowerAttemptGuard()
 
@@ -54,8 +53,11 @@ object PowerPolicy {
 
         val valid = config.validated()
         val threshold = valid.powerPct / 100f
+        val resetCycleMs = valid.power1AfterSec * 2200L
         val elapsedSec = if (state.combatStartedAtMs > 0L) {
-            ((screen.timestampMs - state.combatStartedAtMs) / 1000L).coerceAtLeast(0L)
+            val rawMs = (screen.timestampMs - state.combatStartedAtMs).coerceAtLeast(0L)
+            val effectiveMs = if (resetCycleMs > 0L) rawMs % resetCycleMs else rawMs
+            effectiveMs / 1000L
         } else {
             0L
         }

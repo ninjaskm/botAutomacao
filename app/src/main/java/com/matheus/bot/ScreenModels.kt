@@ -160,13 +160,6 @@ data class BotRuntimeState(
     val statusMessage: String = "Aguardando inÃ­cio"
 )
 
-data class BrainDebugSnapshot(
-    val currentScreen: Sc,
-    val actionSummary: String,
-    val fightsStarted: Int,
-    val isPaused: Boolean,
-    val statusMessage: String
-)
 
 sealed interface ScreenAction {
     data class Tap(val point: NormPoint, val label: String, val reason: String, val postDelayMs: Long = 280L) : ScreenAction

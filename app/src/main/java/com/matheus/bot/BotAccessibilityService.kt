@@ -1,6 +1,7 @@
 package com.matheus.bot
 
 import android.accessibilityservice.AccessibilityService
+import android.annotation.SuppressLint
 import android.accessibilityservice.GestureDescription
 import android.graphics.Path
 import android.os.Handler
@@ -10,6 +11,7 @@ import android.view.accessibility.AccessibilityEvent
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 
+@SuppressLint("AccessibilityPolicy")
 class BotAccessibilityService : AccessibilityService(), GestureDriver {
 
     companion object {

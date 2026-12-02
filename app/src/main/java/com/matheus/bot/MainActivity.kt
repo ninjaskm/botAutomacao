@@ -5,11 +5,12 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
+import androidx.core.graphics.toColorInt
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.media.projection.MediaProjectionConfig
 import android.media.projection.MediaProjectionManager
-import android.net.Uri
+import androidx.core.net.toUri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
@@ -65,13 +66,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val saved = ConfigStore.load(this)
 
-        val bgPage = Color.parseColor("#121318")
-        val bgCard = Color.parseColor("#1C1E26")
-        val bgInput = Color.parseColor("#262934")
-        val textPrimary = Color.parseColor("#F3F4F6")
-        val textSecondary = Color.parseColor("#9CA3AF")
-        val accentBlue = Color.parseColor("#3B82F6")
-        val accentGreen = Color.parseColor("#10B981")
+        val bgPage = "#121318".toColorInt()
+        val bgCard = "#1C1E26".toColorInt()
+        val bgInput = "#262934".toColorInt()
+        val textPrimary = "#F3F4F6".toColorInt()
+        val textSecondary = "#9CA3AF".toColorInt()
+        val accentBlue = "#3B82F6".toColorInt()
+        val accentGreen = "#10B981".toColorInt()
 
         val scroll = ScrollView(this).apply {
             setBackgroundColor(bgPage)
@@ -123,7 +124,7 @@ class MainActivity : ComponentActivity() {
 
         val permCard = createCard(bgCard)
         stepBadge = TextView(this).apply {
-            setTextColor(Color.parseColor("#93C5FD"))
+            setTextColor("#93C5FD".toColorInt())
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
@@ -406,7 +407,7 @@ class MainActivity : ComponentActivity() {
             MissingPermissionStep.OVERLAY -> {
                 val intent = Intent(
                     Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                    Uri.parse("package:$packageName")
+                    "package:$packageName".toUri()
                 )
                 startActivity(intent)
             }

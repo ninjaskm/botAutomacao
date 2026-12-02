@@ -130,7 +130,7 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
     }
 
     override fun matches(screen: ScreenSnapshot): Boolean {
-        return if (emptyMode) isCreateTeamScreen(screen) else isSubstitutionsScreen(screen)
+        return (emptyMode && isCreateTeamScreen(screen)) || (!emptyMode && isSubstitutionsScreen(screen))
     }
 
     private fun resolveConfirmCriePoint(screen: ScreenSnapshot): NormPoint {
@@ -197,7 +197,7 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
         val sinceLastGesture = screen.timestampMs - state.lastGestureAtMs
         if (state.sameCardDragAttempts > 0 && state.lastGestureAtMs > 0L && sinceLastGesture < EQUIP_PAUSE_MS) {
             return ScreenAction.Wait(
-                "Pausa de 2s consolidando personagem no slot",
+                "Pausa de 1.6s consolidando personagem no slot",
                 delayMs = (EQUIP_PAUSE_MS - sinceLastGesture).coerceAtLeast(150L)
             )
         }
@@ -264,7 +264,7 @@ class TeamScreen(private val emptyMode: Boolean) : ScreenModule {
                     }
                     .mapNotNull { card -> matchScore(card, target)?.let { card to it } }
                     .sortedWith(
-                        compareBy<Pair<RosterCardInfo, Int>>(
+                        compareBy(
                             { it.second },
                             { it.first.centerX }
                         )

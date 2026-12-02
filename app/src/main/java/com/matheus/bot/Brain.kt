@@ -50,8 +50,8 @@ class Brain(
                 if (completedFights > state.fightsStarted || (parsedFightNum == 1 && state.fightsStarted > 1)) {
                     state = state.copy(
                         fightsStarted = completedFights,
-                        hasBackupTeamAvailable = if (parsedFightNum == 1) true else state.hasBackupTeamAvailable,
-                        usingBackupTeam = if (parsedFightNum == 1) false else state.usingBackupTeam
+                        hasBackupTeamAvailable = (parsedFightNum == 1) || state.hasBackupTeamAvailable,
+                        usingBackupTeam = (parsedFightNum != 1) && state.usingBackupTeam
                     )
                 }
             }
@@ -243,7 +243,7 @@ class Brain(
 
                 state = state.copy(
                     lastGestureAtMs = nowMs,
-                    ghostZoneSwipedThisEntry = if (screenId == Sc.ZONA_FANTASMA) true else state.ghostZoneSwipedThisEntry,
+                    ghostZoneSwipedThisEntry = (screenId == Sc.ZONA_FANTASMA) || state.ghostZoneSwipedThisEntry,
                     sameCardDragAttempts = nextAttempts,
                     rosterSkipOffset = nextSkip,
                     sweepDirectionForward = if (invert) !state.sweepDirectionForward else state.sweepDirectionForward,
@@ -282,13 +282,4 @@ class Brain(
         }
     }
 
-    fun debugSnapshot(lastScreen: Sc, lastAction: ScreenAction, isPaused: Boolean): BrainDebugSnapshot {
-        return BrainDebugSnapshot(
-            currentScreen = lastScreen,
-            actionSummary = lastAction::class.simpleName ?: "None",
-            fightsStarted = state.fightsStarted,
-            isPaused = isPaused,
-            statusMessage = state.statusMessage
-        )
-    }
 }

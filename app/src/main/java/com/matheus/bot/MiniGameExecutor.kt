@@ -2,6 +2,7 @@ package com.matheus.bot
 
 import android.graphics.Bitmap
 import android.graphics.Color
+import androidx.core.graphics.get
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 
@@ -132,7 +133,7 @@ object MiniGameExecutor {
         for (y in yStart..yEnd step 2) {
             var rowEnergy = 0f
             for (x in listOf(xLeft, xCenter, xRight)) {
-                val c = bitmap.getPixel(x, y)
+                val c = bitmap[x, y]
                 val r = Color.red(c) / 255f
                 val g = Color.green(c) / 255f
                 val b = Color.blue(c) / 255f
@@ -186,7 +187,7 @@ object MiniGameExecutor {
         fun blueWhiteEnergy(nx: Float, ny: Float): Float {
             val x = (nx * (bitmap.width - 1)).toInt().coerceIn(0, bitmap.width - 1)
             val y = (ny * (bitmap.height - 1)).toInt().coerceIn(0, bitmap.height - 1)
-            val c = bitmap.getPixel(x, y)
+            val c = bitmap[x, y]
             val r = Color.red(c) / 255f
             val g = Color.green(c) / 255f
             val b = Color.blue(c) / 255f

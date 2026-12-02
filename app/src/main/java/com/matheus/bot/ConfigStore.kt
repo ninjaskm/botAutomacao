@@ -1,31 +1,32 @@
 package com.matheus.bot
 
 import android.content.Context
+import androidx.core.content.edit
 
 object ConfigStore {
     private const val PREFS = "bot_config_prefs"
 
     fun save(context: Context, config: BotConfig) {
         val v = config.validated()
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .putInt("fightTarget", v.fightTarget)
-            .putInt("power1AfterSec", v.power1AfterSec)
-            .putBoolean("usePower1", v.usePower1)
-            .putBoolean("usePower2", v.usePower2)
-            .putBoolean("usePower3", v.usePower3)
-            .putInt("powerPct", v.powerPct)
-            .putInt("comboSwipesPerCycle", v.comboSwipesPerCycle)
-            .putInt("comboSwipeDurationMs", v.comboSwipeDurationMs)
-            .putInt("comboSwipeIntervalMs", v.comboSwipeIntervalMs)
-            .putInt("comboCycleMs", v.comboCycleMs)
-            .putInt("phaseSec", v.phaseSec)
-            .putInt("equipmentPhaseSec", v.equipmentPhaseSec)
-            .putBoolean("barGame", v.barGame)
-            .putString("team1Heroes", v.team1Heroes)
-            .putString("team2Heroes", v.team2Heroes)
-            .putString("team1Gears", v.team1Gears)
-            .putString("team2Gears", v.team2Gears)
-            .commit()
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit(commit = true) {
+            putInt("fightTarget", v.fightTarget)
+            putInt("power1AfterSec", v.power1AfterSec)
+            putBoolean("usePower1", v.usePower1)
+            putBoolean("usePower2", v.usePower2)
+            putBoolean("usePower3", v.usePower3)
+            putInt("powerPct", v.powerPct)
+            putInt("comboSwipesPerCycle", v.comboSwipesPerCycle)
+            putInt("comboSwipeDurationMs", v.comboSwipeDurationMs)
+            putInt("comboSwipeIntervalMs", v.comboSwipeIntervalMs)
+            putInt("comboCycleMs", v.comboCycleMs)
+            putInt("phaseSec", v.phaseSec)
+            putInt("equipmentPhaseSec", v.equipmentPhaseSec)
+            putBoolean("barGame", v.barGame)
+            putString("team1Heroes", v.team1Heroes)
+            putString("team2Heroes", v.team2Heroes)
+            putString("team1Gears", v.team1Gears)
+            putString("team2Gears", v.team2Gears)
+        }
     }
 
     fun load(context: Context): BotConfig {
