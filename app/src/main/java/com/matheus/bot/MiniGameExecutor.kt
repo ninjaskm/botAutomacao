@@ -174,12 +174,12 @@ object MiniGameExecutor {
                 }
             }
             val (start, end) = arrowVector(currentDir)
-            gestureDriver.swipe(start, end, durationMs = 60L)
-            if (System.currentTimeMillis() < deadline) {
-                delay(15L)
-                gestureDriver.swipe(start, end, durationMs = 60L)
+            repeat(6) { idx ->
+                if (System.currentTimeMillis() >= deadline) return@repeat
+                if (idx > 0) delay(3L)
+                gestureDriver.swipe(start, end, durationMs = 22L)
             }
-            delay(20L)
+            delay(4L)
         }
     }
 

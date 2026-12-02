@@ -267,40 +267,51 @@ class ScreenCaptureAnalyzer {
             )
         }.sortedBy { it.centerX }
     }
-
     private fun measurePowerByDigitsAndColor(
         bitmap: Bitmap,
         rawWords: List<OcrWord>
     ): FloatArray {
-        // Ordem real no HUD do jogo (esquerda -> direita) com validacao em cascata (P1 -> P2 -> Ult):
-        // Ult/Poder 3 (0.115f), Poder 2 (0.230f), Poder 1 (0.340f)
-        // Retorno: result[0]=Poder 1, result[1]=Poder 2, result[2]=Poder 3 (Ult)
+        // Posicao real das 3 caixas no rodape (da direita para a esquerda):
+        // Poder 1: centro x = 0.342 (faixa 0.290..0.395)
+        // Poder 2: centro x = 0.230 (faixa 0.175..0.285)
+        // Poder 3 (Ult): centro x = 0.110 (faixa 0.045..0.165)
         val slots = listOf(
-            Triple(3, 0.115f, 0.055f..0.175f),
+            Triple(1, 0.342f, 0.290f..0.395f),
             Triple(2, 0.230f, 0.175f..0.285f),
-            Triple(1, 0.340f, 0.285f..0.395f)
+            Triple(3, 0.110f, 0.045f..0.165f)
         )
 
         val result = FloatArray(3)
 
         for ((powerIndex, centerX, xRange) in slots) {
-            val badgeScore = measureRedPurpleScore(bitmap, centerX, isUlt = (powerIndex == 3))
             val prevReady = when (powerIndex) {
                 1 -> true
-                2 -> result[0] >= 0.90f
-                3 -> result[0] >= 0.90f && result[1] >= 0.90f
+                2 -> result[0] >= 0.95f
+                3 -> result[0] >= 0.95f && result[1] >= 0.95f
                 else -> false
             }
-            val combined = if (!prevReady) {
-                (badgeScore * 1.1f).coerceIn(0f, 0.40f)
-            } else if (powerIndex == 3) {
-                if (badgeScore >= 0.24f) 1.0f else (badgeScore * 1.3f).coerceIn(0f, 0.45f)
-            } else {
-                val digitDetected = hasBottomPowerDigit(rawWords, powerIndex, xRange)
-                val isReady = (digitDetected && badgeScore >= 0.11f) || (badgeScore >= 0.15f)
-                if (isReady) 1.0f else (badgeScore * 1.2f).coerceIn(0f, 0.45f)
+
+            if (!prevReady) {
+                result[powerIndex - 1] = 0f
+                continue
             }
-            result[powerIndex - 1] = combined
+
+            val badgeScore = measureCenterBadgeScore(bitmap, centerX)
+            val digitDetected = hasBottomPowerDigit(rawWords, powerIndex, xRange)
+
+            // No print real, quando carregado, o centro da caixa exibe o emblema roxo/vermelho (badgeScore >= 0.12)
+            // Enquanto vazio/carregando (como a caixa da esquerda), badgeScore fica ~0.00
+            val isReady = if (powerIndex == 3) {
+                badgeScore >= 0.18f || (digitDetected && badgeScore >= 0.12f)
+            } else {
+                (digitDetected && badgeScore >= 0.08f) || badgeScore >= 0.12f
+            }
+
+            result[powerIndex - 1] = if (isReady) {
+                1.0f
+            } else {
+                (badgeScore / 0.14f).coerceIn(0f, 0.90f)
+            }
         }
 
         return result
@@ -319,22 +330,18 @@ class ScreenCaptureAnalyzer {
         }
 
         return rawWords.any { w ->
-            w.bounds.centerY in 0.83f..0.98f &&
+            w.bounds.centerY in 0.85f..0.97f &&
                 w.bounds.centerX in xRange &&
                 w.normalized.trim() in validTokens
         }
     }
 
-    private fun measureRedPurpleScore(bitmap: Bitmap, centerX: Float, isUlt: Boolean = false): Float {
-        var totalSamples = 0
-        var activeHits = 0f
-
-        val dxOffsets = if (isUlt) {
-            listOf(-0.032f, -0.022f, -0.012f, 0.012f, 0.022f, 0.032f)
-        } else {
-            listOf(-0.026f, -0.019f, -0.013f, 0.013f, 0.019f, 0.026f)
-        }
-        val dyOffsets = listOf(0.890f, 0.902f, 0.914f, 0.926f)
+    private fun measureCenterBadgeScore(bitmap: Bitmap, centerX: Float): Float {
+        // Amostra o miolo do losango onde aparecem o fundo roxo/lilás e o raio/numero vermelho
+        val dxOffsets = listOf(-0.018f, -0.012f, -0.006f, 0.0f, 0.006f, 0.012f, 0.018f)
+        val dyOffsets = listOf(0.896f, 0.906f, 0.916f, 0.926f)
+        var hits = 0f
+        var total = 0
 
         for (dx in dxOffsets) {
             for (ny in dyOffsets) {
@@ -342,25 +349,25 @@ class ScreenCaptureAnalyzer {
                 val r = Color.red(c) / 255f
                 val g = Color.green(c) / 255f
                 val b = Color.blue(c) / 255f
-                totalSamples++
+                total++
 
-                // Apenas roxo/magenta real do emblema (b > g) ou vermelho puro do icone (r > g e r > b)
-                // Sem isBrightDigitCore para nunca confundir o reflexo branco/cinza da barra vazia
-                val isPurpleBadge = b >= 0.36f && r >= 0.26f && (b - g) >= 0.12f
-                val isCrimsonBadge = r >= 0.48f && (r - g) >= 0.22f && (r - b) >= 0.12f
-                val isAmberGlow = r >= 0.65f && g >= 0.35f && b <= 0.28f && (r - b) >= 0.38f
+                // Fundo roxo/magenta do losango ativo (b e r maiores que g)
+                val isPurpleEmblem = b >= 0.34f && r >= 0.26f && (b - g) >= 0.10f
+                // Raio / numero vermelho vivo dentro do losango ativo
+                val isCrimsonIcon = r >= 0.45f && (r - g) >= 0.18f && (r - b) >= 0.08f
+                // Brilho dourado/laranja quando o Ult (3) esta cheio
+                val isGoldUlt = r >= 0.62f && g >= 0.34f && b <= 0.28f && (r - b) >= 0.34f
 
-                when {
-                    isPurpleBadge -> activeHits += 1.0f
-                    isCrimsonBadge -> activeHits += 1.35f
-                    isAmberGlow -> activeHits += 0.90f
+                if (isPurpleEmblem || isCrimsonIcon || isGoldUlt) {
+                    hits += 1f
                 }
             }
         }
 
-        if (totalSamples == 0) return 0f
-        return (activeHits / totalSamples.toFloat()).coerceIn(0f, 1f)
+        return if (total == 0) 0f else (hits / total.toFloat()).coerceIn(0f, 1f)
     }
+
+
 
     private fun detectMiniGame(
         bitmap: Bitmap,

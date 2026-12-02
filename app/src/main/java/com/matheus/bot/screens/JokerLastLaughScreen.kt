@@ -1,21 +1,34 @@
-﻿package com.matheus.bot.screens
+package com.matheus.bot.screens
 
 import com.matheus.bot.*
 
 class JokerLastLaughScreen : ScreenModule {
     override val id: Sc = Sc.CORINGA_LAST_LAUGH
 
+    @Volatile private var cardIndex: Int = 0
+
+    private val cardPoints = listOf(
+        NormPoint(0.30f, 0.30f),
+        NormPoint(0.68f, 0.30f),
+        NormPoint(0.30f, 0.52f),
+        NormPoint(0.68f, 0.52f),
+        NormPoint(0.30f, 0.74f),
+        NormPoint(0.68f, 0.74f)
+    )
+
     override fun matches(screen: ScreenSnapshot): Boolean {
         return screen.isJokerLastLaughDetected ||
-            screen.hasWord("LAST", "LAUGH", xRange = 0.72f..0.95f)
+            screen.hasWord("LAST", "LAUGH", xRange = 0.70f..0.96f)
     }
 
     override fun decide(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction {
+        val pt = cardPoints[cardIndex % cardPoints.size]
+        cardIndex++
         return ScreenAction.Tap(
-            point = NormPoint(0.31f, 0.50f),
-            label = "LAST_LAUGH_CARD",
-            reason = "Resgatar carta Coringa (3s)",
-            postDelayMs = 3000L
+            point = pt,
+            label = "LAST_LAUGH_CARD_$cardIndex",
+            reason = "Resgatar carta Coringa #${(cardIndex - 1) % cardPoints.size + 1}",
+            postDelayMs = 1800L
         )
     }
 }

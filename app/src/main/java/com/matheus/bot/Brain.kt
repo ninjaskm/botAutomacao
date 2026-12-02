@@ -47,7 +47,7 @@ class Brain(
             if (parsedFightNum != null && parsedFightNum >= 1) {
                 val completedFights = (parsedFightNum - 1).coerceAtLeast(0)
                 // Atualiza se avancou no jogo OU se uma nova run comecou na luta 1 enquanto o bot estava preso em luta antiga
-                if (completedFights > state.fightsStarted || (parsedFightNum == 1 && state.fightsStarted > 1)) {
+                if (completedFights != state.fightsStarted) {
                     state = state.copy(
                         fightsStarted = completedFights,
                         hasBackupTeamAvailable = (parsedFightNum == 1) || state.hasBackupTeamAvailable,
@@ -91,12 +91,13 @@ class Brain(
         val hasPostCombatWord = screen.hasWord(
             "VITORIA", "DERROTA", "GANHOU", "AVANCAR", "CONTINUAR",
             "RECEBER", "COLETAR", "FECHAR", "SOBREVIVENTE",
-            "PARTIDA", "LAST", "ZONA FANTASMA", "VOLTAR"
+            "PARTIDA", "LAST", "ZONA FANTASMA", "VOLTAR",
+            "PROXIMA", "RECOMPENSA", "CREDITOS", "RODADA", "NOCAUTE", "FIM DE JOGO"
         )
         val inCombatGraceWindow = module.id == Sc.DESCONHECIDA &&
             !hasPostCombatWord &&
             state.lastCombatSeenAtMs > 0L &&
-            (screen.timestampMs - state.lastCombatSeenAtMs) <= 3000L
+            (screen.timestampMs - state.lastCombatSeenAtMs) <= 1200L
 
         val effectiveModule = if (inCombatGraceWindow) {
             classifier.getById(Sc.COMBATE)

@@ -427,6 +427,7 @@ class FloatingOverlayService : Service() {
                     }
 
                     val action = brain.step(snapshot, config)
+                    if (brain.state.combatStartedAtMs == 0L && lastSpecialTriggeredAtMs != 0L) { lastSpecialTriggeredAtMs = 0L }
                     val screenInfo = "L:${brain.state.fightsStarted} | ${brain.state.statusMessage}"
                     val actionInfo = describeAction(action)
                     val ocrWords = snapshot.words

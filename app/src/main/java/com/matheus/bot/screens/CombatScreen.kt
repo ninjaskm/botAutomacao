@@ -15,13 +15,13 @@ class CombatScreen(
             screen.hasWord("EQUIPAMENTO", "MELHORIAS DE SUPORTE", yRange = 0.0f..0.50f) ||
             screen.hasWord("PONTUACAO", xRange = 0.70f..0.96f, yRange = 0.20f..0.45f) ||
             screen.hasWord("VOLTAR", "CANCELAR", xRange = 0.0f..0.34f, yRange = 0.85f..1.0f) ||
-            screen.hasWord("CONTINUAR", "VITORIA", "DERROTA", yRange = 0.15f..0.95f) ||
+            screen.hasWord("CONTINUAR", "AVANCAR", "VITORIA", "DERROTA", yRange = 0.15f..0.95f) ||
             screen.hasWord("BATALHA", yRange = 0.0f..0.12f)
     }
 
     override fun matches(screen: ScreenSnapshot): Boolean {
-        if (screen.isCombatHudDetected) return true
         if (isCombatBlockedByMenu(screen)) return false
+        if (screen.isCombatHudDetected) return true
 
         val hasPauseExitHud = screen.hasWord("PAUSA", xRange = 0.0f..0.15f, yRange = 0.08f..0.22f) &&
             screen.hasWord("SAIR", xRange = 0.05f..0.20f, yRange = 0.08f..0.22f)
@@ -38,8 +38,8 @@ class CombatScreen(
             )
         }
 
-        if (screen.hasWord("VITORIA", "DERROTA", yRange = 0.04f..0.55f)) {
-            return ScreenAction.Wait("Fim de luta detectado; aguardando botão de avanço", delayMs = 350L)
+        if (screen.hasWord("VITORIA", "DERROTA", "NOCAUTE", yRange = 0.04f..0.55f)) {
+            return ScreenAction.Wait("Fim de luta detectado; aguardando botao de avanco", delayMs = 350L)
         }
 
         val plan = ComboPlan.calculate(config)
@@ -57,6 +57,6 @@ class CombatScreen(
             )
         }
 
-        return ScreenAction.Wait("Aguardando ação de combate", delayMs = 100L)
+        return ScreenAction.Wait("Aguardando acao de combate", delayMs = 100L)
     }
 }

@@ -18,9 +18,15 @@ class GhostZoneScreen : ScreenModule {
                 start = NormPoint(0.75f, 0.50f),
                 end = NormPoint(0.25f, 0.50f),
                 durationMs = 240L,
-                reason = "Avançar animação da Zona Fantasma (1x por entrada)"
+                reason = "Avancar animacao da Zona Fantasma",
+                postDelayMs = 700L
             )
         }
-        return ScreenAction.Wait("Aguardando saída da Zona Fantasma")
+        return ScreenAction.Tap(
+            point = NormPoint(0.50f, 0.88f),
+            label = "ZONA_FANTASMA_CONTINUAR",
+            reason = "Toque para sair da Zona Fantasma",
+            postDelayMs = 700L
+        )
     }
 }
