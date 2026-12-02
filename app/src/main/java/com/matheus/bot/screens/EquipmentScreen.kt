@@ -1,7 +1,6 @@
 package com.matheus.bot.screens
 
 import com.matheus.bot.*
-import kotlin.math.abs
 
 class EquipmentScreen : ScreenModule {
     override val id: Sc = Sc.EQUIPAMENTO
@@ -30,8 +29,6 @@ class EquipmentScreen : ScreenModule {
     @Volatile private var localSearchStartedAtMs: Long = 0L
     @Volatile private var localSearchForward: Boolean = true
 
-    private val slotCentersX = listOf(0.340f, 0.510f, 0.680f)
-
     private fun isOtherScreen(screen: ScreenSnapshot): Boolean {
         return screen.hasWord("SOBREVIVENTE", yRange = 0.0f..0.15f) ||
             screen.hasWord("PARAR E RECEBER", yRange = 0.75f..0.92f) ||
@@ -56,107 +53,6 @@ class EquipmentScreen : ScreenModule {
             (hasPontuacao && hasClassificar) ||
             hasEstrela ||
             hasConjunto
-    }
-
-    private fun normalizeLabel(raw: String): String {
-        return OcrWord.normalizeText(raw)
-            .replace(Regex("[^A-Z0-9 ]"), " ")
-            .replace(Regex("\\s+"), " ")
-            .trim()
-    }
-
-    private fun editDistance(a: String, b: String): Int {
-        val dp = IntArray(b.length + 1) { it }
-        for (i in 1..a.length) {
-            var prev = dp[0]
-            dp[0] = i
-            for (j in 1..b.length) {
-                val tmp = dp[j]
-                dp[j] = minOf(dp[j] + 1, dp[j - 1] + 1, prev + if (a[i - 1] == b[j - 1]) 0 else 1)
-                prev = tmp
-            }
-        }
-        return dp[b.length]
-    }
-
-    private fun sameGearToken(ocrTok: String, targetTok: String): Boolean {
-        if (ocrTok == targetTok) return true
-        if (ocrTok.length >= 4 && targetTok.startsWith(ocrTok)) return true
-        if (targetTok.length >= 4 && ocrTok.startsWith(targetTok)) return true
-        val minLen = minOf(ocrTok.length, targetTok.length)
-        val maxLen = maxOf(ocrTok.length, targetTok.length)
-        if (minLen < 4 || (maxLen - minLen) > 2) return false
-        val dist = editDistance(ocrTok, targetTok)
-        if (dist <= 1) return true
-        return minLen >= 5 && ocrTok.first() == targetTok.first() && dist <= 2
-    }
-
-    private fun matchesGearName(ocrText: String, targetGear: String): Boolean {
-        val ocrTokens = normalizeLabel(ocrText)
-            .split(" ")
-            .filter { it.length >= 3 }
-        val targetTokens = normalizeLabel(targetGear)
-            .split(" ")
-            .filter { it.length >= 3 && it !in setOf("DOS", "DAS", "COM", "PARA", "POR") }
-        if (ocrTokens.isEmpty() || targetTokens.isEmpty()) return false
-        val hits = targetTokens.count { t -> ocrTokens.any { o -> sameGearToken(o, t) } }
-        return hits >= maxOf(1, (targetTokens.size + 1) / 2)
-    }
-
-    private fun readTopSlotText(screen: ScreenSnapshot, slotCx: Float): String {
-        val fromSnapshot = screen.equippedTopGears.getOrNull(slotCentersX.indexOf(slotCx)).orEmpty()
-        if (fromSnapshot.isNotBlank()) return fromSnapshot
-
-        return screen.words
-            .filter { w ->
-                abs(w.bounds.centerX - slotCx) <= 0.070f &&
-                    w.bounds.centerY in 0.20f..0.47f &&
-                    w.normalized.length >= 2
-            }
-            .sortedWith(compareBy({ it.bounds.centerY }, { it.bounds.centerX }))
-            .joinToString(" ") { it.normalized }
-    }
-
-    private fun findVisibleTargetForSlot(
-        screen: ScreenSnapshot,
-        missingBySlot: List<Pair<Int, String>>
-    ): Triple<Int, String, Float>? {
-        // 1. Verifica primeiro as cartas ja agrupadas no ScreenSnapshot
-        for ((designatedSlotIdx, targetName) in missingBySlot) {
-            val card = screen.gearCards.firstOrNull { c ->
-                c.name.isNotBlank() && matchesGearName(c.name, targetName)
-            }
-            if (card != null) {
-                return Triple(designatedSlotIdx, targetName, card.centerX.coerceIn(0.09f, 0.89f))
-            }
-        }
-
-        // 2. Fallback por agrupamento horizontal das palavras na faixa inferior
-        val bottomWords = screen.words
-            .filter { it.bounds.centerY in 0.60f..0.86f && it.bounds.centerX in 0.06f..0.93f }
-            .sortedBy { it.bounds.centerX }
-        if (bottomWords.isEmpty()) return null
-
-        val clusters = mutableListOf<MutableList<OcrWord>>()
-        for (word in bottomWords) {
-            val lastCluster = clusters.lastOrNull()
-            if (lastCluster != null && abs(word.bounds.centerX - lastCluster.last().bounds.centerX) <= 0.080f) {
-                lastCluster.add(word)
-            } else {
-                clusters.add(mutableListOf(word))
-            }
-        }
-
-        for ((designatedSlotIdx, targetName) in missingBySlot) {
-            for (cluster in clusters) {
-                val cardText = cluster.joinToString(" ") { it.normalized }
-                if (matchesGearName(cardText, targetName)) {
-                    val avgX = cluster.map { it.bounds.centerX }.average().toFloat().coerceIn(0.09f, 0.89f)
-                    return Triple(designatedSlotIdx, targetName, avgX)
-                }
-            }
-        }
-        return null
     }
 
     override fun decide(screen: ScreenSnapshot, state: BotRuntimeState, config: BotConfig): ScreenAction {
@@ -194,16 +90,15 @@ class EquipmentScreen : ScreenModule {
         val rawSlotSpecs: List<String> = teamGears.getOrNull(charSlot).orEmpty().take(3)
         val desiredGears: List<String> = rawSlotSpecs.map { it.trim() }.filter { it.isNotEmpty() }
 
-        val slotTexts = slotCentersX.map { readTopSlotText(screen, it) }
+        val slotTexts = GearCardLocator.slotCentersX.map { GearCardLocator.readTopSlotText(screen, it) }
 
         if (desiredGears.isNotEmpty()) {
-            // 1. Mapeia cada equipamento faltante ao seu slot designado (indice 0, 1 ou 2)
             val missingBySlot: List<Pair<Int, String>> = rawSlotSpecs.mapIndexedNotNull { slotIdx, gear ->
                 val clean = gear.trim()
                 if (clean.isEmpty()) {
                     null
                 } else {
-                    val alreadyEquipped = slotTexts.any { txt -> txt.isNotBlank() && matchesGearName(txt, clean) }
+                    val alreadyEquipped = slotTexts.any { txt -> txt.isNotBlank() && GearMatching.matchesGearName(txt, clean) }
                     if (alreadyEquipped) null else (slotIdx to clean)
                 }
             }
@@ -223,20 +118,19 @@ class EquipmentScreen : ScreenModule {
                 )
             }
 
-            // 2. Leu um equipamento procurado: arrasta direto para o slot designado (sobrescrevendo se houver item errado)
-            val foundCard = findVisibleTargetForSlot(screen, missingBySlot)
+            val foundCard = GearCardLocator.findVisibleTargetForSlot(screen, missingBySlot)
             if (foundCard != null && actionAttempts < 15) {
                 val (designatedSlotIdx, gearName, cardX) = foundCard
                 val designatedText = slotTexts.getOrNull(designatedSlotIdx).orEmpty()
                 val designatedHasDesired = designatedText.isNotBlank() &&
-                    desiredGears.any { matchesGearName(designatedText, it) }
+                    desiredGears.any { GearMatching.matchesGearName(designatedText, it) }
 
                 val destSlotIdx = if (!designatedHasDesired) {
                     designatedSlotIdx
                 } else {
                     slotTexts.indices.firstOrNull { idx ->
                         val t = slotTexts[idx]
-                        t.isBlank() || desiredGears.none { matchesGearName(t, it) }
+                        t.isBlank() || desiredGears.none { GearMatching.matchesGearName(t, it) }
                     } ?: designatedSlotIdx
                 }
 
@@ -245,7 +139,7 @@ class EquipmentScreen : ScreenModule {
                 waitingPostDrag = true
                 return ScreenAction.Swipe(
                     start = NormPoint(cardX, GEAR_ROW_Y),
-                    end = NormPoint(slotCentersX[destSlotIdx], TOP_SLOT_Y),
+                    end = NormPoint(GearCardLocator.slotCentersX[destSlotIdx], TOP_SLOT_Y),
                     durationMs = EQUIP_DRAG_DURATION_MS,
                     reason = "Equipar '$gearName' -> slot ${destSlotIdx + 1}",
                     postDelayMs = EQUIP_PAUSE_MS,
@@ -253,7 +147,6 @@ class EquipmentScreen : ScreenModule {
                 )
             }
 
-            // 4. Continua procurando na barra inferior se nenhum alvo estiver visivel
             val phaseMs = minOf(valid.equipmentPhaseSec, 20) * 1000L
             if (localSearchStartedAtMs == 0L) {
                 localSearchStartedAtMs = screen.timestampMs
@@ -286,7 +179,7 @@ class EquipmentScreen : ScreenModule {
                 waitingPostDrag = true
                 return ScreenAction.Swipe(
                     start = NormPoint(cardX, GEAR_ROW_Y),
-                    end = NormPoint(slotCentersX[targetSlotIdx], TOP_SLOT_Y),
+                    end = NormPoint(GearCardLocator.slotCentersX[targetSlotIdx], TOP_SLOT_Y),
                     durationMs = EQUIP_DRAG_DURATION_MS,
                     reason = "Equipar artefato -> caixa ${targetSlotIdx + 1}",
                     postDelayMs = EQUIP_PAUSE_MS,
