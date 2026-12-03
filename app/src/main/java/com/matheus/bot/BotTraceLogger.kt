@@ -67,6 +67,10 @@ object BotTraceLogger {
                 if (rawModule != effectiveModule) append("(raw=${rawModule.name})")
                 append(" | SLOTS=${screen.teamSlots}")
                 append(" | TOPO=${screen.topSlotHeroes}")
+                // Poder lido no HUD (0 ou 100, so numeros): mostra se o P2
+                // foi detectado como pronto nos momentos de decisao.
+                val p = screen.powerBrightness
+                append(" | PWR=[${((p.getOrNull(0) ?: 0f) * 100).toInt()},${((p.getOrNull(1) ?: 0f) * 100).toInt()},${((p.getOrNull(2) ?: 0f) * 100).toInt()}]")
                 append(" | STATE(backup=${state.hasBackupTeamAvailable}, usingBkp=${state.usingBackupTeam}, needEq=${state.needsEquipmentCheckInCycle}, pendEq=${state.pendingEquipmentSlots}, actEq=${state.activeEquipmentSlot})")
                 append("\n   ACAO: $actionDesc")
                 append("\n   OCR: $ocrSummary\n")

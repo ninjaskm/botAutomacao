@@ -32,7 +32,9 @@ object ConfigStore {
     fun load(context: Context): BotConfig {
         val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         return BotConfig(
-            fightTarget = p.getInt("fightTarget", 0),
+            // O objetivo e 9 lutas por ciclo. 0 era "sem objetivo"
+            // (lutar para sempre); quem nunca mexeu passa a 9.
+            fightTarget = p.getInt("fightTarget", 9).let { if (it == 0) 9 else it },
             power1AfterSec = p.getInt("power1AfterSec", 0),
             usePower1 = p.getBoolean("usePower1", true),
             usePower2 = p.getBoolean("usePower2", true),
@@ -40,15 +42,22 @@ object ConfigStore {
             powerPct = p.getInt("powerPct", 55),
             comboSwipesPerCycle = p.getInt("comboSwipesPerCycle", 8),
             comboSwipeDurationMs = p.getInt("comboSwipeDurationMs", 130),
-            comboSwipeIntervalMs = p.getInt("comboSwipeIntervalMs", 159),
-            comboCycleMs = p.getInt("comboCycleMs", 1250),
+            // Migracao do intervalo: era 159 e passou a 200 (combo 2 nao
+            // era reconhecido com a folga de 29 ms). Valor diferente foi
+            // escolha dele e nao muda.
+            comboSwipeIntervalMs = p.getInt("comboSwipeIntervalMs", 200).let { if (it == 159) 200 else it },
+            // Migracao unica: o padrao antigo era 1250 (combo de 1,25 s sem
+            // pausa) e passou por 1550 (pausa 0,30 s). Agora 1780 (combo
+            // 1,53 s com intervalo de 200 ms + pausa 0,25 s, por palavra
+            // dele). Valor diferente foi escolha dele e nao muda.
+            comboCycleMs = p.getInt("comboCycleMs", 1780).let { if (it == 1250 || it == 1550 || it == 2000) 1780 else it },
             phaseSec = p.getInt("phaseSec", 25),
             equipmentPhaseSec = p.getInt("equipmentPhaseSec", 30),
             barGame = p.getBoolean("barGame", true),
             team1Heroes = p.getString("team1Heroes", null) ?: BotConfig().team1Heroes,
             team2Heroes = p.getString("team2Heroes", null) ?: BotConfig().team2Heroes,
-            team1Gears = p.getString("team1Gears", null) ?: "BASTOES DE ESGRIMA ENERGIZADOS;ESTRELA DA MANHA DE METAL ENESIMO;KAMA DO REINO INFERIOR|RIFLE PERSONALIZADO;ARMADURA PEITORAL LEXCORP V1;TRAJE DO CACADOR DE MARTE|PLACA PEITORAL DIVINA DO QUARTO MUNDO;MACA DIVINA DO QUARTO MUNDO;MANOPLAS LEXCORP V2",
-            team2Gears = p.getString("team2Gears", null) ?: "PLACA PEITORAL DIVINA DO QUARTO MUNDO;MACA DIVINA DO QUARTO MUNDO;ARMADURA PEITORAL LEXCORP V1|RIFLE PERSONALIZADO;KAMA DO REINO INFERIOR;ESTRELA DA MANHA DE METAL ENESIMO|BASTOES DE ESGRIMA ENERGIZADOS;TRAJE DO CACADOR DE MARTE;MARCA DE LADY SHIVA"
+            team1Gears = p.getString("team1Gears", null) ?: BotConfig.DEFAULT_TEAM_GEARS,
+            team2Gears = p.getString("team2Gears", null) ?: BotConfig.DEFAULT_TEAM_GEARS
         ).validated()
     }
 }

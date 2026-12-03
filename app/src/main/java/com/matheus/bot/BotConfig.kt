@@ -1,7 +1,8 @@
 package com.matheus.bot
 
 data class BotConfig(
-    val fightTarget: Int = 0,
+    // Objetivo: 9 lutas por ciclo, por palavra dele.
+    val fightTarget: Int = 9,
     val power1AfterSec: Int = 0,
     val usePower1: Boolean = true,
     val usePower2: Boolean = true,
@@ -9,8 +10,14 @@ data class BotConfig(
     val powerPct: Int = 55,
     val comboSwipesPerCycle: Int = 8,
     val comboSwipeDurationMs: Int = 130,
-    val comboSwipeIntervalMs: Int = 159,
-    val comboCycleMs: Int = 1250,
+    // Intervalo entre os golpes: 200 ms (folga de 70 ms entre um golpe
+    // e o outro). Era 159 (folga de 29 ms) e o jogo nao reconhecia o
+    // combo 2: o 2o golpe vinha rapido demais. Mais relaxado agora.
+    val comboSwipeIntervalMs: Int = 200,
+    // Ciclo total: combo de 8 swipes (~1,53 s) + pausa de ~0,25 s.
+    // O especial so e tentado na pausa (pos-combo e no decide antes do
+    // proximo combo). Pausa de 250 ms por palavra dele.
+    val comboCycleMs: Int = 1780,
     val phaseSec: Int = 25,
     val equipmentPhaseSec: Int = 30,
     val captureScalePct: Int = 100,
@@ -22,8 +29,8 @@ data class BotConfig(
     val team2Gears: String = DEFAULT_TEAM_GEARS
 ) {
     companion object {
-        const val DEFAULT_TEAM1 = "CONTENCAO::APOCALIPSE|::FLASH REVERSO|::NEVASCA"
-        const val DEFAULT_TEAM2 = "BATMAN NINJA::BATMAN|ARKHAM KNIGHT::CAVALEIRO ARKHAM|NOITE MAIS DENSA::CACADOR DE MARTE"
+        const val DEFAULT_TEAM1 = "||"
+        const val DEFAULT_TEAM2 = "||"
         const val DEFAULT_TEAM_GEARS = ";;|;;|;;"
 
         fun splitSpecs(raw: String): List<SlotHeroSpec> = TeamCodec.splitSpecs(raw)
@@ -56,9 +63,9 @@ data class BotConfig(
     fun team1Specs(): List<SlotHeroSpec> = TeamCodec.splitSpecs(team1Heroes).map { it.normalized() }
     fun team2Specs(): List<SlotHeroSpec> = TeamCodec.splitSpecs(team2Heroes).map { it.normalized() }
 
-    fun team1GearSpecs(): List<List<String>> = TeamCodec.splitGearSlots(team1Gears).map { list -> list.map { OcrWord.normalizeText(it) } }
-    fun team2GearSpecs(): List<List<String>> = TeamCodec.splitGearSlots(team2Gears).map { list -> list.map { OcrWord.normalizeText(it) } }
-
     fun parsedTeam1(): List<String> = team1Specs().filterNot { it.isBlank }.map { "${it.subName} ${it.mainName}".trim() }
     fun parsedTeam2(): List<String> = team2Specs().filterNot { it.isBlank }.map { "${it.subName} ${it.mainName}".trim() }
+
+    fun team1GearSpecs(): List<List<String>> = TeamCodec.splitGearSlots(team1Gears).map { list -> list.map { OcrWord.normalizeText(it) } }
+    fun team2GearSpecs(): List<List<String>> = TeamCodec.splitGearSlots(team2Gears).map { list -> list.map { OcrWord.normalizeText(it) } }
 }

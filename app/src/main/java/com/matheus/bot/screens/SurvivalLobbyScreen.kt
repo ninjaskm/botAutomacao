@@ -60,6 +60,9 @@ class SurvivalLobbyScreen(private val aliveMode: Boolean) : ScreenModule {
         val fightBtn = findFightButton(screen)
         val fightPoint = fightBtn?.let { NormPoint(it.bounds.centerX, it.bounds.centerY) }
             ?: NormPoint(0.60f, 0.47f)
-        return ScreenAction.Tap(fightPoint, label = "LUTAR", reason = "Iniciar luta #${state.fightsStarted + 1}")
+        // Pausa de 2 s: a luta demora ~1-2 s para comecar depois do
+        // toque e sem ela o bot tocava LUTAR de novo (2-3 toques
+        // seguidos no relatorio).
+        return ScreenAction.Tap(fightPoint, label = "LUTAR", reason = "Iniciar luta #${state.fightsStarted + 1}", postDelayMs = 2000L)
     }
 }

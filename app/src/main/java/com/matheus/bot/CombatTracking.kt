@@ -1,7 +1,19 @@
+
 package com.matheus.bot
 
 object CombatTracking {
-    private const val GRACE_WINDOW_MS = 2200L
+    // Janela de graca: o HUD some por ate ~11 s no meio da luta
+    // (intro, cinematica de especial) e o jogo continua em combate
+    // (OCR mostra 2X, X1, TEMPO, DANO). Antes eram 2200 ms e o bot
+    // ficava parado esperando como DESCONHECIDA no meio da luta.
+    private const val GRACE_WINDOW_MS = 12000L
+
+    private val POST_COMBAT_WORDS = arrayOf(
+        "VITORIA", "DERROTA", "GANHOU", "AVANCAR", "CONTINUAR",
+        "RECEBER", "COLETAR", "FECHAR", "SOBREVIVENTE",
+        "PARTIDA", "VOLTAR",
+        "PROXIMA", "RECOMPENSA", "CREDITOS", "RODADA", "NOCAUTE", "FIM DE JOGO"
+    )
 
     fun resolveEffectiveModule(
         detectedModule: ScreenModule,
@@ -9,16 +21,11 @@ object CombatTracking {
         state: BotRuntimeState,
         classifier: ScreenClassifier
     ): ScreenModule {
-        val hasPostCombatWord = screen.hasWord(
-            "VITORIA", "DERROTA", "GANHOU", "AVANCAR", "CONTINUAR",
-            "RECEBER", "COLETAR", "FECHAR", "SOBREVIVENTE",
-            "PARTIDA", "LAST", "ZONA FANTASMA", "VOLTAR",
-            "PROXIMA", "RECOMPENSA", "CREDITOS", "RODADA", "NOCAUTE", "FIM DE JOGO"
-        )
-        val inGraceWindow = detectedModule.id == Sc.DESCONHECIDA &&
+        val hasPostCombatWord = screen.hasWord(*POST_COMBAT_WORDS)
+        val lastSeenMs = if (state.lastCombatSeenAtMs > 0L) state.lastCombatSeenAtMs else state.combatStartedAtMs
+        val inGraceWindow = lastSeenMs > 0L &&
             !hasPostCombatWord &&
-            state.lastCombatSeenAtMs > 0L &&
-            (screen.timestampMs - state.lastCombatSeenAtMs) <= GRACE_WINDOW_MS
+            (screen.timestampMs - lastSeenMs) <= GRACE_WINDOW_MS
 
         return if (inGraceWindow) classifier.getById(Sc.COMBATE) else detectedModule
     }
@@ -28,7 +35,7 @@ object CombatTracking {
         screen: ScreenSnapshot,
         state: BotRuntimeState
     ): BotRuntimeState {
-        return if (effectiveScreenId == Sc.COMBATE) {
+        if (effectiveScreenId == Sc.COMBATE) {
             if (state.combatStartedAtMs == 0L) {
                 PowerPolicy.attemptGuard.reset()
             }
@@ -38,19 +45,36 @@ object CombatTracking {
             } else {
                 state.lastCombatSeenAtMs
             }
-            state.copy(
+            return state.copy(
                 combatStartedAtMs = started,
-                lastCombatSeenAtMs = seenAt,
-                needsEquipmentCheckInCycle = false,
-                pendingEquipmentSlots = emptyList()
+                lastCombatSeenAtMs = seenAt
             )
-        } else if (effectiveScreenId != Sc.DESCONHECIDA && (state.combatStartedAtMs != 0L || state.lastCombatSeenAtMs != 0L)) {
-            state.copy(
-                combatStartedAtMs = 0L,
-                lastCombatSeenAtMs = 0L
-            )
-        } else {
-            state
         }
+
+        val inCombat = state.combatStartedAtMs != 0L || state.lastCombatSeenAtMs != 0L
+        if (!inCombat) return state
+
+        val confirmedEnd = effectiveScreenId == Sc.LOBBY_VIVO ||
+            effectiveScreenId == Sc.LOBBY_MORTO ||
+            effectiveScreenId == Sc.HOME ||
+            effectiveScreenId == Sc.AVANCAR ||
+            effectiveScreenId == Sc.CONTINUAR ||
+            effectiveScreenId == Sc.FECHAR ||
+            effectiveScreenId == Sc.BATALHA_LUTAR ||
+            screen.hasWord(*POST_COMBAT_WORDS)
+        val lastSeenMs = if (state.lastCombatSeenAtMs > 0L) state.lastCombatSeenAtMs else state.combatStartedAtMs
+        val graceExpired = (screen.timestampMs - lastSeenMs) > GRACE_WINDOW_MS
+        if (!confirmedEnd && !graceExpired) return state
+
+        // Fim de luta nao rearma o equipar: o equipar so volta quando
+        // criar a equipe 1 ou 2 (reset do ciclo ou CONFIRMAR_EQUIPE).
+        // Antes rearmava a cada luta e o bot conferia os equipamentos
+        // toda vez antes de lutar.
+        return state.copy(
+            combatStartedAtMs = 0L,
+            lastCombatSeenAtMs = 0L,
+            lastPower2AtMs = 0L
+        )
     }
 }
+

@@ -1,3 +1,4 @@
+
 package com.matheus.bot
 
 import android.app.Activity
@@ -282,7 +283,7 @@ class FloatingOverlayService : Service() {
         debugBodyView = body
 
         debugScreenText = createDebugLine("Tela: Aguardando", "#F9FAFB")
-        debugActionText = createDebugLine("Ação: Parado", "#34D399")
+        debugActionText = createDebugLine("Acao: Parado", "#34D399")
         debugOcrText = createDebugLine("OCR: -", "#D1D5DB")
         debugSensorsText = createDebugLine("HUD: -", "#FBBF24")
 
@@ -389,7 +390,7 @@ class FloatingOverlayService : Service() {
                         updateHud("Sem acessibilidade")
                         updateDebugHud(
                             screen = "Sem Acessibilidade",
-                            action = "Ative o serviço",
+                            action = "Ative o servico",
                             ocr = "-",
                             sensors = "-"
                         )
@@ -519,43 +520,17 @@ class FloatingOverlayService : Service() {
             }
             is ScreenAction.RunComboCycle -> {
                 val plan = action.plan
-                val cycleStart = System.currentTimeMillis()
                 var step = 0
-                var interruptedForPower = false
-                var interruptedForStateChange = false
 
+                // O combo nao pode ser interrompido por nada: os 8 golpes
+                // sempre acontecem. O especial so e tentado no intervalo
+                // (pos-combo e no decide). Antes a sonda do meio do combo
+                // parava o ciclo num frame ruim e o combo 2 nao saia.
                 while (step < plan.swipesInCycle) {
                     if (isPaused) return
                     val stepStart = System.currentTimeMillis()
                     val (p1, p2) = ComboPlan.nextSwipeGeometry()
                     driver.swipe(p1, p2, plan.swipeDurationMs)
-
-                    if (step >= 1 && step < plan.swipesInCycle - 1) {
-                        val probeBmp = acquireLatestBitmap()
-                        if (probeBmp != null) {
-                            val fast = try {
-                                analyzer.probeCombatFast(probeBmp)
-                            } finally {
-                                if (!probeBmp.isRecycled) probeBmp.recycle()
-                            }
-
-                            if (!fast.hasHud || fast.hasVisualMiniGame) {
-                                interruptedForStateChange = true
-                                break
-                            }
-
-                            val combatStart = brain.state.combatStartedAtMs
-                            val elapsedMs = if (combatStart > 0L) {
-                                (System.currentTimeMillis() - combatStart).coerceAtLeast(0L)
-                            } else {
-                                0L
-                            }
-                            if (PowerPolicy.selectReadyPowerFromBrightness(fast.powerBrightness, elapsedMs, config) != null) {
-                                interruptedForPower = true
-                                break
-                            }
-                        }
-                    }
 
                     val spent = System.currentTimeMillis() - stepStart
                     val waitNext = (plan.intervalBetweenStartsMs - spent).coerceAtLeast(0L)
@@ -565,13 +540,22 @@ class FloatingOverlayService : Service() {
                     step++
                 }
 
-                if (interruptedForStateChange) return
-
-                // Aguarda 220ms (POST_COMBO_POWER_DELAY_MS) apos terminar o combo antes de verificar/disparar o especial
                 delay(PowerPolicy.POST_COMBO_POWER_DELAY_MS.milliseconds)
                 if (isPaused) return
 
-                val postComboSnap = captureSnapshot()
+                // Pos-combo: o especial tem que sair assim que o combo acaba.
+                // Nao pode morrer por um frame ruim (flash, HUD piscando):
+                // se o primeiro print nao serve, espera 300 ms e tenta de
+                // novo uma vez antes de desistir da tentativa.
+                var postComboSnap = captureSnapshot()
+                if (postComboSnap == null ||
+                    !postComboSnap.isCombatHudDetected ||
+                    postComboSnap.detectedMiniGame != MiniGameKind.NONE
+                ) {
+                    delay(300L.milliseconds)
+                    if (isPaused) return
+                    postComboSnap = captureSnapshot()
+                }
                 if (postComboSnap != null) {
                     if (!postComboSnap.isCombatHudDetected || postComboSnap.detectedMiniGame != MiniGameKind.NONE) {
                         pendingSnapshot = postComboSnap
@@ -582,9 +566,10 @@ class FloatingOverlayService : Service() {
                         val (index, point) = readyPower
                         val screenInfo = "L:${brain.state.fightsStarted} | ${brain.state.statusMessage}"
                         debugActionText?.post {
-                            debugActionText?.text = "Ação: Poder $index (pós-combo)"
+                            debugActionText?.text = "Acao: Poder $index (pos-combo)"
                         }
                         driver.tap(point)
+                        brain.notifyPowerTriggered(index, System.currentTimeMillis())
                         if (waitAndProbeMiniGame()) {
                             lastSpecialTriggeredAtMs = System.currentTimeMillis()
                             updateHud(screenInfo)
@@ -593,15 +578,22 @@ class FloatingOverlayService : Service() {
                     }
                 }
 
-                if (interruptedForPower) return
-
-                val totalSpent = System.currentTimeMillis() - cycleStart
-                var restRemaining = (plan.cycleTotalMs - totalSpent).coerceAtLeast(0L)
-                while (restRemaining > 0L) {
-                    if (isPaused) return
-                    val chunk = restRemaining.coerceAtMost(25L)
-                    delay(chunk.milliseconds)
-                    restRemaining -= chunk
+                // Pausa de verdade: 250 ms contados depois do combo e da
+                // tentativa de especial, nao o que sobrou do ciclo. Antes
+                // a sonda e a tentativa pos-combo comiam o tempo e a pausa
+                // zerava (por isso nao aparecia na aba).
+                val pauseMs = (plan.cycleTotalMs - plan.totalActiveSpanMs).coerceAtLeast(0L)
+                if (pauseMs > 0L) {
+                    debugActionText?.post {
+                        debugActionText?.text = "Acao: Pausa (${pauseMs}ms)"
+                    }
+                    var restRemaining = pauseMs
+                    while (restRemaining > 0L) {
+                        if (isPaused) return
+                        val chunk = restRemaining.coerceAtMost(25L)
+                        delay(chunk.milliseconds)
+                        restRemaining -= chunk
+                    }
                 }
             }
             is ScreenAction.Wait -> {
@@ -613,7 +605,7 @@ class FloatingOverlayService : Service() {
                     playPauseBtn?.text = "Play"
                     playPauseBtn?.background = pillBg("#2563EB".toColorInt())
                     statusText?.text = action.uiMessage
-                    debugActionText?.text = "Ação: ${action.uiMessage}"
+                    debugActionText?.text = "Acao: ${action.uiMessage}"
                 }
             }
         }
@@ -649,7 +641,7 @@ class FloatingOverlayService : Service() {
     }
 
     private fun updateHud(text: String) {
-        val limitMs = cachedPower1AfterSec * 2200L
+        val limitMs = cachedPower1AfterSec * 1000L
         if (limitMs > 0L && lastSpecialTriggeredAtMs > 0L && (System.currentTimeMillis() - lastSpecialTriggeredAtMs) >= limitMs) {
             lastSpecialTriggeredAtMs = 0L
         }
@@ -669,7 +661,7 @@ class FloatingOverlayService : Service() {
     private fun updateDebugHud(screen: String, action: String, ocr: String, sensors: String) {
         debugOverlayView?.post {
             debugScreenText?.text = "Tela: $screen"
-            debugActionText?.text = "Ação: $action"
+            debugActionText?.text = "Acao: $action"
             debugOcrText?.text = "OCR: $ocr"
             debugSensorsText?.text = "HUD: $sensors"
         }
@@ -687,7 +679,7 @@ class FloatingOverlayService : Service() {
     private fun buildNotification(): Notification {
         return Notification.Builder(this, CHANNEL_ID)
             .setContentTitle("Bot Sobrevivente Ativo")
-            .setContentText("Controle flutuante em execução")
+            .setContentText("Controle flutuante em execucao")
             .setSmallIcon(android.R.drawable.ic_media_play)
             .build()
     }
@@ -705,6 +697,7 @@ class FloatingOverlayService : Service() {
     }
 
     private suspend fun waitAndProbeMiniGame(): Boolean {
+        var consecutiveHits = 0
         repeat(18) { idx ->
             if (isPaused) return false
             if (idx > 0) {
@@ -714,10 +707,16 @@ class FloatingOverlayService : Service() {
             }
             val probe = captureSnapshot()
             if (probe != null && (!probe.isCombatHudDetected || probe.detectedMiniGame != MiniGameKind.NONE)) {
-                pendingSnapshot = probe
-                return true
+                consecutiveHits++
+                if (consecutiveHits >= 2) {
+                    pendingSnapshot = probe
+                    return true
+                }
+            } else {
+                consecutiveHits = 0
             }
         }
         return false
     }
 }
+

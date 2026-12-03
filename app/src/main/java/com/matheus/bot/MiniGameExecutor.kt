@@ -1,4 +1,5 @@
-﻿package com.matheus.bot
+
+package com.matheus.bot
 
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -13,7 +14,9 @@ object MiniGameExecutor {
         captureFrame: (() -> Bitmap?)? = null
     ) {
         val now = System.currentTimeMillis()
-        val deadline = now + timeLimitMs.coerceAtMost(1800L)
+        // Usa o limite inteiro (2600 ms): o maximo possivel de arrastos
+        // ou cliques dentro do minigame. Antes cortava em 1800 ms.
+        val deadline = now + timeLimitMs
 
         val stillActive: (() -> Boolean)? = if (captureFrame != null) {
             {
@@ -59,3 +62,4 @@ object MiniGameExecutor {
         return brightPixels >= 2
     }
 }
+

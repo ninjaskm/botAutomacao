@@ -1,3 +1,4 @@
+
 package com.matheus.bot
 
 import kotlin.math.abs
@@ -8,11 +9,12 @@ fun BotRuntimeState.applyAction(
     nowMs: Long,
     config: BotConfig
 ): BotRuntimeState = when (action) {
-    is ScreenAction.Tap -> afterTap(screenId, action, nowMs)
+    is ScreenAction.Tap -> afterTap(screenId, action, nowMs, config)
     is ScreenAction.Swipe -> afterSwipe(screenId, action, nowMs, config)
     is ScreenAction.TriggerPower -> copy(
         lastGestureAtMs = nowMs,
         evWindowUntilMs = nowMs + PowerPolicy.EV_WINDOW_DURATION_MS,
+        lastPower2AtMs = if (action.powerIndex == 2) nowMs else lastPower2AtMs,
         statusMessage = "Poder ${action.powerIndex} ativado"
     )
     is ScreenAction.RunMiniGame -> copy(
@@ -33,13 +35,15 @@ fun BotRuntimeState.applyAction(
 fun BotRuntimeState.afterTap(
     screenId: Sc,
     action: ScreenAction.Tap,
-    nowMs: Long
+    nowMs: Long,
+    config: BotConfig
 ): BotRuntimeState {
     var nextFights = fightsStarted
     var nextStopRequested = stopRequestedAfterCollect
     var nextBackup = hasBackupTeamAvailable
     var nextNeedsEquip = needsEquipmentCheckInCycle
     var nextPendingSlots = pendingEquipmentSlots
+    var nextGiveUps = equipmentGiveUps
     var nextActiveEquipSlot = activeEquipmentSlot
     var nextUsingBackup = usingBackupTeam
     var nextEquipVisited = equipmentVisitedInCurrentDetail
@@ -80,8 +84,32 @@ fun BotRuntimeState.afterTap(
         }
         nextNeedsEquip = true
         nextPendingSlots = listOf(0, 1, 2)
+        nextGiveUps = emptyList()
         nextActiveEquipSlot = -1
         nextEquipVisited = false
+    }
+    if (action.label == "EQUIP_CONCLUIR_VOLTAR" && activeEquipmentSlot >= 0) {
+        // Confirmado: todos os equipamentos desejados estao no personagem.
+        // So aqui o slot sai da lista de pendentes.
+        nextPendingSlots = nextPendingSlots.filterNot { it == activeEquipmentSlot }
+        nextGiveUps = nextGiveUps.filterNot { it == activeEquipmentSlot }
+        if (nextPendingSlots.isEmpty()) nextNeedsEquip = false
+    }
+    if (action.label == "EQUIP_VOLTAR" && activeEquipmentSlot >= 0) {
+        // Saida sem confirmacao. Sem gear configurado para esse slot nao
+        // ha nada para confirmar: marca como feito. Com gear configurado
+        // e nao equipado, procura de novo (uma visita a mais); na segunda
+        // desistência tira da lista para nao travar o ciclo.
+        val valid = config.validated()
+        val gears = if (nextUsingBackup) valid.team2GearSpecs() else valid.team1GearSpecs()
+        val hasGear = gears.getOrNull(activeEquipmentSlot).orEmpty().any { it.isNotBlank() }
+        if (!hasGear || activeEquipmentSlot in nextGiveUps) {
+            nextPendingSlots = nextPendingSlots.filterNot { it == activeEquipmentSlot }
+            nextGiveUps = nextGiveUps.filterNot { it == activeEquipmentSlot }
+            if (nextPendingSlots.isEmpty()) nextNeedsEquip = false
+        } else {
+            nextGiveUps = nextGiveUps + activeEquipmentSlot
+        }
     }
 
     return copy(
@@ -90,6 +118,7 @@ fun BotRuntimeState.afterTap(
         hasBackupTeamAvailable = nextBackup,
         needsEquipmentCheckInCycle = nextNeedsEquip,
         pendingEquipmentSlots = nextPendingSlots,
+        equipmentGiveUps = nextGiveUps,
         activeEquipmentSlot = nextActiveEquipSlot,
         usingBackupTeam = nextUsingBackup,
         equipmentVisitedInCurrentDetail = nextEquipVisited,
@@ -139,3 +168,4 @@ fun BotRuntimeState.afterSwipe(
         statusMessage = "${screenId.name}: ${action.reason}"
     )
 }
+

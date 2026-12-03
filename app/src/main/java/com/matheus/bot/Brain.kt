@@ -1,3 +1,4 @@
+
 package com.matheus.bot
 
 class Brain(
@@ -12,7 +13,6 @@ class Brain(
         com.matheus.bot.screens.CharacterDetailScreen.resetCounters()
         com.matheus.bot.screens.EquipmentScreen.resetCounters()
         com.matheus.bot.screens.ReplacementScreen.resetVotes()
-        com.matheus.bot.screens.JokerLastLaughScreen.resetCounters()
         com.matheus.bot.screens.RouletteScreen.resetCounters()
         state = BotRuntimeState(
             idleMarkAtMs = nowMs,
@@ -28,13 +28,19 @@ class Brain(
         )
     }
 
+    fun notifyPowerTriggered(powerIndex: Int, nowMs: Long) {
+        state = state.copy(
+            lastGestureAtMs = nowMs,
+            evWindowUntilMs = nowMs + PowerPolicy.EV_WINDOW_DURATION_MS,
+            lastPower2AtMs = if (powerIndex == 2) nowMs else state.lastPower2AtMs,
+            statusMessage = "Poder $powerIndex ativado"
+        )
+    }
+
     fun step(screen: ScreenSnapshot, config: BotConfig): ScreenAction {
         val validConfig = config.validated()
         val module = classifier.classify(screen)
 
-        if (module.id != Sc.ZONA_FANTASMA && state.ghostZoneSwipedThisEntry) {
-            state = state.copy(ghostZoneSwipedThisEntry = false)
-        }
         if (module.id != Sc.DETALHE && module.id != Sc.EQUIPAMENTO && module.id != Sc.DESCONHECIDA && state.equipmentVisitedInCurrentDetail) {
             state = state.copy(equipmentVisitedInCurrentDetail = false)
         }
@@ -61,14 +67,10 @@ class Brain(
         val effectiveModule = CombatTracking.resolveEffectiveModule(module, screen, state, classifier)
         state = CombatTracking.updateState(effectiveModule.id, screen, state)
 
-        if ((effectiveModule.id == Sc.EQUIPAMENTO) &&
-            state.activeEquipmentSlot >= 0 &&
-            state.activeEquipmentSlot in state.pendingEquipmentSlots
-        ) {
-            state = state.copy(
-                pendingEquipmentSlots = state.pendingEquipmentSlots.filterNot { it == state.activeEquipmentSlot }
-            )
-        }
+        // O slot so sai da lista de pendentes na saida CONFIRMADA do
+        // equipar (EQUIP_CONCLUIR_VOLTAR, em StateTransitions). Antes
+        // sair so por entrar na tela marcava como feito mesmo sem o
+        // gear equipado, e o personagem ia lutar sem equipamento.
         if (effectiveModule.id == Sc.EQUIPAMENTO && !state.equipmentVisitedInCurrentDetail) {
             state = state.copy(equipmentVisitedInCurrentDetail = true)
         }
@@ -97,3 +99,4 @@ class Brain(
         }
     }
 }
+

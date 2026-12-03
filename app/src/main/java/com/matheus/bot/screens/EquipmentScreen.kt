@@ -1,3 +1,4 @@
+
 package com.matheus.bot.screens
 
 import com.matheus.bot.*
@@ -29,6 +30,10 @@ class EquipmentScreen : ScreenModule {
     @Volatile private var localSearchStartedAtMs: Long = 0L
     @Volatile private var localSearchForward: Boolean = true
     @Volatile private var sweepDirectionFlips: Int = 0
+    // Voltas completas de procura ja feitas nesta visita. Quando a
+    // procura acaba sem achar a carta, procura de novo (mais uma volta)
+    // antes de desistir.
+    @Volatile private var searchRounds: Int = 0
     @Volatile private var seenGeneration: Int = 0
 
     private fun isOtherScreen(screen: ScreenSnapshot): Boolean {
@@ -102,6 +107,7 @@ class EquipmentScreen : ScreenModule {
             localSearchStartedAtMs = 0L
             localSearchForward = true
             sweepDirectionFlips = 0
+            searchRounds = 0
         }
         if (lastTrackedSlot != state.activeEquipmentSlot ||
             (lastStepAtMs > 0L && (screen.timestampMs - lastStepAtMs) > 7000L)
@@ -112,6 +118,7 @@ class EquipmentScreen : ScreenModule {
             localSearchStartedAtMs = 0L
             localSearchForward = true
             sweepDirectionFlips = 0
+            searchRounds = 0
         }
 
         val sinceLastGesture = screen.timestampMs - state.lastGestureAtMs
@@ -151,6 +158,7 @@ class EquipmentScreen : ScreenModule {
                 lastStepAtMs = 0L
                 waitingPostDrag = false
                 sweepDirectionFlips = 0
+                searchRounds = 0
                 val exitBtn = screen.findWord("VOLTAR", "CANCELAR", xRange = 0.0f..0.34f, yRange = 0.85f..1.0f)
                 val exitPoint = exitBtn?.let { NormPoint(it.bounds.centerX, it.bounds.centerY) }
                     ?: NormPoint(0.16f, 0.94f)
@@ -201,6 +209,13 @@ class EquipmentScreen : ScreenModule {
                 sweepDirectionFlips += 1
             }
 
+            if (sweepDirectionFlips >= 3 && searchRounds < 1) {
+                // Procura de novo: mais uma volta completa antes de desistir.
+                searchRounds += 1
+                sweepDirectionFlips = 0
+                localSearchStartedAtMs = 0L
+            }
+
             if (sweepDirectionFlips < 3) {
                 val forward = localSearchForward
                 val startX = if (forward) SEARCH_SWIPE_FROM_X else SEARCH_SWIPE_TO_X
@@ -240,6 +255,7 @@ class EquipmentScreen : ScreenModule {
         lastStepAtMs = 0L
         waitingPostDrag = false
         sweepDirectionFlips = 0
+        searchRounds = 0
         val backBtn = screen.findWord("VOLTAR", "CANCELAR", xRange = 0.0f..0.34f, yRange = 0.85f..1.0f)
         val backPoint = backBtn?.let { NormPoint(it.bounds.centerX, it.bounds.centerY) }
             ?: NormPoint(0.16f, 0.94f)
@@ -252,3 +268,4 @@ class EquipmentScreen : ScreenModule {
         )
     }
 }
+
