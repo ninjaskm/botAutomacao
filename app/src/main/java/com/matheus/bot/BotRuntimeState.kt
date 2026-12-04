@@ -9,6 +9,13 @@ data class BotRuntimeState(
     // Ultima vez que o P2 disparou (ms). O relogio dos 30 s conta a
     // partir dai: P3 e P1 so entram depois de 30 s sem o P2.
     val lastPower2AtMs: Long = 0L,
+    // Trava de carga no combate: o detector pisca (100/0) de passo em
+    // passo no meio da luta. Uma vez lido como pronto, o poder fica
+    // travado como pronto ate disparar, a luta acabar, ou 3 passos
+    // seguidos lendo 0 (~7 s) — ai destrava, para nao disparar carga
+    // velha. So vale dentro do combate.
+    val latchedPower: List<Float> = listOf(0f, 0f, 0f),
+    val latchZeroStreak: List<Int> = listOf(0, 0, 0),
     val hasBackupTeamAvailable: Boolean = true,
     val lastGestureAtMs: Long = 0L,
     val idleMarkAtMs: Long = 0L,

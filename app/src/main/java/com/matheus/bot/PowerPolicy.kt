@@ -67,7 +67,16 @@ object PowerPolicy {
             0L
         }
 
-        return selectReadyPowerFromBrightness(effectiveBrightness(screen), p2IdleMs, config)
+        // Trava: vale o maior entre o print atual e o travado no
+        // combate. O detector pisca no meio da luta; sem a trava um
+        // P1 lido pronto num passo some no print pos-combo e o
+        // especial morre. A regra dos 30 s nao muda: a trava so
+        // segura a leitura, nao abre a janela antes.
+        val brightness = effectiveBrightness(screen)
+        for (i in 0..2) {
+            brightness[i] = maxOf(brightness[i], state.latchedPower.getOrNull(i) ?: 0f)
+        }
+        return selectReadyPowerFromBrightness(brightness, p2IdleMs, config)
     }
 
     // Brilho efetivo: o pixel (0 ou 100) OU o numero lido pelo OCR na

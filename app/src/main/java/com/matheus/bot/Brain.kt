@@ -29,10 +29,17 @@ class Brain(
     }
 
     fun notifyPowerTriggered(powerIndex: Int, nowMs: Long) {
+        // Disparou: destrava a carga desse poder para nao tentar de
+        // novo no proximo ciclo com a leitura velha.
+        val idx = powerIndex - 1
+        val clearedLatch = state.latchedPower.mapIndexed { i, v -> if (i == idx) 0f else v }
+        val clearedStreak = state.latchZeroStreak.mapIndexed { i, v -> if (i == idx) 0 else v }
         state = state.copy(
             lastGestureAtMs = nowMs,
             evWindowUntilMs = nowMs + PowerPolicy.EV_WINDOW_DURATION_MS,
             lastPower2AtMs = if (powerIndex == 2) nowMs else state.lastPower2AtMs,
+            latchedPower = clearedLatch,
+            latchZeroStreak = clearedStreak,
             statusMessage = "Poder $powerIndex ativado"
         )
     }

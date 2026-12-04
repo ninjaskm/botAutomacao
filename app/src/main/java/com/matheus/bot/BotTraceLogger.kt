@@ -26,6 +26,30 @@ object BotTraceLogger {
         }
     }
 
+    // Decisao pos-combo: e aqui que o especial vive ou morre, num
+    // print novo que o logStep nao registra. Uma linha por tentativa.
+    fun logPowerCheck(
+        hudDetected: Boolean,
+        powerBrightness: FloatArray?,
+        latchedPower: List<Float>,
+        selected: Int?,
+        guardAllowed: Boolean?
+    ) {
+        try {
+            val file = logFile() ?: return
+            val p = powerBrightness
+            val pwr = if (p == null) "[-,-,-]" else "[${((p.getOrNull(0) ?: 0f) * 100).toInt()},${((p.getOrNull(1) ?: 0f) * 100).toInt()},${((p.getOrNull(2) ?: 0f) * 100).toInt()}]"
+            val latch = "[${((latchedPower.getOrNull(0) ?: 0f) * 100).toInt()},${((latchedPower.getOrNull(1) ?: 0f) * 100).toInt()},${((latchedPower.getOrNull(2) ?: 0f) * 100).toInt()}]"
+            val guard = when (guardAllowed) {
+                true -> "ok"
+                false -> "bloqueada"
+                null -> "-"
+            }
+            file.appendText("[${fmt.format(Date())}] POS-COMBO HUD=${if (hudDetected) "sim" else "nao"} PWR=$pwr LATCH=$latch SEL=${selected?.let { "P$it" } ?: "nenhum"} GUARDA=$guard\n")
+        } catch (_: Throwable) {
+        }
+    }
+
     fun logStep(
         rawModule: Sc,
         effectiveModule: Sc,

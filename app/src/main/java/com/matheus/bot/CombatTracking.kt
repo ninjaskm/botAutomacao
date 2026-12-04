@@ -36,18 +36,22 @@ object CombatTracking {
         state: BotRuntimeState
     ): BotRuntimeState {
         if (effectiveScreenId == Sc.COMBATE) {
-            if (state.combatStartedAtMs == 0L) {
+            val freshCombat = state.combatStartedAtMs == 0L
+            if (freshCombat) {
                 PowerPolicy.attemptGuard.reset()
             }
-            val started = if (state.combatStartedAtMs == 0L) screen.timestampMs else state.combatStartedAtMs
+            val started = if (freshCombat) screen.timestampMs else state.combatStartedAtMs
             val seenAt = if (screen.isCombatHudDetected || screen.detectedMiniGame != MiniGameKind.NONE) {
                 screen.timestampMs
             } else {
                 state.lastCombatSeenAtMs
             }
+            val (latched, streaks) = updatePowerLatch(state, screen, freshCombat)
             return state.copy(
                 combatStartedAtMs = started,
-                lastCombatSeenAtMs = seenAt
+                lastCombatSeenAtMs = seenAt,
+                latchedPower = latched,
+                latchZeroStreak = streaks
             )
         }
 
@@ -73,8 +77,39 @@ object CombatTracking {
         return state.copy(
             combatStartedAtMs = 0L,
             lastCombatSeenAtMs = 0L,
-            lastPower2AtMs = 0L
+            lastPower2AtMs = 0L,
+            latchedPower = listOf(0f, 0f, 0f),
+            latchZeroStreak = listOf(0, 0, 0)
         )
+    }
+
+    // Trava de carga: o detector pisca (100/0) de passo em passo no
+    // meio da luta. Uma vez lido como pronto, o poder fica travado
+    // como pronto ate disparar, a luta acabar, ou 3 passos seguidos
+    // lendo 0 (~7 s) — ai destrava, para nao disparar carga velha.
+    // So vale dentro do combate: fora dele nao tem HUD de poder.
+    private fun updatePowerLatch(
+        state: BotRuntimeState,
+        screen: ScreenSnapshot,
+        freshCombat: Boolean
+    ): Pair<List<Float>, List<Int>> {
+        val base = screen.powerBrightness
+        val latched = MutableList(3) { i ->
+            if (freshCombat) 0f else (state.latchedPower.getOrNull(i) ?: 0f)
+        }
+        val streaks = MutableList(3) { i ->
+            if (freshCombat) 0 else (state.latchZeroStreak.getOrNull(i) ?: 0)
+        }
+        for (i in 0..2) {
+            if ((base.getOrNull(i) ?: 0f) >= 0.5f) {
+                latched[i] = 1f
+                streaks[i] = 0
+            } else {
+                streaks[i] += 1
+                if (streaks[i] >= 3) latched[i] = 0f
+            }
+        }
+        return latched to streaks
     }
 }
 

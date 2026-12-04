@@ -558,11 +558,16 @@ class FloatingOverlayService : Service() {
                 }
                 if (postComboSnap != null) {
                     if (!postComboSnap.isCombatHudDetected || postComboSnap.detectedMiniGame != MiniGameKind.NONE) {
+                        BotTraceLogger.logPowerCheck(false, postComboSnap.powerBrightness, brain.state.latchedPower, null, null)
                         pendingSnapshot = postComboSnap
                         return
                     }
                     val readyPower = PowerPolicy.selectReadyPower(postComboSnap, brain.state, config)
-                    if (readyPower != null && PowerPolicy.attemptGuard.tryAllow(postComboSnap.timestampMs)) {
+                    // A guarda so e consultada quando ha poder pronto,
+                    // para nao gastar tentativa a toa.
+                    val guardOk = if (readyPower != null) PowerPolicy.attemptGuard.tryAllow(postComboSnap.timestampMs) else null
+                    BotTraceLogger.logPowerCheck(true, postComboSnap.powerBrightness, brain.state.latchedPower, readyPower?.first, guardOk)
+                    if (readyPower != null && guardOk == true) {
                         val (index, point) = readyPower
                         val screenInfo = "L:${brain.state.fightsStarted} | ${brain.state.statusMessage}"
                         debugActionText?.post {
@@ -576,6 +581,8 @@ class FloatingOverlayService : Service() {
                         }
                         return
                     }
+                } else {
+                    BotTraceLogger.logPowerCheck(false, null, brain.state.latchedPower, null, null)
                 }
 
                 // Pausa de verdade: 250 ms contados depois do combo e da
