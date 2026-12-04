@@ -288,15 +288,12 @@ class ScreenCaptureAnalyzer {
         bitmap: Bitmap,
         words: List<OcrWord>
     ): MiniGameHint {
-        fun has(vararg keys: String): Boolean {
-            val targets = keys.map { OcrWord.normalizeText(it) }
-            return words.any { w ->
-                w.bounds.centerY in 0.10f..0.82f && targets.any { t -> w.normalized.contains(t) }
-            }
-        }
-
-        // 1. SETA ("PASSE O DEDO RAPIDO!")
-        if (has("PASSE O DEDO", "DEDO RAPIDO", "PASSE")) {
+        // 1. SETA: por OCR ("PASSE O DEDO RAPIDO!") OU por pixel (seta
+        // lavanda dentro de uma das sub-caixas da foto 3). Separada do
+        // arremesso: antes os dois caiam no mesmo targetPoint (0.585,
+        // 0.50) e a seta sem o texto nao era reconhecida (foto 3 dava
+        // NONE). A direcao continua vindo do ArrowSolver.
+        if (MiniGameVision.hasKeyword(words, MiniGameVision.ARROW_KEYS) || hasArrowLavenderBitmap(bitmap)) {
             val dir = ArrowSolver.detectDirectionFromBitmap(bitmap)
             return MiniGameHint(
                 kind = MiniGameKind.ARROW,
@@ -305,16 +302,22 @@ class ScreenCaptureAnalyzer {
             )
         }
 
-        // 2. PING PONG ("TOQUE PARA ARREMESSAR!")
-        if (has("ARREMESSAR", "PARA ARREMESSAR")) {
+        // 2. PING PONG ("TOQUE PARA ARREMESSAR!"): alvo na linha verde
+        // medida na foto 2 (0.583, 0.500), um pouco a esquerda do
+        // antigo (0.585, 0.50). O reconhecimento continua por OCR: o
+        // funil e escuro e o bar-track nao dispara nele (medido na
+        // foto 2); a area vermelha da foto 2 documenta onde ele fica.
+        if (MiniGameVision.hasKeyword(words, MiniGameVision.PINGPONG_KEYS)) {
             return MiniGameHint(
                 kind = MiniGameKind.PING_PONG,
-                targetPoint = NormPoint(0.585f, 0.50f)
+                targetPoint = MiniGameVision.PINGPONG_TARGET
             )
         }
 
-        // 3. BARRA vs BOLINHA
-        val hasTapText = has("TOQUE RAPIDO", "TOQUE RAPID", "T0QUE RAPID", "TOQUE")
+        // 3. BARRA vs BOLINHA (inalterado, so o OCR agora e dentro da
+        // area — ver MiniGameVision.MINIGAME_AREA). Os pontos de prova
+        // ja estavam dentro da area nova.
+        val hasTapText = MiniGameVision.hasKeyword(words, MiniGameVision.BAR_KEYS)
         val hasBarTrack = hasVerticalBarTrack(bitmap)
         val hasBarDot = hasGlowingTapDot(bitmap, 0.585f, 0.655f) || hasGlowingTapDot(bitmap, 0.585f, 0.580f)
         val hasCircleDot = hasGlowingTapDot(bitmap, 0.675f, 0.490f) && hasGlowingTapDot(bitmap, 0.625f, 0.490f)
@@ -329,6 +332,26 @@ class ScreenCaptureAnalyzer {
         }
 
         return MiniGameHint(MiniGameKind.NONE)
+    }
+
+    // Seta por pixel: recorta cada sub-caixa da foto 3 e delega para a
+    // logica pura (mesmo padrao do SpecialHudDetector.detectDigitRoi).
+    // So recorta as caixas, nao o frame inteiro.
+    private fun hasArrowLavenderBitmap(bitmap: Bitmap): Boolean {
+        val w = bitmap.width
+        val h = bitmap.height
+        if (w <= 0 || h <= 0) return false
+        return MiniGameVision.ARROW_AREAS.any { area ->
+            val sx = (area.left * w).toInt().coerceIn(0, w - 1)
+            val ex = (area.right * w).toInt().coerceIn(sx + 1, w)
+            val sy = (area.top * h).toInt().coerceIn(0, h - 1)
+            val ey = (area.bottom * h).toInt().coerceIn(sy + 1, h)
+            val boxW = ex - sx
+            val boxH = ey - sy
+            val pixels = IntArray(boxW * boxH)
+            bitmap.getPixels(pixels, 0, boxW, sx, sy, boxW, boxH)
+            MiniGameVision.hasArrowLavenderInBox(pixels, boxW, boxH)
+        }
     }
 
     private fun hasGlowingTapDot(bitmap: Bitmap, cx: Float, cy: Float): Boolean {

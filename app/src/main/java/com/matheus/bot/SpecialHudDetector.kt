@@ -39,8 +39,17 @@ object SpecialHudDetector {
         // (brilho) nao mede o pronto nesse jogo e so atrapalhava, entao
         // nao tem mais leitura de barra nem de crista aqui. O HUD agora
         // so mostra 0 ou 100.
-        val hasNum1 = detectDigit(bitmap, x0 = 0.320f, x1 = 0.378f, y0 = 0.890f, y1 = 0.956f, expectTwo = false)
-        val hasNum2 = detectDigit(bitmap, x0 = 0.202f, x1 = 0.262f, y0 = 0.890f, y1 = 0.956f, expectTwo = true)
+        // ROIs de P1/P2 (recalibradas em bot-visao-calibracao): o centro
+        // do emblema medido no frame de combate e na foto da vitoria e
+        // (0.236, 0.918) para o "2" e (0.345, 0.918) para o "1". A ROI
+        // antiga (y 0.890-0.956, centro 0.923) ficava 0.005 abaixo do
+        // centro e cortava o topo do emblema (o vermelho vai ate 0.870);
+        // a nova (y 0.873-0.963) centra no emblema e da margem simetrica
+        // (~16 px no frame inteiro). Largura 0.060 -> 0.080 (expansao
+        // pedida): o meanX foi de 0.42/0.56 para 0.484/0.491 no frame de
+        // combate — quase no centro. A ROI da ult NAO muda (pedido).
+        val hasNum1 = detectDigit(bitmap, x0 = 0.305f, x1 = 0.385f, y0 = 0.873f, y1 = 0.963f, expectTwo = false)
+        val hasNum2 = detectDigit(bitmap, x0 = 0.196f, x1 = 0.276f, y0 = 0.873f, y1 = 0.963f, expectTwo = true)
         val hasNum3 = detectDigit(bitmap, x0 = 0.095f, x1 = 0.153f, y0 = 0.890f, y1 = 0.956f, expectTwo = true)
 
         val p1 = if (hasNum1) 100 else 0
