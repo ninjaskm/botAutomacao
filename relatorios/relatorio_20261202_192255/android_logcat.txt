@@ -1,0 +1,1128 @@
+﻿
+12-06 19:15:13.974 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:14.910 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:14.912 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:15.310 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:24.264 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:24.264 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:24.266 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:24.266 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:24.621 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:24.621 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:24.625 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:24.625 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:24.638 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:24.638 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:24.692 I/ActivityManager( 1772): Force stopping com.matheus.bot appid=10421 user=-1: installPackageLI
+12-06 19:15:24.695 I/PackageManager( 1772): Update package com.matheus.bot code path from 
+/data/app/~~F8hqbellrCJZplBsS6Alug==/com.matheus.bot-Y349iIj2fgXXjQy_DWLfSA== to 
+/data/app/~~aX3ocpe_g-_nqZWr0oO9YQ==/com.matheus.bot-OSCMg4ZaduaFLs7LKbcDKQ==; Retain data and using new
+12-06 19:15:24.699 I/ActivityManager( 1772): Killing 11181:com.matheus.bot/u0a421 (adj 200): stop com.matheus.bot due to installPackageLI
+12-06 19:15:24.703 I/AppsFilter( 1772): interaction: PackageSetting{2360f9c com.masterdriver.app.debug/10433} -> PackageSetting{9d76dc2 
+com.matheus.bot/10421} BLOCKED
+12-06 19:15:24.703 I/AppsFilter( 1772): interaction: PackageSetting{263bdd4 com.android.microdroid.empty_payload/10260} -> 
+PackageSetting{9d76dc2 com.matheus.bot/10421} BLOCKED
+12-06 19:15:24.703 I/AppsFilter( 1772): interaction: PackageSetting{14d71f1 com.masterdriver.app.debug.test/10312} -> 
+PackageSetting{9d76dc2 com.matheus.bot/10421} BLOCKED
+12-06 19:15:24.703 I/AppsFilter( 1772): interaction: PackageSetting{d2dba7c com.example.carlens/10439} -> PackageSetting{9d76dc2 
+com.matheus.bot/10421} BLOCKED
+12-06 19:15:24.704 I/AppsFilter( 1772): interaction: PackageSetting{2360f9c com.masterdriver.app.debug/10433} -> PackageSetting{1ed5ae6 
+com.matheus.bot/10421} BLOCKED
+12-06 19:15:24.704 I/AppsFilter( 1772): interaction: PackageSetting{263bdd4 com.android.microdroid.empty_payload/10260} -> 
+PackageSetting{1ed5ae6 com.matheus.bot/10421} BLOCKED
+12-06 19:15:24.704 I/AppsFilter( 1772): interaction: PackageSetting{14d71f1 com.masterdriver.app.debug.test/10312} -> 
+PackageSetting{1ed5ae6 com.matheus.bot/10421} BLOCKED
+12-06 19:15:24.704 I/AppsFilter( 1772): interaction: PackageSetting{d2dba7c com.example.carlens/10439} -> PackageSetting{1ed5ae6 
+com.matheus.bot/10421} BLOCKED
+12-06 19:15:24.790 W/ActivityTaskManager( 1772): Force removing ActivityRecord{641eb1b u0 com.matheus.bot/.MainActivity t801 f}}: app 
+died, no saved state
+12-06 19:15:24.791 W/UsageStatsService( 1772): Unexpected activity event reported! (com.matheus.bot/com.matheus.bot.MainActivity event : 
+23 instanceId : 14003196)
+12-06 19:15:24.794 D/WindowManager( 1772): setParent old=ActivityRecord{641eb1b u0 com.matheus.bot/.MainActivity t801 f}},new=null,this 
+window=Window{159fece u0 com.matheus.bot/com.matheus.bot.MainActivity},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.ActivityRecord.removeChild:5529 com.android.server.wm.ActivityRecord.removeChild:504 
+com.android.server.wm.WindowContainer.removeImmediately:984 com.android.server.wm.WindowState.removeImmediately:2536 
+com.android.server.wm.WindowState.removeIfPossible:2724 
+12-06 19:15:24.806 D/WindowManager( 1772): setParent old=Task{6c0d4ef #801 type=standard A=10421:com.matheus.bot},new=null,this 
+window=ActivityRecord{641eb1b u0 com.matheus.bot/.MainActivity t801 f}},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.TaskFragment.removeChild:3343 com.android.server.wm.Task.removeChild:1913 
+com.android.server.wm.Task.removeChild:1892 com.android.server.wm.WindowContainer.removeImmediately:984 
+com.android.server.wm.WindowToken.removeImmediately:395 
+12-06 19:15:24.810 D/WindowManager( 1772): setParent old=DefaultTaskDisplayArea@156010370,new=null,this window=Task{6c0d4ef #801 
+type=standard A=10421:com.matheus.bot},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.TaskDisplayArea.removeChildTask:360 com.android.server.wm.TaskDisplayArea.removeChild:351 
+com.android.server.wm.WindowContainer.removeImmediately:984 com.android.server.wm.TaskFragment.removeImmediately:3423 
+com.android.server.wm.Task.removeImmediately:3402 
+12-06 19:15:25.002 W/PackageFreezer( 1772): Freeze package com.matheus.bot about 0.31 seconds for reason: installPackageLI
+12-06 19:15:25.003 I/InstallationTiming( 1772): com.matheus.bot|null|2412|1476|69|5|0|17|22
+12-06 19:15:25.004 I/AppsFilter( 1772): interaction: PackageSetting{29ba3d8 com.masterdriver.app.debug/10433} -> PackageSetting{a9870e9 
+com.matheus.bot/10421} BLOCKED
+12-06 19:15:25.004 I/AppsFilter( 1772): interaction: PackageSetting{4f23a16 com.android.microdroid.empty_payload/10260} -> 
+PackageSetting{a9870e9 com.matheus.bot/10421} BLOCKED
+12-06 19:15:25.004 I/AppsFilter( 1772): interaction: PackageSetting{bd99f97 com.masterdriver.app.debug.test/10312} -> 
+PackageSetting{a9870e9 com.matheus.bot/10421} BLOCKED
+12-06 19:15:25.004 I/AppsFilter( 1772): interaction: PackageSetting{132584 com.example.carlens/10439} -> PackageSetting{a9870e9 
+com.matheus.bot/10421} BLOCKED
+12-06 19:15:25.032 D/BaselineProfile( 1772): com.matheus.bot prepareDexMetadata success: false
+12-06 19:15:25.067 I/ActivityManager( 1772): Force stopping com.matheus.bot appid=10421 user=0: pkg removed
+12-06 19:15:25.155 I/MiuiCompatModePackages( 1772): package com.matheus.bot updated, removing config
+12-06 19:15:25.155 D/GreezeManager( 1772): uid: 10421  pkg:com.matheus.bot package added.
+12-06 19:15:25.158 D/ShortcutService( 1772): replacing package: com.matheus.bot userId0
+12-06 19:15:25.158 D/ShortcutService( 1772): handlePackageUpdateFinished: com.matheus.bot user=0
+12-06 19:15:25.166 D/ShortcutService( 1772): rescanPackageIfNeeded 0@com.matheus.bot, forceRescan=true , isNewApp=true
+12-06 19:15:25.192 D/ActivityThread( 6990): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.192 D/ActivityThread( 3121): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.192 D/ActivityThread(10400): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.192 D/ActivityThread( 1458): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.193 D/ActivityThread(10782): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.193 D/ActivityThread(31965): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.193 D/ActivityThread( 3875): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.193 D/ActivityThread( 3904): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.194 D/ActivityThread( 3851): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.195 D/ActivityThread( 3889): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.195 D/ActivityThread( 3427): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.195 D/ActivityThread( 4802): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.196 D/ActivityThread( 8330): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.196 D/ActivityThread( 7695): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.197 D/ActivityThread(31197): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.197 D/ActivityThread( 4551): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.197 D/ActivityThread(11144): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.198 D/ActivityThread(12402): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.198 D/ActivityThread(10097): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.198 D/ActivityThread( 7035): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.199 D/ActivityThread(21818): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.199 D/ActivityThread(31365): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.200 D/ActivityThread(27371): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.200 D/ActivityThread( 2602): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.201 D/ActivityThread(24725): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.201 D/ActivityThread(26424): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.202 D/ActivityThread(13790): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.203 D/ActivityThread( 3451): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.204 D/ActivityThread(12688): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.204 D/ActivityThread(23791): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.205 D/ActivityThread(12695): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.205 D/ActivityThread( 3958): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.205 D/ActivityThread( 6875): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.206 D/ActivityThread( 5642): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.207 D/ActivityThread(12484): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.207 D/ActivityThread(11137): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.208 D/ActivityThread(13070): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.210 D/ActivityThread( 5733): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.210 D/ActivityThread( 4517): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.210 D/ActivityThread(12727): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.211 D/ActivityThread(27458): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.211 D/ActivityThread(12122): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.212 D/ActivityThread(22386): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.212 D/ActivityThread(27293): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.212 D/ActivityThread( 3010): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.213 D/ActivityThread( 8822): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.213 D/ActivityThread(14335): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.214 D/ActivityThread( 6222): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.214 D/ActivityThread( 6101): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.214 D/ActivityThread( 8037): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.214 D/ActivityThread(25491): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.215 D/ActivityThread(11307): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.215 D/ActivityThread( 4985): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.215 D/ActivityThread(32654): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.216 D/ActivityThread(12774): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.216 D/ActivityThread(24740): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.216 D/ActivityThread(31934): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.216 W/PackageConfigPersister( 1772): App-specific configuration not found for packageName: com.matheus.bot and userId: 0
+12-06 19:15:25.217 D/ActivityThread( 4222): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.217 D/ActivityThread( 5157): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.217 D/ActivityThread( 7500): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.217 D/ActivityThread( 3097): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.219 D/ActivityThread( 4297): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.219 D/ActivityThread(20762): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.219 D/ActivityThread( 3711): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.219 D/ActivityThread( 4197): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.221 D/ActivityThread( 6323): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.221 D/ActivityThread( 4166): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.221 D/ActivityThread( 4150): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.209 D/ActivityThread( 2261): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.222 D/ActivityThread(31495): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.224 D/ActivityThread( 4082): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.224 D/ActivityThread(31151): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.225 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:25.225 D/ActivityThread(24046): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.225 D/ActivityThread( 8962): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.225 D/ActivityThread(22014): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.227 D/ActivityThread( 5936): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.227 D/ActivityThread(32087): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.228 D/ActivityThread( 4017): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.228 D/ActivityThread(30267): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.229 D/ActivityThread( 2415): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.230 D/ActivityThread( 9718): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.230 D/ActivityThread( 2432): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.230 D/ActivityThread( 2456): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.230 D/ActivityThread(23121): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.230 D/ActivityThread( 4116): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.231 D/ActivityThread( 2390): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.233 D/ActivityThread( 4064): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.234 D/ActivityThread(11144): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.234 D/ActivityThread( 9718): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.235 D/ActivityThread( 3851): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.235 D/ActivityThread(10400): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.236 D/ActivityThread( 1458): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.236 D/ActivityThread(16648): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.238 D/ActivityThread( 4297): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.238 D/ActivityThread( 3932): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.239 D/ActivityThread( 2222): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.240 D/ActivityThread( 6990): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.241 D/ActivityThread(22386): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.242 D/ActivityThread( 4802): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.242 D/ActivityThread( 3711): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.220 D/ActivityThread(29652): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.243 D/ActivityThread( 7695): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.243 D/ActivityThread( 2810): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.245 D/ActivityThread( 3121): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.248 D/ActivityThread(11307): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.250 D/ActivityThread(13070): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.252 D/ActivityThread(13790): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.260 D/ActivityThread( 3875): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.262 D/ShortcutService( 1772): Package com.matheus.bot has 0 manifest shortcut(s), and 0 share target(s)
+12-06 19:15:25.268 D/ActivityThread( 6134): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.271 D/ActivityThread( 2222): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.276 D/ActivityThread( 5435): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.280 D/ActivityThread(22014): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.280 D/ActivityThread(24046): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.281 D/ActivityThread(27293): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.281 D/ActivityThread(31197): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.281 D/ActivityThread( 3904): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.281 D/ActivityThread(10782): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.282 D/ActivityThread( 3451): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.283 D/ActivityThread(23121): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.283 D/ActivityThread(12402): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.283 D/ActivityThread(31965): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.283 D/ActivityThread( 6323): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.284 D/ActivityThread(25491): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.284 D/ActivityThread( 7035): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.284 D/ActivityThread(20762): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.284 D/ActivityThread( 8037): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.284 D/ActivityThread(29652): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.284 D/ActivityThread(31365): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.284 D/ActivityThread( 7500): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.285 D/ActivityThread( 5936): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.285 D/ActivityThread( 5435): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.285 D/ActivityThread( 6101): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.285 D/ActivityThread(23791): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.285 D/ActivityThread(21818): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.285 D/ActivityThread( 3958): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.285 D/ActivityThread(12695): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.285 D/ActivityThread(12484): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.285 D/ActivityThread(12727): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.286 D/ActivityThread( 5642): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.286 D/ActivityThread(12122): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.286 D/ActivityThread(30267): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.286 D/ActivityThread(14335): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.286 D/ActivityThread( 4985): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.286 D/ActivityThread(32087): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.286 D/ActivityThread(16648): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.288 D/ActivityThread( 3932): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.288 D/ActivityThread( 6222): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.289 D/ActivityThread(10097): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.290 D/ActivityThread(27458): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.291 D/ActivityThread(12688): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.291 D/ActivityThread(32654): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.292 D/ActivityThread(24740): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.292 D/ActivityThread( 4150): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.292 D/ActivityThread( 2432): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.292 D/ActivityThread( 2602): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.292 D/ActivityThread( 4222): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.292 D/ActivityThread( 4197): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.292 D/ActivityThread( 4082): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.292 D/ActivityThread(31934): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.293 D/ActivityThread( 4017): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.293 D/ActivityThread( 3010): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.293 D/ActivityThread( 2415): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.293 D/ActivityThread(26424): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.294 D/ActivityThread(24725): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.294 D/ActivityThread( 2390): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.294 D/ActivityThread( 4517): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.294 D/ActivityThread( 5733): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.295 D/ActivityThread( 2810): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.295 D/ActivityThread( 3097): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.295 D/ActivityThread( 8962): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.295 D/ActivityThread( 4166): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.296 D/ActivityThread(12774): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.296 D/ActivityThread( 5157): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.296 D/ActivityThread(31151): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.297 D/ActivityThread( 4551): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.297 D/ActivityThread( 4116): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.301 D/ActivityThread( 6875): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.296 D/ActivityThread(31495): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.289 D/ActivityThread( 8822): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.303 D/ActivityThread(27371): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.307 D/ActivityThread( 6134): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.309 D/ActivityThread( 4064): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.310 D/ActivityThread( 3427): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.310 D/ActivityThread( 2261): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.322 D/ActivityThread( 2456): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.330 D/ActivityThread(11137): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.358 I/Telecom ( 1772): CarModeTracker: Package com.matheus.bot is not tracked.: SSH.oR@Aho
+12-06 19:15:25.364 D/ActivityThread( 3889): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.365 D/ActivityThread( 8330): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.370 D/ActivityThread( 6624): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.386 D/ActivityThread( 4940): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.389 D/ActivityThread( 4940): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.441 D/ActivityThread( 2440): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.441 D/ActivityThread( 6624): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.477 D/ActivityThread( 2440): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.503 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:25.536 D/ActivityThread( 1772): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.537 D/ActivityThread( 1772): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.574 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:25.575 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:25.575 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:25.631 D/ActivityThread(24291): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:25.644 D/ActivityThread(24291): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:26.434 D/ShortcutService( 1772): Getting shortcuts for launcher= com.mi.globalminusscreenuser=0 pkg=com.matheus.bot
+12-06 19:15:26.503 D/ActivityThread( 4235): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:26.505 D/ActivityThread( 4235): Package [com.matheus.bot] reported as REPLACED, but missing application info. Assuming 
+REMOVED.
+12-06 19:15:27.143 I/ActivityManager( 1772): Start proc 8434:com.matheus.bot/u0a421 for service 
+{com.matheus.bot/com.matheus.bot.BotAccessibilityService} caller=android
+12-06 19:15:27.267 E/WindowManager( 1772): setClientVisible ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity true
+12-06 19:15:27.282 D/WindowManager( 1772): Collecting in transition 215: ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t-1} 
+init visibleRequested:false
+12-06 19:15:27.315 D/WindowManager( 1772): setLockTaskAuth: task=Task{d3384e2 #806 type=standard A=10421:com.matheus.bot} 
+mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+12-06 19:15:27.316 D/WindowManager( 1772): Collecting in transition 215: Task{d3384e2 #806 type=standard A=10421:com.matheus.bot} init 
+visibleRequested:false
+12-06 19:15:27.320 D/WindowManager( 1772): setLockTaskAuth: task=Task{d3384e2 #806 type=standard A=10421:com.matheus.bot} 
+mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+12-06 19:15:27.322 D/MiuiFreeFormManagerService( 1772): onStartActivityInner as = Task{d3384e2 #806 type=standard 
+A=10421:com.matheus.bot} op = null
+12-06 19:15:27.330 I/WindowManager( 1772): Try to add startingWindow type = STARTING_WINDOW_TYPE_SPLASH_SCREEN this = 
+ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} preAllowTaskSnapshot = true afterAllowTaskSnapshot = true newTask = true 
+taskSwitch = true processRunning = false activityCreated = false activityAllDrawn = false isSnapshotCompatible = false resolvedTheme = 
+16974392 theme = 16974392
+12-06 19:15:27.342 D/WindowManager( 1772): Collecting in transition 215: ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} 
+init visibleRequested:false
+12-06 19:15:27.345 I/SoScStageCoordinator( 2456): Transition requested:TransitionRequestInfo { type = OPEN, triggerTask = 
+TaskInfo{userId=0 taskId=806 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN 
+cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.matheus.bot/.MainActivity } 
+baseActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} 
+topActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} origActivity=null 
+realActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} numActivities=1 lastActiveTime=10910497 
+supportsSplitScreenMultiWindow=true supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=200 
+token=WCT{android.window.IWindowContainerToken$Stub$Proxy@56101ae} topActivityType=1 pictureInPictureParams=null 
+shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 104 - 0, 0) 
+topActivityInfo=ActivityInfo{364eb4f com.matheus.bot.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 
+isFocused=false isVisible=false isVisibleRequested=false isSleeping=true locusId=null displayAreaFeatureId=1 
+isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false 
+topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false 
+topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false 
+topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 
+topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false 
+cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}} isImmersive=false 
+mTopActivityRequestOrientation=-2 mBehindAppLockPkg=null mOriginatingUid=0 isEmbedded=false shouldBeVisible=true 
+isCreatedByOrganizer=false mIsCastMode=false mTopActivityMediaSize=null mTopActivityRecordName=ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806} mTopActivityOrientation=-2}, pipTask = null, remoteTransition = null, displayChange = null, flags = 
+0, debugId = 215 } isSoScActive:false triggerTask:TaskInfo{userId=0 taskId=806 displayId=0 isRunning=true baseIntent=Intent { 
+act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.matheus.bot/.MainActivity } 
+baseActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} 
+topActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} origActivity=null 
+realActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} numActivities=1 lastActiveTime=10910497 
+supportsSplitScreenMultiWindow=true supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=200 
+token=WCT{android.window.IWindowContainerToken$Stub$Proxy@56101ae} topActivityType=1 pictureInPictureParams=null 
+shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 104 - 0, 0) 
+topActivityInfo=ActivityInfo{364eb4f com.matheus.bot.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 
+isFocused=false isVisible=false isVisibleRequested=false isSleeping=true locusId=null displayAreaFeatureId=1 
+isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false 
+topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false 
+topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false 
+topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 
+topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false 
+cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}} isImmersive=fal
+12-06 19:15:27.362 I/ActivityTaskManager( 1772): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] 
+flg=0x10200000 cmp=com.matheus.bot/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 from pid 8310 callingPackage com.android.shell 
+(BAL_ALLOW_PERMISSION) result code=0
+12-06 19:15:27.404 I/SmartPower: com.matheus.bot/10421(8434)( 1772): died->invisible(2706ms) R(process start ) adj=-10000.
+12-06 19:15:27.440 I/WindowManager( 1772): Add startingWindow, surfaceControl = Surface(name=d957849 Splash Screen 
+com.matheus.bot#2848)/@0x1accf7c layerId = 2848
+12-06 19:15:27.460 D/CoreBackPreview( 1772): Window{d957849 u0 Splash Screen com.matheus.bot}: Setting back callback 
+OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f2d9214, mPriority=0, mIsAnimationCallback=false}
+12-06 19:15:27.529 I/Transition( 1772): finishTransition: updateLastSurfacePosition tf=Task{d3384e2 #806 type=standard 
+A=10421:com.matheus.bot}
+12-06 19:15:27.963 I/UiModeManager( 1772): systemserver package:com.matheus.bot null
+12-06 19:15:28.087 D/PreStartingCapture( 1772): Save bitmap to disk, fileName: 
+/data/system_ce/0/pre_starting_bitmap/com.matheus.bot_0_normal_night.webp, count: 133
+12-06 19:15:28.142 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:28.142 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:28.150 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:28.150 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:28.643 W/ActivityTaskManager( 1772): Activity top resumed state loss timeout for ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806}
+12-06 19:15:28.651 W/ActivityTaskManager( 1772): Activity pause timeout for ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806}
+12-06 19:15:29.159 W/Activity( 8434): PerfMonitor: Slow Operation: Activity com.matheus.bot/.MainActivity onCreate took 929ms
+12-06 19:15:29.228 I/ForceDarkHelperStubImpl( 8434): setViewRootImplForceDark: false for com.matheus.bot.MainActivity@b4645e5, reason: 
+AppDarkModeEnable
+12-06 19:15:29.243 D/MiuiFreeformModeController( 2456): onFocusTaskChanged taskInfo: TaskInfo{userId=0 taskId=806 displayId=0 
+isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 
+cmp=com.matheus.bot/.MainActivity } baseActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} 
+topActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} origActivity=null 
+realActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} numActivities=1 lastActiveTime=10911298 
+supportsSplitScreenMultiWindow=true supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=200 
+token=WCT{android.window.IWindowContainerToken$Stub$Proxy@a67325e} topActivityType=1 pictureInPictureParams=null 
+shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 104 - 0, 0) 
+topActivityInfo=ActivityInfo{1fd463f com.matheus.bot.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 
+isFocused=true isVisible=false isVisibleRequested=false isSleeping=true locusId=null displayAreaFeatureId=1 
+isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false 
+topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false 
+topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false 
+topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 
+topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false 
+cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}} isImmersive=false 
+mTopActivityRequestOrientation=-2 mBehindAppLockPkg=null mOriginatingUid=0 isEmbedded=false shouldBeVisible=true 
+isCreatedByOrganizer=false mIsCastMode=false mTopActivityMediaSize=null mTopActivityRecordName=ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806} mTopActivityOrientation=-2}
+12-06 19:15:29.289 D/CoreBackPreview( 1772): Window{836d722 u0 com.matheus.bot/com.matheus.bot.MainActivity}: Setting back callback 
+OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@19f6a0f, mPriority=0, mIsAnimationCallback=false}
+12-06 19:15:29.513 I/WindowManager( 1772): Relayout Window{836d722 u0 com.matheus.bot/com.matheus.bot.MainActivity}: oldVis=4 newVis=0 
+focusMayChange = true requestedWidth = 1080 requestedHeight = 2400 outFrames = ClientWindowFrames{frame=[0,0][1080,2400] 
+display=[0,0][1080,2400] parentFrame=[0,0][0,0]} outSurfaceControl = 
+Surface(name=com.matheus.bot/com.matheus.bot.MainActivity#2851)/@0x51c5e21
+12-06 19:15:29.924 D/WindowManager( 1772): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} in Surface(name=com.matheus.bot/com.matheus.bot.MainActivity#2851)/@0xeea1488
+12-06 19:15:29.927 I/WindowManager( 1772): onFirstWindowDrawn, try to remove startingWindow. this = ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806} associatedTask = null isMainWindow = true mStartingWindow = Window{d957849 u0 Splash Screen 
+com.matheus.bot} mStartingData = SplashScreenStartingData{dd94ec0 waitForSyncTransactionCommit=false removeAfterTransaction= 0}
+12-06 19:15:29.934 I/ATMSImpl( 1772): No snapshot since not start by launcher, activity=com.matheus.bot/.MainActivity
+12-06 19:15:29.934 I/SmartPower( 1772): Miui monitor launch : com.matheus.bot/.MainActivity  transitionTime:0  launchTime:2738  
+launchFrom:com.android.shell  launchType:2
+12-06 19:15:29.952 D/CoreBackPreview( 1772): Window{d957849 u0 Splash Screen com.matheus.bot}: Setting back callback null
+12-06 19:15:29.959 D/WindowManager( 1772): Starting window removed Window{d957849 u0 Splash Screen com.matheus.bot}
+12-06 19:15:29.961 D/WindowManager( 1772): setParent old=ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806},new=null,this 
+window=Window{d957849 u0 Splash Screen com.matheus.bot},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.ActivityRecord.removeChild:5529 com.android.server.wm.ActivityRecord.removeChild:504 
+com.android.server.wm.WindowContainer.removeImmediately:984 com.android.server.wm.WindowState.removeImmediately:2536 
+com.android.server.wm.WindowState.removeIfPossible:2724 
+12-06 19:15:29.962 D/WindowManager( 1772): postWindowRemoveCleanupLocked: Removing startingWindow Window{d957849 u0 Splash Screen 
+com.matheus.bot} from ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} activity = ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806}
+12-06 19:15:30.059 E/WindowManager( 1772): setClientVisible ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} false
+12-06 19:15:34.591 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:51.281 D/WindowManager( 1772): Collecting in transition 216: ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} 
+init visibleRequested:false
+12-06 19:15:51.281 E/WindowManager( 1772): setClientVisible ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} true
+12-06 19:15:51.290 I/ForceDarkHelperStubImpl( 8434): setViewRootImplForceDark: false for com.matheus.bot.MainActivity@b4645e5, reason: 
+AppDarkModeEnable
+12-06 19:15:51.319 I/WindowManager( 1772): Try to add startingWindow type = STARTING_WINDOW_TYPE_SPLASH_SCREEN this = 
+ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} preAllowTaskSnapshot = true afterAllowTaskSnapshot = true newTask = false 
+taskSwitch = true processRunning = true activityCreated = true activityAllDrawn = false isSnapshotCompatible = false resolvedTheme = 
+16974392 theme = 16974392
+12-06 19:15:51.345 I/BLASTSyncEngine( 1772): SyncGroup 216:  Unfinished container:ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806}
+12-06 19:15:51.345 I/BLASTSyncEngine( 1772): isActivitySyncFinished isSyncFinished false ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806}
+12-06 19:15:51.351 I/BLASTSyncEngine( 1772): SyncGroup 216:  Unfinished container:ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806}
+12-06 19:15:51.351 I/BLASTSyncEngine( 1772): isActivitySyncFinished isSyncFinished false ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806}
+12-06 19:15:51.363 I/BLASTSyncEngine( 1772): SyncGroup 216:  Unfinished container:ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806}
+12-06 19:15:51.363 I/BLASTSyncEngine( 1772): isActivitySyncFinished isSyncFinished false ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806}
+12-06 19:15:51.395 I/WindowManager( 1772): Add startingWindow, surfaceControl = Surface(name=7f63932 Splash Screen 
+com.matheus.bot#2858)/@0x74ab67e layerId = 2858
+12-06 19:15:51.419 D/WindowManager( 1772): isSyncFinished true. this: Window{7f63932 u0 Splash Screen com.matheus.bot}
+12-06 19:15:51.421 I/SmartPower: com.matheus.bot/10421(8434)( 1772): invisible->visible(24016ms) R(become visible) adj=0.
+12-06 19:15:51.421 E/WindowManager( 1772): setClientVisible ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} true
+12-06 19:15:51.422 D/WindowManager( 1772): Final targets: [Task{d3384e2 #806 type=standard A=10421:com.matheus.bot}, 
+DefaultTaskDisplayArea@156010370]
+12-06 19:15:51.438 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{7f63932 u0 Splash Screen 
+com.matheus.bot} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:51.444 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{7f63932 u0 Splash Screen 
+com.matheus.bot} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:51.450 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{7f63932 u0 Splash Screen 
+com.matheus.bot} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:51.459 D/CoreBackPreview( 1772): Window{7f63932 u0 Splash Screen com.matheus.bot}: Setting back callback 
+OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c176f18, mPriority=0, mIsAnimationCallback=false}
+12-06 19:15:51.462 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{7f63932 u0 Splash Screen 
+com.matheus.bot} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:51.473 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{7f63932 u0 Splash Screen 
+com.matheus.bot} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-06 19:15:51.483 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{7f63932 u0 Splash Screen 
+com.matheus.bot} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-06 19:15:51.493 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{7f63932 u0 Splash Screen 
+com.matheus.bot} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-06 19:15:51.512 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{7f63932 u0 Splash Screen 
+com.matheus.bot} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-06 19:15:51.521 I/AppsFilter( 1772): interaction: PackageSetting{a9870e9 com.matheus.bot/10421} -> PackageSetting{358c963 
+com.google.android.inputmethod.latin/10182} BLOCKED
+12-06 19:15:51.522 I/WindowManager( 1772): wms.showSurfaceRobustly mWin:Window{7f63932 u0 Splash Screen com.matheus.bot}
+12-06 19:15:51.533 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{7f63932 u0 Splash Screen 
+com.matheus.bot} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-06 19:15:51.535 I/WindowManager( 1772): Relayout Window{836d722 u0 com.matheus.bot/com.matheus.bot.MainActivity}: oldVis=4 newVis=0 
+focusMayChange = true requestedWidth = 1080 requestedHeight = 2400 outFrames = ClientWindowFrames{frame=[0,0][1080,2400] 
+display=[0,0][1080,2400] parentFrame=[0,0][0,0]} outSurfaceControl = 
+Surface(name=com.matheus.bot/com.matheus.bot.MainActivity#2863)/@0x17db9a9
+12-06 19:15:51.603 D/WindowManager( 1772): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} in Surface(name=com.matheus.bot/com.matheus.bot.MainActivity#2863)/@0x5a10930
+12-06 19:15:51.604 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{7f63932 u0 Splash Screen 
+com.matheus.bot} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-06 19:15:51.606 I/WindowManager( 1772): onFirstWindowDrawn, try to remove startingWindow. this = ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806} associatedTask = null isMainWindow = true mStartingWindow = Window{7f63932 u0 Splash Screen 
+com.matheus.bot} mStartingData = SplashScreenStartingData{203aa58 waitForSyncTransactionCommit=false removeAfterTransaction= 0}
+12-06 19:15:51.619 I/ATMSImpl( 1772): No snapshot since not start by launcher, activity=com.matheus.bot/.MainActivity
+12-06 19:15:51.621 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{7f63932 u0 Splash Screen 
+com.matheus.bot} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-06 19:15:51.632 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{7f63932 u0 Splash Screen 
+com.matheus.bot} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-06 19:15:51.643 I/WindowManager( 1772): wms.showSurfaceRobustly mWin:Window{836d722 u0 com.matheus.bot/com.matheus.bot.MainActivity}
+12-06 19:15:51.649 D/WindowManager( 1772): Starting window removed Window{7f63932 u0 Splash Screen com.matheus.bot}
+12-06 19:15:51.657 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{7f63932 u0 Splash Screen 
+com.matheus.bot EXITING} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-06 19:15:51.659 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{7f63932 u0 Splash Screen 
+com.matheus.bot EXITING} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-06 19:15:51.664 D/ContentCapturePerUserService( 1772): Notified activity assist data for activity: Token{6f18b30 
+ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806}} without a session Id
+12-06 19:15:51.668 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{7f63932 u0 Splash Screen 
+com.matheus.bot EXITING} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-06 19:15:51.675 D/CoreBackPreview( 1772): Window{7f63932 u0 Splash Screen com.matheus.bot EXITING}: Setting back callback null
+12-06 19:15:51.714 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{7f63932 u0 Splash Screen 
+com.matheus.bot EXITING} isEnable = false appearance = 24 getRecordAppearance() = 0
+12-06 19:15:51.728 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:51.842 I/WindowManager( 1772): StartingWindow exit animation finished, win = Window{7f63932 u0 Splash Screen com.matheus.bot 
+EXITING} remove = true
+12-06 19:15:51.843 D/WindowManager( 1772): setParent old=ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806},new=null,this 
+window=Window{7f63932 u0 Splash Screen com.matheus.bot},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.ActivityRecord.removeChild:5529 com.android.server.wm.ActivityRecord.removeChild:504 
+com.android.server.wm.WindowContainer.removeImmediately:984 com.android.server.wm.WindowState.removeImmediately:2536 
+com.android.server.wm.WindowState.destroySurface:3613 
+12-06 19:15:51.844 D/WindowManager( 1772): postWindowRemoveCleanupLocked: Removing startingWindow Window{7f63932 u0 Splash Screen 
+com.matheus.bot} from ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} activity = ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806}
+12-06 19:15:51.844 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:51.860 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:52.044 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:52.048 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:52.064 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:52.067 W/WindowManager( 1772): Changing focus from Window{8b598c3 u0 NotificationShade} to Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} displayId=0 
+Callers=com.android.server.wm.RootWindowContainer.updateFocusedWindowLocked:594 
+com.android.server.wm.WindowManagerService.updateFocusedWindowLocked:7177 
+com.android.server.wm.WindowManagerService.relayoutWindowInner:3078 com.android.server.wm.WindowManagerService.relayoutWindow:2726 
+12-06 19:15:52.074 D/WindowManager( 1772): wms.Input focus has changed to Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} display=0 updateInputWindows = true
+12-06 19:15:52.086 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:52.101 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:52.148 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:52.155 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:52.922 D/WindowManager( 1772): Collecting in transition 217: ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} 
+init visibleRequested:true
+12-06 19:15:52.927 W/WindowManager( 1772): Changing focus from Window{836d722 u0 com.matheus.bot/com.matheus.bot.MainActivity} to null 
+displayId=0 Callers=com.android.server.wm.RootWindowContainer.updateFocusedWindowLocked:594 
+com.android.server.wm.WindowManagerService.updateFocusedWindowLocked:7177 
+com.android.server.wm.ActivityTaskManagerService.setLastResumedActivityUncheckLocked:5845 
+com.android.server.wm.ActivityTaskSupervisor.updateTopResumedActivityIfNeeded:2452 
+12-06 19:15:52.933 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:52.942 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:52.942 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:52.946 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:52.953 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:52.980 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:52.998 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:53.009 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:53.029 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:53.130 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:53.134 I/Transition( 1772): forceAddToTransition Task{d3384e2 #806 type=standard A=10421:com.matheus.bot}
+12-06 19:15:53.134 D/WindowManager( 1772): Final targets: [Task{a95dfd5 #1 type=home}, Task{d3384e2 #806 type=standard 
+A=10421:com.matheus.bot}, WallpaperWindowToken{758f061 token=android.os.Binder@adc19ba}]
+12-06 19:15:53.147 E/WindowManager( 1772):  source = Task{d3384e2 #806 type=standard A=10421:com.matheus.bot} excludeMiuiNavBar = true 
+excludeMiuiStatusBar = true excludeIme = false excludeNavBar = true miuiNavSurfaceControl = Surface(name=Miui Fake NavBar#48)/@0xa5f4dbf 
+miuiStatusSurfaceControl = Surface(name=Miui Fake StatusBar#47)/@0xfceab19
+12-06 19:15:53.170 D/WindowManager( 1772): snapshot isNothing = false source = Task{d3384e2 #806 type=standard A=10421:com.matheus.bot}
+12-06 19:15:54.056 D/Transition( 1772): setToBackByHome for Task{d3384e2 #806 type=standard A=10421:com.matheus.bot}
+12-06 19:15:54.056 E/WindowManager( 1772): setClientVisible ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} false
+12-06 19:15:54.124 D/Aurogon ( 1772):  onForegroundActivitiesChanged packageName = com.matheus.bot
+12-06 19:15:54.508 D/WindowManager( 1772): Collecting in transition 218: Task{d3384e2 #806 type=standard A=10421:com.matheus.bot} init 
+visibleRequested:false
+12-06 19:15:54.513 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:54.513 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:54.519 I/WindowManager( 1772): Try to add startingWindow type = STARTING_WINDOW_TYPE_SNAPSHOT this = ActivityRecord{8bedada 
+u0 com.matheus.bot/.MainActivity t806} preAllowTaskSnapshot = true afterAllowTaskSnapshot = true newTask = false taskSwitch = true 
+processRunning = true activityCreated = true activityAllDrawn = true isSnapshotCompatible = true resolvedTheme = 16974392 theme = 
+16974392
+12-06 19:15:54.524 I/SoScStageCoordinator( 2456): Transition requested:TransitionRequestInfo { type = TO_FRONT, triggerTask = 
+TaskInfo{userId=0 taskId=806 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN 
+cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.matheus.bot/.MainActivity } 
+baseActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} 
+topActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} origActivity=null 
+realActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} numActivities=1 lastActiveTime=10936073 
+supportsSplitScreenMultiWindow=true supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=200 
+token=WCT{android.window.IWindowContainerToken$Stub$Proxy@2b03bd2} topActivityType=1 pictureInPictureParams=null 
+shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 104 - 0, 0) 
+topActivityInfo=ActivityInfo{dafa4a3 com.matheus.bot.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 
+isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 
+isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false 
+topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false 
+topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false 
+topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 
+topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false 
+cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}} isImmersive=false 
+mTopActivityRequestOrientation=-2 mBehindAppLockPkg=null mOriginatingUid=0 isEmbedded=false shouldBeVisible=true 
+isCreatedByOrganizer=false mIsCastMode=false mTopActivityMediaSize=null mTopActivityRecordName=ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806} mTopActivityOrientation=-2}, pipTask = null, remoteTransition = RemoteTransition { remoteTransition 
+= android.window.IRemoteTransition$Stub$Proxy@104f3a0, appThread = null, debugName = null, hyperRemoteTransition = null }, displayChange 
+= null, flags = 0, debugId = 218 } isSoScActive:false triggerTask:TaskInfo{userId=0 taskId=806 displayId=0 isRunning=true 
+baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 
+cmp=com.matheus.bot/.MainActivity } baseActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} 
+topActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} origActivity=null 
+realActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} numActivities=1 lastActiveTime=10936073 
+supportsSplitScreenMultiWindow=true supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=200 
+token=WCT{android.window.IWindowContainerToken$Stub$Proxy@2b03bd2} topActivityType=1 pictureInPictureParams=null 
+shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 104 - 0, 0) 
+topActivityInfo=ActivityInfo{dafa4a3 com.matheus.bot.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 
+isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 
+isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false 
+topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false 
+topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false 
+topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 
+topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystem
+12-06 19:15:54.529 I/SmartPower: com.matheus.bot/10421(8434)( 1772): visible->invisible(3110ms) R(become invisible) adj=200.
+12-06 19:15:54.529 I/SmartPower: com.matheus.bot/10421(8434)( 1772): invisible->background(0ms) R(become background) adj=200.
+12-06 19:15:54.534 D/WindowManager( 1772): Collecting in transition 218: ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} 
+init visibleRequested:false
+12-06 19:15:54.535 E/WindowManager( 1772): setClientVisible ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} true
+12-06 19:15:54.537 I/ForceDarkHelperStubImpl( 8434): setViewRootImplForceDark: false for com.matheus.bot.MainActivity@b4645e5, reason: 
+AppDarkModeEnable
+12-06 19:15:54.541 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:54.541 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:54.543 I/SmartPower: com.matheus.bot/10421(8434)( 1772): background->invisible(14ms) R(become foreground) adj=200.
+12-06 19:15:54.549 I/SmartPower: com.matheus.bot/10421(8434)( 1772): invisible->visible(6ms) R(become visible) adj=200.
+12-06 19:15:54.549 E/WindowManager( 1772): setClientVisible ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} true
+12-06 19:15:54.550 D/MiuiFreeformModeController( 2456): onFocusTaskChanged taskInfo: TaskInfo{userId=0 taskId=806 displayId=0 
+isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 
+cmp=com.matheus.bot/.MainActivity } baseActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} 
+topActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} origActivity=null 
+realActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} numActivities=1 lastActiveTime=10937692 
+supportsSplitScreenMultiWindow=true supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=200 
+token=WCT{android.window.IWindowContainerToken$Stub$Proxy@255a9cc} topActivityType=1 pictureInPictureParams=null 
+shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null 
+topActivityInfo=ActivityInfo{7fda415 com.matheus.bot.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 
+isFocused=true isVisible=false isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 
+isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false 
+topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false 
+topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false 
+topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 
+topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false 
+cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}} isImmersive=false 
+mTopActivityRequestOrientation=-1 mBehindAppLockPkg=null mOriginatingUid=0 isEmbedded=false shouldBeVisible=true 
+isCreatedByOrganizer=false mIsCastMode=false mTopActivityMediaSize=null mTopActivityRecordName=ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806} mTopActivityOrientation=-1}
+12-06 19:15:54.551 D/WindowManager( 1772): Final targets: [Task{d3384e2 #806 type=standard A=10421:com.matheus.bot}, Task{a95dfd5 #1 
+type=home}]
+12-06 19:15:54.559 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:54.570 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:54.582 D/WindowManagerShell( 2456): onActivityRestartAttempt: ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity}
+12-06 19:15:54.599 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:54.602 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:54.603 W/WindowManager( 1772): Changing focus from null to Window{836d722 u0 com.matheus.bot/com.matheus.bot.MainActivity} 
+displayId=0 Callers=com.android.server.wm.RootWindowContainer.updateFocusedWindowLocked:594 
+com.android.server.wm.WindowManagerService.updateFocusedWindowLocked:7177 
+com.android.server.wm.WindowManagerService.relayoutWindowInner:3078 com.android.server.wm.WindowManagerService.relayoutWindow:2726 
+12-06 19:15:54.604 D/WindowManager( 1772): wms.Input focus has changed to Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} display=0 updateInputWindows = true
+12-06 19:15:54.604 I/WindowManager( 1772): Relayout Window{836d722 u0 com.matheus.bot/com.matheus.bot.MainActivity}: oldVis=4 newVis=0 
+focusMayChange = true requestedWidth = 1080 requestedHeight = 2400 outFrames = ClientWindowFrames{frame=[0,0][1080,2400] 
+display=[0,0][1080,2400] parentFrame=[0,0][0,0]} outSurfaceControl = 
+Surface(name=com.matheus.bot/com.matheus.bot.MainActivity#2888)/@0x981aaab
+12-06 19:15:54.657 D/WindowManager( 1772): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} in Surface(name=com.matheus.bot/com.matheus.bot.MainActivity#2888)/@0x3ddf4fa
+12-06 19:15:54.659 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:54.661 I/WindowManager( 1772): onFirstWindowDrawn, try to remove startingWindow. this = ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806} associatedTask = null isMainWindow = true mStartingWindow = Window{7ae81c1 u0 SnapshotStartingWindow 
+for taskId=806} mStartingData = SnapshotStartingData{322c645 waitForSyncTransactionCommit=false removeAfterTransaction= 0}
+12-06 19:15:54.663 I/SmartPower( 1772): Miui monitor launch : com.matheus.bot/.MainActivity  transitionTime:50  launchTime:155  
+launchFrom:com.android.shell  launchType:3
+12-06 19:15:54.677 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:54.688 I/WindowManager( 1772): wms.showSurfaceRobustly mWin:Window{836d722 u0 com.matheus.bot/com.matheus.bot.MainActivity}
+12-06 19:15:54.729 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:54.739 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:54.743 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:54.775 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:54.777 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:54.935 D/WindowManager( 1772): setParent old=ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806},new=null,this 
+window=Window{7ae81c1 u0 SnapshotStartingWindow for taskId=806},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.ActivityRecord.removeChild:5529 com.android.server.wm.ActivityRecord.removeChild:504 
+com.android.server.wm.WindowContainer.removeImmediately:984 com.android.server.wm.WindowState.removeImmediately:2536 
+com.android.server.wm.WindowState.destroySurface:3613 
+12-06 19:15:54.937 D/WindowManager( 1772): postWindowRemoveCleanupLocked: Removing startingWindow Window{7ae81c1 u0 
+SnapshotStartingWindow for taskId=806} from ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} activity = 
+ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806}
+12-06 19:15:54.937 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:54.951 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:55.406 I/Transition( 1772): finishTransition: updateLastSurfacePosition tf=Task{d3384e2 #806 type=standard 
+A=10421:com.matheus.bot}
+12-06 19:15:55.424 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:55.436 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:55.478 D/MiuiFreeformServiceImpl( 1772): addLaunchFreeformActivityOptionIfNeed skip due to not find sourceTask: null 
+sourceFfas: null sourceFreeFormActivity: ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806}
+12-06 19:15:55.481 D/WindowManager( 1772): setLockTaskAuth: task=Task{d3384e2 #806 type=standard A=10421:com.matheus.bot} 
+mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+12-06 19:15:55.482 D/MiuiFreeFormManagerService( 1772): onStartActivityInner as = Task{d3384e2 #806 type=standard 
+A=10421:com.matheus.bot} op = null
+12-06 19:15:55.493 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:55.493 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:55.498 I/ActivityTaskManager( 1772): START u0 
+{cmp=com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 
+10421 from pid 8434 callingPackage com.matheus.bot (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-06 19:15:55.499 I/SoScStageCoordinator( 2456): Transition requested:TransitionRequestInfo { type = OPEN, triggerTask = 
+TaskInfo{userId=0 taskId=806 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN 
+cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.matheus.bot/.MainActivity } 
+baseActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} 
+topActivity=ComponentInfo{com.android.systemui/com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity} 
+origActivity=null realActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} numActivities=2 lastActiveTime=10938644 
+supportsSplitScreenMultiWindow=true supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=200 
+token=WCT{android.window.IWindowContainerToken$Stub$Proxy@82c1cc9} topActivityType=1 pictureInPictureParams=null 
+shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null 
+topActivityInfo=ActivityInfo{803afce com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity} launchCookies=[] 
+positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null 
+displayAreaFeatureId=1 isTopActivityTransparent=true appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false 
+topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false 
+topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false 
+topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 
+topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false 
+cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}} isImmersive=false 
+mTopActivityRequestOrientation=-1 mBehindAppLockPkg=null mOriginatingUid=0 isEmbedded=false shouldBeVisible=true 
+isCreatedByOrganizer=false mIsCastMode=false mTopActivityMediaSize=null mTopActivityRecordName=ActivityRecord{113785a u0 
+com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity t806} mTopActivityOrientation=-2}, pipTask = null, 
+remoteTransition = null, displayChange = null, flags = 0, debugId = 219 } isSoScActive:false triggerTask:TaskInfo{userId=0 taskId=806 
+displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 
+cmp=com.matheus.bot/.MainActivity } baseActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} 
+topActivity=ComponentInfo{com.android.systemui/com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity} 
+origActivity=null realActivity=ComponentInfo{com.matheus.bot/com.matheus.bot.MainActivity} numActivities=2 lastActiveTime=10938644 
+supportsSplitScreenMultiWindow=true supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=200 
+token=WCT{android.window.IWindowContainerToken$Stub$Proxy@82c1cc9} topActivityType=1 pictureInPictureParams=null 
+shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null 
+topActivityInfo=ActivityInfo{803afce com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity} launchCookies=[] 
+positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null 
+displayAreaFeatureId=1 isTopActivityTransparent=true appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false 
+topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false 
+topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false 
+topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=108
+12-06 19:15:55.504 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:55.510 W/WindowManager( 1772): Changing focus from Window{836d722 u0 com.matheus.bot/com.matheus.bot.MainActivity} to null 
+displayId=0 Callers=com.android.server.wm.RootWindowContainer.updateFocusedWindowLocked:594 
+com.android.server.wm.WindowManagerService.updateFocusedWindowLocked:7177 
+com.android.server.wm.ActivityTaskManagerService.setLastResumedActivityUncheckLocked:5845 
+com.android.server.wm.ActivityTaskSupervisor.updateTopResumedActivityIfNeeded:2452 
+12-06 19:15:55.514 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:55.514 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:55.515 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:55.636 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:55.660 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:55.668 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:55.675 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:55.681 I/SmartPower( 1772): Miui monitor launch : 
+com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity  transitionTime:239  launchTime:234  
+launchFrom:com.matheus.bot  launchType:2
+12-06 19:15:55.681 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:57.250 D/MiuiFreeFormGestureController( 1772): deliverResultForFinishActivity resultTo: ActivityRecord{8bedada u0 
+com.matheus.bot/.MainActivity t806} resultFrom: ActivityRecord{113785a u0 
+com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity t806 f}} isInVideoOrGameScene: false intent: Intent { 
+flg=0x800000 cmp=com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity (has extras) }
+12-06 19:15:57.255 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:57.255 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:57.277 W/WindowManager( 1772): Changing focus from null to Window{836d722 u0 com.matheus.bot/com.matheus.bot.MainActivity} 
+displayId=0 Callers=com.android.server.wm.RootWindowContainer.updateFocusedWindowLocked:594 
+com.android.server.wm.WindowManagerService.updateFocusedWindowLocked:7177 
+com.android.server.wm.ActivityTaskManagerService.setLastResumedActivityUncheckLocked:5845 
+com.android.server.wm.ActivityTaskSupervisor.updateTopResumedActivityIfNeeded:2452 
+12-06 19:15:57.278 D/WindowManager( 1772): wms.Input focus has changed to Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} display=0 updateInputWindows = true
+12-06 19:15:57.280 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:57.280 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:57.301 I/ActivityManager( 1772): Background started FGS: Allowed [callingPackage: com.matheus.bot; callingUid: 10421; 
+uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.matheus.bot/.FloatingOverlayService (has extras) }; code:PROC_STATE_TOP; 
+tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; targetSdkVersion:35; 
+callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-06 19:15:57.411 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:57.418 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:57.420 D/WindowManager( 1772): setParent old=Task{d3384e2 #806 type=standard A=10421:com.matheus.bot},new=null,this 
+window=ActivityRecord{113785a u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity t806 
+f}},callers=com.android.server.wm.WindowContainer.removeChild:914 com.android.server.wm.TaskFragment.removeChild:3343 
+com.android.server.wm.Task.removeChild:1913 com.android.server.wm.Task.removeChild:1892 
+com.android.server.wm.WindowContainer.removeImmediately:984 com.android.server.wm.WindowToken.removeImmediately:395 
+12-06 19:15:57.421 D/WindowManager( 1772): setLockTaskAuth: task=Task{d3384e2 #806 type=standard A=10421:com.matheus.bot} 
+mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+12-06 19:15:57.423 W/AppOps  ( 1772): Noting op not finished: uid 10421 pkg com.matheus.bot code 24 startTime of in progress 
+event=1796595357392
+12-06 19:15:57.439 D/CoreBackPreview( 1772): Window{83c9122 u0 com.matheus.bot}: Setting back callback 
+OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f8f86d2, mPriority=0, mIsAnimationCallback=false}
+12-06 19:15:57.444 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:57.462 D/WindowManager( 1772): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING Window{83c9122 u0 com.matheus.bot} in 
+Surface(name=#2912)/@0x1b8b6a0
+12-06 19:15:57.463 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:57.465 D/CoreBackPreview( 1772): Window{4469e88 u0 com.matheus.bot}: Setting back callback 
+OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@dac6ff, mPriority=0, mIsAnimationCallback=false}
+12-06 19:15:57.466 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:57.471 I/WindowManager( 1772): wms.showSurfaceRobustly mWin:Window{83c9122 u0 com.matheus.bot}
+12-06 19:15:57.475 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:57.493 D/WindowManager( 1772): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING Window{4469e88 u0 com.matheus.bot} in 
+Surface(name=#2913)/@0x6591e2a
+12-06 19:15:57.494 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:57.497 I/WindowManager( 1772): wms.showSurfaceRobustly mWin:Window{4469e88 u0 com.matheus.bot}
+12-06 19:15:57.503 W/MediaProjectionManagerServiceStubImpl( 1772): start media_projection for com.matheus.bot,10421
+12-06 19:15:57.510 I/DisplayDeviceRepository( 1772): Display device added: DisplayDeviceInfo{"BotScreenCapture": 
+uniqueId="virtual:com.matheus.bot,10421,BotScreenCapture,8", 1080 x 2400, modeId 19, renderFrameRate 60.0, defaultModeId 19, 
+userPreferredModeId -1, supportedModes [{id=19, width=1080, height=2400, fps=60.0, vsync=60.0, synthetic=false, 
+alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, 
+gameContentTypeSupported false, density 450, 450.0 x 450.0 dpi, appVsyncOff 0, presDeadline 16666666, touch NONE, rotation 0, type 
+VIRTUAL, deviceProductInfo null, state ON, committedState UNKNOWN, owner com.matheus.bot (uid 10421), frameRateOverride , 
+brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_PRIVATE, FLAG_PRESENTATION, 
+installOrientation 0, displayShape DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 
+rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-06 19:15:57.569 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:57.570 I/DisplayDevice( 1772): [10] Layerstack set to 10 for virtual:com.matheus.bot,10421,BotScreenCapture,8
+12-06 19:15:57.573 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:57.594 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:57.595 I/DisplayPowerController2[10]( 1772): BrightnessEvent: disp=10, 
+physDisp=virtual:com.matheus.bot,10421,BotScreenCapture,8, displayState=ON, displayPolicy=BRIGHT, brt=0.001709819, initBrt=NaN, 
+rcmdBrt=NaN, preBrt=NaN, lux=0.0, preLux=0.0, hbmMax=1.0, hbmMode=off, rbcStrength=-1, thrmMax=1.0, powerFactor=1.0, 
+wasShortTermModelActive=false, flags=, reason=manual, autoBrightness=false, strategy=InvalidBrightnessStrategy, 
+autoBrightnessMode=default
+12-06 19:15:57.601 W/WindowManager( 1772):  displayMetricsChanged=false physicalDisplayChanged=false displayId=10 
+newUniqueId=virtual:com.matheus.bot,10421,BotScreenCapture,8 currentUnique=virtual:com.matheus.bot,10421,BotScreenCapture,8
+12-06 19:15:57.602 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:57.614 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:57.620 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:57.636 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:58.064 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:58.064 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:58.065 D/WindowManager( 1772): Collecting in transition 221: ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} 
+init visibleRequested:true
+12-06 19:15:58.070 W/WindowManager( 1772): Changing focus from Window{836d722 u0 com.matheus.bot/com.matheus.bot.MainActivity} to null 
+displayId=0 Callers=com.android.server.wm.RootWindowContainer.updateFocusedWindowLocked:594 
+com.android.server.wm.WindowManagerService.updateFocusedWindowLocked:7177 
+com.android.server.wm.ActivityTaskManagerService.setLastResumedActivityUncheckLocked:5845 
+com.android.server.wm.ActivityTaskSupervisor.updateTopResumedActivityIfNeeded:2452 
+12-06 19:15:58.076 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:58.085 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:58.085 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:58.089 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:58.115 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:58.130 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:58.137 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:58.171 D/WindowManager( 1772):  applyPostLayoutPolicyLw modify AppearanceRegion  win = Window{836d722 u0 
+com.matheus.bot/com.matheus.bot.MainActivity} isEnable = false appearance = 0 getRecordAppearance() = 0
+12-06 19:15:58.173 I/Transition( 1772): forceAddToTransition Task{d3384e2 #806 type=standard A=10421:com.matheus.bot}
+12-06 19:15:58.173 D/WindowManager( 1772): Final targets: [Task{a95dfd5 #1 type=home}, Task{d3384e2 #806 type=standard 
+A=10421:com.matheus.bot}, WallpaperWindowToken{758f061 token=android.os.Binder@adc19ba}]
+12-06 19:15:58.179 E/WindowManager( 1772):  source = Task{d3384e2 #806 type=standard A=10421:com.matheus.bot} excludeMiuiNavBar = true 
+excludeMiuiStatusBar = true excludeIme = false excludeNavBar = true miuiNavSurfaceControl = Surface(name=Miui Fake NavBar#48)/@0xa5f4dbf 
+miuiStatusSurfaceControl = Surface(name=Miui Fake StatusBar#47)/@0xfceab19
+12-06 19:15:58.195 D/WindowManager( 1772): snapshot isNothing = false source = Task{d3384e2 #806 type=standard A=10421:com.matheus.bot}
+12-06 19:15:58.846 D/Transition( 1772): setToBackByHome for Task{d3384e2 #806 type=standard A=10421:com.matheus.bot}
+12-06 19:15:58.846 E/WindowManager( 1772): setClientVisible ActivityRecord{8bedada u0 com.matheus.bot/.MainActivity t806} false
+12-06 19:15:58.900 D/Aurogon ( 1772):  onForegroundActivitiesChanged packageName = com.matheus.bot
+12-06 19:15:59.674 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:59.674 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:15:59.705 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:15:59.705 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:16:00.855 I/WindowManager( 1772): finishDrawing of orientation change: Window{83c9122 u0 com.matheus.bot} 212ms
+12-06 19:16:00.855 D/WindowManager( 1772): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING Window{83c9122 u0 com.matheus.bot} in 
+Surface(name=#2912)/@0x1b8b6a0
+12-06 19:16:00.924 I/WindowManager( 1772): finishDrawing of orientation change: Window{4469e88 u0 com.matheus.bot} 281ms
+12-06 19:16:00.925 D/WindowManager( 1772): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING Window{4469e88 u0 com.matheus.bot} in 
+Surface(name=#2913)/@0x6591e2a
+12-06 19:16:06.697 I/DisplayDeviceRepository( 1772): Display device changed: DisplayDeviceInfo{"BotScreenCapture": 
+uniqueId="virtual:com.matheus.bot,10421,BotScreenCapture,8", 2400 x 1080, modeId 20, renderFrameRate 60.0, defaultModeId 20, 
+userPreferredModeId -1, supportedModes [{id=20, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, 
+alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, 
+gameContentTypeSupported false, density 450, 450.0 x 450.0 dpi, appVsyncOff 0, presDeadline 16666666, touch NONE, rotation 0, type 
+VIRTUAL, deviceProductInfo null, state ON, committedState UNKNOWN, owner com.matheus.bot (uid 10421), frameRateOverride , 
+brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_PRIVATE, FLAG_PRESENTATION, 
+installOrientation 0, displayShape DisplayShape{ spec=-1464947851 displayWidth=2400 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 
+rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-06 19:16:06.699 W/WindowManager( 1772):  displayMetricsChanged=true physicalDisplayChanged=false displayId=10 
+newUniqueId=virtual:com.matheus.bot,10421,BotScreenCapture,8 currentUnique=virtual:com.matheus.bot,10421,BotScreenCapture,8
+12-06 19:16:06.720 W/WindowManager( 1772):  displayMetricsChanged=false physicalDisplayChanged=false displayId=10 
+newUniqueId=virtual:com.matheus.bot,10421,BotScreenCapture,8 currentUnique=virtual:com.matheus.bot,10421,BotScreenCapture,8
+12-06 19:18:57.687 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:22:22.058 I/ActivityManager( 1772): Cancel FGS notification userId: 0 definingUid: 10421 packageName: com.matheus.bot 
+processName:com.matheus.bot ChannelId:bot_overlay_channel foregroundNotiWhen:1796595357493 Notiflags:64
+12-06 19:22:22.089 I/DisplayDeviceRepository( 1772): Display device removed: DisplayDeviceInfo{"BotScreenCapture": 
+uniqueId="virtual:com.matheus.bot,10421,BotScreenCapture,8", 2400 x 1080, modeId 20, renderFrameRate 60.0, defaultModeId 20, 
+userPreferredModeId -1, supportedModes [{id=20, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, 
+alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, 
+gameContentTypeSupported false, density 450, 450.0 x 450.0 dpi, appVsyncOff 0, presDeadline 16666666, touch NONE, rotation 0, type 
+VIRTUAL, deviceProductInfo null, state ON, committedState UNKNOWN, owner com.matheus.bot (uid 10421), frameRateOverride , 
+brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_PRIVATE, FLAG_PRESENTATION, 
+installOrientation 0, displayShape DisplayShape{ spec=-1464947851 displayWidth=2400 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 
+rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-06 19:22:22.118 W/MediaProjectionManagerServiceStubImpl( 1772): finish media_projection for com.matheus.bot,10421
+12-06 19:22:22.202 D/CoreBackPreview( 1772): Window{83c9122 u0 com.matheus.bot}: Setting back callback null
+12-06 19:22:22.207 D/WindowManager( 1772): setParent old=WindowToken{a596904 type=2038 android.os.BinderProxy@108c117},new=null,this 
+window=Window{83c9122 u0 com.matheus.bot},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.WindowContainer.removeImmediately:984 com.android.server.wm.WindowState.removeImmediately:2536 
+com.android.server.wm.WindowState.removeIfPossible:2724 com.android.server.wm.WindowManagerService.removeClientToken:2464 
+com.android.server.wm.Session.remove:290 
+12-06 19:22:22.224 D/CoreBackPreview( 1772): Window{4469e88 u0 com.matheus.bot}: Setting back callback null
+12-06 19:22:22.227 D/WindowManager( 1772): setParent old=WindowToken{7b3227a type=2038 android.os.BinderProxy@cf43ea5},new=null,this 
+window=Window{4469e88 u0 com.matheus.bot},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.WindowContainer.removeImmediately:984 com.android.server.wm.WindowState.removeImmediately:2536 
+com.android.server.wm.WindowState.removeIfPossible:2724 com.android.server.wm.WindowManagerService.removeClientToken:2464 
+com.android.server.wm.Session.remove:290 
+12-06 19:22:22.248 I/SmartPower: com.matheus.bot/10421(8434)( 1772): visible->invisible(387699ms) R(become invisible) adj=200.
+12-06 19:22:22.248 I/SmartPower: com.matheus.bot/10421(8434)( 1772): invisible->background(0ms) R(become background) adj=200.
+
+

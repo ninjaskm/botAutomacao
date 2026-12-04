@@ -1,0 +1,298 @@
+﻿
+12-06 19:30:50.826 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:30:50.826 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:31:04.390 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:31:04.390 D/MBrainLocalService( 1772): notifyAudioRouteChange failed
+12-06 19:31:04.600 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:31:04.601 D/MBrainLocalService( 1772): notifyAudioRouteChange failed
+12-06 19:31:04.835 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:31:04.835 D/MBrainLocalService( 1772): notifyAudioRouteChange failed
+12-06 19:31:04.908 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:31:04.908 D/MBrainLocalService( 1772): notifyAudioRouteChange failed
+12-06 19:31:05.098 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:31:05.099 D/MBrainLocalService( 1772): notifyAudioRouteChange failed
+12-06 19:31:05.350 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:31:05.350 D/MBrainLocalService( 1772): notifyAudioRouteChange failed
+12-06 19:31:05.503 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:31:05.503 D/MBrainLocalService( 1772): notifyAudioRouteChange failed
+12-06 19:31:05.537 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:31:05.537 D/MBrainLocalService( 1772): notifyAudioRouteChange failed
+12-06 19:31:05.771 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:31:05.771 D/MBrainLocalService( 1772): notifyAudioRouteChange failed
+12-06 19:31:23.754 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:31:23.754 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:31:23.795 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:31:23.795 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:31:25.321 I/WindowManager( 1772): finishDrawing of orientation change: Window{1185d7e u0 com.matheus.bot} 105ms
+12-06 19:31:25.321 D/WindowManager( 1772): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING Window{1185d7e u0 com.matheus.bot} in 
+Surface(name=#3022)/@0xb95333a
+12-06 19:31:25.454 I/WindowManager( 1772): finishDrawing of orientation change: Window{500c3c4 u0 com.matheus.bot} 238ms
+12-06 19:31:25.454 D/WindowManager( 1772): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING Window{500c3c4 u0 com.matheus.bot} in 
+Surface(name=#3023)/@0xf134906
+12-06 19:31:26.427 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:31:26.427 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-06 19:31:26.472 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-06 19:31:26.472 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-07 19:31:29.270 I/DisplayPowerController2[11]( 1772): BrightnessEvent: disp=11, 
+physDisp=virtual:com.matheus.bot,10421,BotScreenCapture,9, displayState=ON, displayPolicy=BRIGHT, brt=0.001538837, initBrt=0.001709819, 
+rcmdBrt=NaN, preBrt=NaN, lux=0.0, preLux=0.0, hbmMax=1.0, hbmMode=off, rbcStrength=-1, thrmMax=1.0, powerFactor=0.9, 
+wasShortTermModelActive=false, flags=low_power_mode , reason=manual [ low_pwr ], autoBrightness=false, 
+strategy=InvalidBrightnessStrategy, autoBrightnessMode=default
+12-07 19:31:30.051 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-07 19:31:30.051 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-07 19:31:30.133 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-07 19:31:30.134 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-07 19:31:31.328 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-07 19:31:31.329 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-07 19:31:31.452 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-07 19:31:31.452 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-07 19:31:31.808 I/WindowManager( 1772): wms.showSurfaceRobustly mWin:Window{1185d7e u0 com.matheus.bot}
+12-07 19:31:31.809 I/WindowManager( 1772): wms.showSurfaceRobustly mWin:Window{500c3c4 u0 com.matheus.bot}
+12-07 19:31:31.994 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-07 19:31:31.994 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-07 19:31:32.056 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-07 19:31:32.060 E/MBrainLocalService( 1772): notifyAppSwitch failed
+12-07 19:31:33.122 I/WindowManager( 1772): finishDrawing of orientation change: Window{1185d7e u0 com.matheus.bot} 451ms
+12-07 19:31:33.122 D/WindowManager( 1772): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING Window{1185d7e u0 com.matheus.bot} in 
+Surface(name=#3022)/@0xb95333a
+12-07 19:31:33.144 I/WindowManager( 1772): finishDrawing of orientation change: Window{500c3c4 u0 com.matheus.bot} 471ms
+12-07 19:31:33.144 D/WindowManager( 1772): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING Window{500c3c4 u0 com.matheus.bot} in 
+Surface(name=#3023)/@0xf134906
+12-07 19:31:33.418 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-07 19:31:45.189 I/AppsFilter( 1772): interaction: PackageSetting{326c302 com.matheus.bot/10421} -> PackageSetting{1835182 
+com.bradesco/10342} BLOCKED
+12-07 19:31:50.624 I/AppsFilter( 1772): interaction: PackageSetting{326c302 com.matheus.bot/10421} -> PackageSetting{450a86b 
+com.bradesco/10342} BLOCKED
+12-07 19:32:09.798 I/DisplayDeviceRepository( 1772): Display device changed: DisplayDeviceInfo{"BotScreenCapture": 
+uniqueId="virtual:com.matheus.bot,10421,BotScreenCapture,9", 2400 x 1080, modeId 22, renderFrameRate 60.0, defaultModeId 22, 
+userPreferredModeId -1, supportedModes [{id=22, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, 
+alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, 
+gameContentTypeSupported false, density 450, 450.0 x 450.0 dpi, appVsyncOff 0, presDeadline 16666666, touch NONE, rotation 0, type 
+VIRTUAL, deviceProductInfo null, state ON, committedState UNKNOWN, owner com.matheus.bot (uid 10421), frameRateOverride , 
+brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_PRIVATE, FLAG_PRESENTATION, 
+installOrientation 0, displayShape DisplayShape{ spec=-1464947851 displayWidth=2400 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 
+rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-07 19:32:09.809 W/WindowManager( 1772):  displayMetricsChanged=true physicalDisplayChanged=false displayId=11 
+newUniqueId=virtual:com.matheus.bot,10421,BotScreenCapture,9 currentUnique=virtual:com.matheus.bot,10421,BotScreenCapture,9
+12-07 19:32:09.872 W/WindowManager( 1772):  displayMetricsChanged=false physicalDisplayChanged=false displayId=11 
+newUniqueId=virtual:com.matheus.bot,10421,BotScreenCapture,9 currentUnique=virtual:com.matheus.bot,10421,BotScreenCapture,9
+12-07 19:33:48.422 I/AppsFilter( 1772): interaction: PackageSetting{326c302 com.matheus.bot/10421} -> PackageSetting{dabde7c 
+com.microsoft.appmanager/10390} BLOCKED
+12-07 19:36:48.080 W/LibMBrainProxy(  394): MBrain offline
+12-07 19:36:48.153 E/RouteInfo( 6990): RouteInfo{ name=Telefone, description=null, status=null, category=RouteCategory{ name=Sistema 
+types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , 
+presentationDisplay=Display id 11: DisplayInfo{"BotScreenCapture", displayId 11, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 
+2400 x 1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 22, renderFrameRate 60.0, 
+defaultMode 22, userPreferredModeId -1, supportedModes [{id=22, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, 
+alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes [{id=22, width=2400, height=1080, fps=60.0, vsync=60.0, 
+synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], 
+minimalPostProcessingSupported false, rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,9", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, layerStack 11, colorMode 0, 
+supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), removeMode 1, refreshRateOverride 60.0, 
+brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, installOrientation ROTATION_0, layoutLimitedRefreshRate null, 
+hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-07 19:36:48.254 D/MBrainDateManager( 1233): MBrainDataManager Constructor caller
+12-07 19:36:48.254 D/MBrainManager( 1233): mMBrainSupport 0, return NULL
+12-07 19:36:48.254 D/MBrainDateManager( 1233): mMBrainManager = nullptr
+12-07 19:36:48.254 D/CCodecBufferChannel( 1233): new MBrainDataManager() fail
+12-07 19:36:48.254 D/MBrainDateManager( 1233): MBrainDataManager Constructor clear
+12-07 19:36:48.354 E/RouteInfo( 6990): RouteInfo{ name=Telefone, description=null, status=null, category=RouteCategory{ name=Sistema 
+types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , 
+presentationDisplay=Display id 11: DisplayInfo{"BotScreenCapture", displayId 11, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 
+2400 x 1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 22, renderFrameRate 60.0, 
+defaultMode 22, userPreferredModeId -1, supportedModes [{id=22, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, 
+alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes [{id=22, width=2400, height=1080, fps=60.0, vsync=60.0, 
+synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], 
+minimalPostProcessingSupported false, rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,9", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, layerStack 11, colorMode 0, 
+supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), removeMode 1, refreshRateOverride 60.0, 
+brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, installOrientation ROTATION_0, layoutLimitedRefreshRate null, 
+hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-07 19:36:48.440 E/RouteInfo( 6990): RouteInfo{ name=Telefone, description=null, status=null, category=RouteCategory{ name=Sistema 
+types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , 
+presentationDisplay=Display id 11: DisplayInfo{"BotScreenCapture", displayId 11, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 
+2400 x 1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 22, renderFrameRate 60.0, 
+defaultMode 22, userPreferredModeId -1, supportedModes [{id=22, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, 
+alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes [{id=22, width=2400, height=1080, fps=60.0, vsync=60.0, 
+synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], 
+minimalPostProcessingSupported false, rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,9", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, layerStack 11, colorMode 0, 
+supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), removeMode 1, refreshRateOverride 60.0, 
+brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, installOrientation ROTATION_0, layoutLimitedRefreshRate null, 
+hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-07 19:36:48.677 I/BufferQueueProducer( 1040): [VDS-BotScreenCapture SINK](this:0xb400006f166503e0,id:-1,api:1,p:1040,c:1040) 
+queueBuffer: fps=59.95 dur=1000.87 max=18.63 min=14.61
+12-07 19:36:49.693 I/BufferQueueProducer( 1040): [VDS-BotScreenCapture SINK](this:0xb400006f166503e0,id:-1,api:1,p:1040,c:1040) 
+queueBuffer: fps=60.04 dur=1015.92 max=18.00 min=15.29
+12-07 19:36:50.706 I/BufferQueueProducer( 1040): [VDS-BotScreenCapture SINK](this:0xb400006f166503e0,id:-1,api:1,p:1040,c:1040) 
+queueBuffer: fps=60.23 dur=1012.85 max=20.54 min=14.55
+12-07 19:36:50.859 E/RouteInfo( 6990): RouteInfo{ name=Telefone, description=null, status=null, category=RouteCategory{ name=Sistema 
+types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , 
+presentationDisplay=Display id 11: DisplayInfo{"BotScreenCapture", displayId 11, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 
+2400 x 1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 22, renderFrameRate 60.0, 
+defaultMode 22, userPreferredModeId -1, supportedModes [{id=22, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, 
+alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes [{id=22, width=2400, height=1080, fps=60.0, vsync=60.0, 
+synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], 
+minimalPostProcessingSupported false, rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,9", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, layerStack 11, colorMode 0, 
+supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), removeMode 1, refreshRateOverride 60.0, 
+brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, installOrientation ROTATION_0, layoutLimitedRefreshRate null, 
+hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-07 19:36:51.272 W/LibMBrainProxy(  394): MBrain offline
+12-07 19:36:51.311 W/LibMBrainProxy(  394): MBrain offline
+12-07 19:36:51.346 I/MIUIInput( 1772): [MotionEvent] publisher action=0x0, deviceId=4, 12194485, channel '1185d7e com.matheus.bot 
+(server)'
+12-07 19:36:51.347 W/LibMBrainProxy(  394): MBrain offline
+12-07 19:36:51.400 W/LibMBrainProxy(  394): MBrain offline
+12-07 19:36:51.432 I/InputDispatcher( 1772):         0 : name='1185d7e com.matheus.bot', targetFlags=FOREGROUND, 
+mDeviceStates=4:[touchingPointers=[Pointer(id=0, FINGER)], downTimeInTarget=12194485902000, hoveringPointers=[], 
+pilferingPointerIds=<none>]
+12-07 19:36:51.432 I/InputDispatcher( 1772):       4: name=500c3c4 com.matheus.bot, id=-2147477778, displayId=11, 
+inputConfig=NOT_FOCUSABLE | PREVENT_SPLITTING | CLONE, miuiFlags=0x0, alpha=1, frame=[1700,16][2251,234], globalScale=1, 
+applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[1700,16][2251,234], ownerPid=16930, ownerUid=10421, 
+dispatchingTimeout=8000ms, token=0xb400007e62ea4210, touchOcclusionMode=USE_OPACITY, needMiuiEmbeddedEventMapping=0, 
+miuiEmbeddedHotRegion=<empty>, miuiEmbeddedMidRegion=<empty>, canOccludePresentation
+12-07 19:36:51.432 I/InputDispatcher( 1772):       5: name=1185d7e com.matheus.bot, id=-2147477781, displayId=11, 
+inputConfig=NOT_FOCUSABLE | PREVENT_SPLITTING | CLONE, miuiFlags=0x0, alpha=1, frame=[16,16][282,175], globalScale=1, 
+applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[16,16][282,175], ownerPid=16930, ownerUid=10421, 
+dispatchingTimeout=8000ms, token=0xb400007e62e7c4d0, touchOcclusionMode=USE_OPACITY, needMiuiEmbeddedEventMapping=0, 
+miuiEmbeddedHotRegion=<empty>, miuiEmbeddedMidRegion=<empty>, canOccludePresentation
+12-07 19:36:51.434 I/InputDispatcher( 1772):       6: name=500c3c4 com.matheus.bot, id=3023, displayId=0, inputConfig=NOT_FOCUSABLE | 
+PREVENT_SPLITTING, miuiFlags=0x0, alpha=1, frame=[846,1700][1064,2251], globalScale=1, applicationInfo.name=, 
+applicationInfo.token=<null>, touchableRegion=[846,1700][1064,2251], ownerPid=16930, ownerUid=10421, dispatchingTimeout=8000ms, 
+token=0xb400007e62ea4210, touchOcclusionMode=USE_OPACITY, needMiuiEmbeddedEventMapping=0, miuiEmbeddedHotRegion=<empty>, 
+miuiEmbeddedMidRegion=<empty>, canOccludePresentation
+12-07 19:36:51.434 I/InputDispatcher( 1772):       7: name=1185d7e com.matheus.bot, id=3022, displayId=0, inputConfig=NOT_FOCUSABLE | 
+PREVENT_SPLITTING, miuiFlags=0x0, alpha=1, frame=[905,16][1064,282], globalScale=1, applicationInfo.name=, applicationInfo.token=<null>, 
+touchableRegion=[905,16][1064,282], ownerPid=16930, ownerUid=10421, dispatchingTimeout=8000ms, token=0xb400007e62e7c4d0, 
+touchOcclusionMode=USE_OPACITY, needMiuiEmbeddedEventMapping=0, miuiEmbeddedHotRegion=<empty>, miuiEmbeddedMidRegion=<empty>, 
+canOccludePresentation
+12-07 19:36:51.437 I/InputDispatcher( 1772):     1194: channelName='500c3c4 com.matheus.bot (server)', status=NORMAL, monitor=false, 
+responsive=true
+12-07 19:36:51.437 I/InputDispatcher( 1772):     1192: channelName='1185d7e com.matheus.bot (server)', status=NORMAL, monitor=false, 
+responsive=true
+12-07 19:36:51.437 I/InputDispatcher( 1772):     1064: channelName='d481a38 com.matheus.bot/com.matheus.bot.MainActivity (server)', 
+status=NORMAL, monitor=false, responsive=true
+12-07 19:36:51.466 W/LibMBrainProxy(  394): MBrain offline
+12-07 19:36:51.491 I/InputDispatcher( 1772):         0 : name='1185d7e com.matheus.bot', targetFlags=FOREGROUND, 
+mDeviceStates=4:[touchingPointers=[Pointer(id=0, FINGER)], downTimeInTarget=12194485902000, hoveringPointers=[], 
+pilferingPointerIds=<none>]
+12-07 19:36:51.491 I/InputDispatcher( 1772):       4: name=500c3c4 com.matheus.bot, id=-2147477778, displayId=11, 
+inputConfig=NOT_FOCUSABLE | PREVENT_SPLITTING | CLONE, miuiFlags=0x0, alpha=1, frame=[1700,16][2251,234], globalScale=1, 
+applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[1700,16][2251,234], ownerPid=16930, ownerUid=10421, 
+dispatchingTimeout=8000ms, token=0xb400007e62ea4210, touchOcclusionMode=USE_OPACITY, needMiuiEmbeddedEventMapping=0, 
+miuiEmbeddedHotRegion=<empty>, miuiEmbeddedMidRegion=<empty>, canOccludePresentation
+12-07 19:36:51.491 I/InputDispatcher( 1772):       5: name=1185d7e com.matheus.bot, id=-2147477781, displayId=11, 
+inputConfig=NOT_FOCUSABLE | PREVENT_SPLITTING | CLONE, miuiFlags=0x0, alpha=1, frame=[16,16][282,175], globalScale=1, 
+applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[16,16][282,175], ownerPid=16930, ownerUid=10421, 
+dispatchingTimeout=8000ms, token=0xb400007e62e7c4d0, touchOcclusionMode=USE_OPACITY, needMiuiEmbeddedEventMapping=0, 
+miuiEmbeddedHotRegion=<empty>, miuiEmbeddedMidRegion=<empty>, canOccludePresentation
+12-07 19:36:51.492 I/InputDispatcher( 1772):       6: name=500c3c4 com.matheus.bot, id=3023, displayId=0, inputConfig=NOT_FOCUSABLE | 
+PREVENT_SPLITTING, miuiFlags=0x0, alpha=1, frame=[846,1700][1064,2251], globalScale=1, applicationInfo.name=, 
+applicationInfo.token=<null>, touchableRegion=[846,1700][1064,2251], ownerPid=16930, ownerUid=10421, dispatchingTimeout=8000ms, 
+token=0xb400007e62ea4210, touchOcclusionMode=USE_OPACITY, needMiuiEmbeddedEventMapping=0, miuiEmbeddedHotRegion=<empty>, 
+miuiEmbeddedMidRegion=<empty>, canOccludePresentation
+12-07 19:36:51.492 I/InputDispatcher( 1772):       7: name=1185d7e com.matheus.bot, id=3022, displayId=0, inputConfig=NOT_FOCUSABLE | 
+PREVENT_SPLITTING, miuiFlags=0x0, alpha=1, frame=[905,16][1064,282], globalScale=1, applicationInfo.name=, applicationInfo.token=<null>, 
+touchableRegion=[905,16][1064,282], ownerPid=16930, ownerUid=10421, dispatchingTimeout=8000ms, token=0xb400007e62e7c4d0, 
+touchOcclusionMode=USE_OPACITY, needMiuiEmbeddedEventMapping=0, miuiEmbeddedHotRegion=<empty>, miuiEmbeddedMidRegion=<empty>, 
+canOccludePresentation
+12-07 19:36:51.492 I/InputDispatcher( 1772):     1194: channelName='500c3c4 com.matheus.bot (server)', status=NORMAL, monitor=false, 
+responsive=true
+12-07 19:36:51.492 I/InputDispatcher( 1772):     1192: channelName='1185d7e com.matheus.bot (server)', status=NORMAL, monitor=false, 
+responsive=true
+12-07 19:36:51.492 I/InputDispatcher( 1772):     1064: channelName='d481a38 com.matheus.bot/com.matheus.bot.MainActivity (server)', 
+status=NORMAL, monitor=false, responsive=true
+12-07 19:36:51.626 I/AndroidRuntime( 6222): VM exiting with result code 0, cleanup skipped.
+12-07 19:36:51.720 I/BufferQueueProducer( 1040): [VDS-BotScreenCapture SINK](this:0xb400006f166503e0,id:-1,api:1,p:1040,c:1040) 
+queueBuffer: fps=60.10 dur=1014.90 max=19.08 min=14.28
+12-07 19:36:52.173 E/RouteInfo( 6990): RouteInfo{ name=Telefone, description=null, status=null, category=RouteCategory{ name=Sistema 
+types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , 
+presentationDisplay=Display id 11: DisplayInfo{"BotScreenCapture", displayId 11, displayGroupId 0, FLAG_PRIVATE, FLAG_PRESENTATION, real 
+2400 x 1080, largest app 2400 x 2400, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 16666666, mode 22, renderFrameRate 60.0, 
+defaultMode 22, userPreferredModeId -1, supportedModes [{id=22, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, 
+alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes [{id=22, width=2400, height=1080, fps=60.0, vsync=60.0, 
+synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], 
+minimalPostProcessingSupported false, rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId 
+"virtual:com.matheus.bot,10421,BotScreenCapture,9", app 2400 x 1080, density 450 (450.0 x 450.0) dpi, layerStack 11, colorMode 0, 
+supportedColorModes [0], deviceProductInfo null, owner com.matheus.bot (uid 10421), removeMode 1, refreshRateOverride 60.0, 
+brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, installOrientation ROTATION_0, layoutLimitedRefreshRate null, 
+hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}, DisplayMetrics{density=2.8125, 
+width=2400, height=1080, scaledDensity=2.8125, xdpi=450.0, ydpi=450.0}, isValid=true }
+12-07 19:36:52.278 I/MIUIInput( 1772): [MotionEvent] publisher action=0x0, deviceId=4, 12195432, channel '1185d7e com.matheus.bot 
+(server)'
+12-07 19:36:52.367 I/MIUIInput( 1772): [MotionEvent] publisher action=0x1, deviceId=4, 12195522, channel '1185d7e com.matheus.bot 
+(server)'
+12-07 19:36:52.377 I/ActivityManager( 1772): Cancel FGS notification userId: 0 definingUid: 10421 packageName: com.matheus.bot 
+processName:com.matheus.bot ChannelId:bot_overlay_channel foregroundNotiWhen:1796596247420 Notiflags:64
+12-07 19:36:52.400 I/DisplayDeviceRepository( 1772): Display device removed: DisplayDeviceInfo{"BotScreenCapture": 
+uniqueId="virtual:com.matheus.bot,10421,BotScreenCapture,9", 2400 x 1080, modeId 22, renderFrameRate 60.0, defaultModeId 22, 
+userPreferredModeId -1, supportedModes [{id=22, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, 
+alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, 
+gameContentTypeSupported false, density 450, 450.0 x 450.0 dpi, appVsyncOff 0, presDeadline 16666666, touch NONE, rotation 0, type 
+VIRTUAL, deviceProductInfo null, state ON, committedState UNKNOWN, owner com.matheus.bot (uid 10421), frameRateOverride , 
+brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_PRIVATE, FLAG_PRESENTATION, 
+installOrientation 0, displayShape DisplayShape{ spec=-1464947851 displayWidth=2400 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 
+rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-07 19:36:52.409 D/BufferQueueConsumer( 1040): [VDS: BotScreenCapture](id:41000000013,api:1,p:1040,c:1040) disconnect
+12-07 19:36:52.410 I/BufferQueueDebug( 1040): [VDS-BotScreenCapture SINK](this:0xb400006f166503e0,id:-1,api:1,p:1040,c:1040) 
+onDestructor()
+12-07 19:36:52.410 I/BufferQueueDebug( 1040): [VDS-BotScreenCapture SCRATCH](this:0xb400006f16650470,id:-1,api:1,p:1040,c:1040) 
+onDestructor()
+12-07 19:36:52.429 W/MediaProjectionManagerServiceStubImpl( 1772): finish media_projection for com.matheus.bot,10421
+12-07 19:36:52.454 I/SurfaceFlinger( 1040): onHandleDestroyed: name=Display 11 name="BotScreenCapture"#3030, layerId=3030, parentId=0
+12-07 19:36:52.467 I/BufferQueueDebug( 1040): [Display 11 name="BotScreenCapture"#3030](this:0xb400006ee645e8e8,id:-1,api:0,p:-1,c:1040) 
+onDestructor()
+12-07 19:36:52.473 W/InputManager-JNI( 1772): Input channel object '1185d7e com.matheus.bot (client)' was disposed without first being 
+removed with the input manager!
+12-07 19:36:52.474 D/WindowManager( 1772): setParent old=WindowToken{16b2f00 type=2038 android.os.BinderProxy@6e63183},new=null,this 
+window=Window{1185d7e u0 com.matheus.bot},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.WindowContainer.removeImmediately:984 com.android.server.wm.WindowState.removeImmediately:2536 
+com.android.server.wm.WindowState.removeIfPossible:2724 com.android.server.wm.WindowManagerService.removeClientToken:2464 
+com.android.server.wm.Session.remove:290 
+12-07 19:36:52.483 I/PowerHalWrapper( 1772): amsBoostNotify pid:16930,activity:com.matheus.bot._115749251, package:com.matheus.bot, 
+mProcessCreatePackcom.google.android.permissioncontroller 
+12-07 19:36:52.485 I/ScnModule( 1772): [GameDetection] packname: com.matheus.bot, apkSize: 54131887. 
+12-07 19:36:52.485 I/mtkpower_client( 1772): [PowerHal_Wrap_notifyAppState] com.matheus.bot/com.matheus.bot._115749251 pid=16930 
+activityId:-1 state:0
+12-07 19:36:52.486 I/libPowerHal(  958): [perfNotifyAppState] pack:com.matheus.bot, act:com.matheus.bot._115749251, state:0, pid:16930, 
+uid:10421, fps:60
+12-07 19:36:52.486 I/mtkpower_client( 1772): [Legacy][PowerHal_Wrap_notifyAppState] com.matheus.bot/com.matheus.bot._115749251 pid=16930 
+state:-1
+12-07 19:36:52.488 I/WindowManager( 1772): setOnBackInvokedCallback(): No window state for package:com.matheus.bot
+12-07 19:36:52.488 D/CoreBackPreview( 1772): Window{500c3c4 u0 com.matheus.bot}: Setting back callback null
+12-07 19:36:52.493 W/InputManager-JNI( 1772): Input channel object '500c3c4 com.matheus.bot (client)' was disposed without first being 
+removed with the input manager!
+12-07 19:36:52.494 D/WindowManager( 1772): setParent old=WindowToken{2789e56 type=2038 android.os.BinderProxy@f8d1071},new=null,this 
+window=Window{500c3c4 u0 com.matheus.bot},callers=com.android.server.wm.WindowContainer.removeChild:914 
+com.android.server.wm.WindowContainer.removeImmediately:984 com.android.server.wm.WindowState.removeImmediately:2536 
+com.android.server.wm.WindowState.removeIfPossible:2724 com.android.server.wm.WindowManagerService.removeClientToken:2464 
+com.android.server.wm.Session.remove:290 
+12-07 19:36:52.498 D/MiuiNetworkPolicy( 1772): onOpActiveChanged op:android:system_alert_window, uid:10421, packageName:com.matheus.bot, 
+active:false
+12-07 19:36:52.502 I/SurfaceFlinger( 1040): onHandleDestroyed: name=1185d7e com.matheus.bot#3019, layerId=3019, parentId=0
+12-07 19:36:52.509 I/SmartPower: com.matheus.bot/10421(16930)( 1772): visible->invisible(373494ms) R(become invisible) adj=200.
+12-07 19:36:52.509 I/SmartPower: com.matheus.bot/10421(16930)( 1772): invisible->background(1ms) R(become background) adj=200.
+12-07 19:36:52.513 I/PowerHalWrapper( 1772): amsBoostNotify pid:16930,activity:com.matheus.bot._260903025, package:com.matheus.bot, 
+mProcessCreatePackcom.google.android.permissioncontroller 
+12-07 19:36:52.515 I/ScnModule( 1772): [GameDetection] packname: com.matheus.bot, apkSize: 54131887. 
+12-07 19:36:52.515 I/mtkpower_client( 1772): [PowerHal_Wrap_notifyAppState] com.matheus.bot/com.matheus.bot._260903025 pid=16930 
+activityId:-1 state:0
+12-07 19:36:52.515 I/mtkpower_client( 1772): [Legacy][PowerHal_Wrap_notifyAppState] com.matheus.bot/com.matheus.bot._260903025 pid=16930 
+state:-1
+12-07 19:36:52.522 I/BufferQueueDebug( 1040): [1185d7e com.matheus.bot#3019](this:0xb400006ee640b368,id:-1,api:0,p:-1,c:1040) 
+onDestructor()
+12-07 19:36:52.522 I/SurfaceFlinger( 1040): onHandleDestroyed: name=500c3c4 com.matheus.bot#3021, layerId=3021, parentId=0
+12-07 19:36:52.523 I/libPowerHal(  958): [perfNotifyAppState] pack:com.matheus.bot, act:com.matheus.bot._260903025, state:0, pid:16930, 
+uid:10421, fps:60
+12-07 19:36:52.534 D/HideDeletedFocusController( 2456): onNotificationRemoved 8 
+0|android|0|com.android.server.wm.AlertWindowNotification - com.matheus.bot|1000
+12-07 19:36:52.536 I/BufferQueueDebug( 1040): [500c3c4 com.matheus.bot#3021](this:0xb400006ee63d3a68,id:-1,api:0,p:-1,c:1040) 
+onDestructor()
+12-07 19:36:52.561 W/LibMBrainProxy(  394): MBrain offline
+
+

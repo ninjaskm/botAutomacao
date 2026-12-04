@@ -1,0 +1,375 @@
+=== INICIO DO RELATORIO (19:32:09.609) ===
+[19:32:11.496] TELA=HOME | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: TAP[SOBREVIVENTE] (0.424, 0.800) | Entrar no modo Sobrevivente
+   OCR: DESAFIO@(0.14,0.83) ; 18:27:50@(0.14,0.86) ; TO QUE PARA VER@(0.29,0.64) ; JOGAR@(0.28,0.84) ; SUPERACAO@(0.40,0.13) ; ZONA FANTASMA@(0.58,0.13) ; SOBREVIVENTE@(0.42,0.84) ; OO0OO0@(0.52,0.67) ; DESAFIO DE TEMPORADA ONLINE@(0.65,0.32) ; EXPIRA EM SAT DEC 12 2026 6:00 PM@(0.64,0.38) ; BATALHA ONLINE@(0.57,0.84) ; ENTRE NOS PLACARES PARA GANHAR UM PERSONAGEM@(0.64,0.47) ; PISTOLEIR0 DE ARKHAM ORIGINS OURO OU OUTROS@(0.64,0.51) ; PREMIOS EXCLUSIVOS!@(0.64,0.56) ; O) 5@(0.55,0.95) ; COLECAO@(0.71,0.84) ; 40@(0.71,0.95) ; LOJA@(0.85,0.84) ; 60.449@(0.86,0.95)
+[19:32:13.607] TELA=HOME | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: TAP[SOBREVIVENTE] (0.424, 0.800) | Entrar no modo Sobrevivente
+   OCR: DESAFIO@(0.14,0.83) ; 18:27:49@(0.14,0.86) ; JOGAR@(0.28,0.84) ; SUPERACAO@(0.40,0.13) ; ZONA FANTASMA@(0.58,0.13) ; SOBREVIVENTE@(0.42,0.84) ; DESAFIO DE TEMPORADA ONLINE@(0.65,0.32) ; EXPIRG EM SET DEC 20266:00 PM@(0.64,0.37) ; NTRE AFOS PFECERES PAFU GANBAR VR PERSONAGEM@(0.65,0.47) ; PISTOLEIR0 DE ARKHAORIGINS OURO OU OUTROS@(0.64,0.52) ; DRENMIOS EXCLUSIVOS!@(0.64,0.57) ; BATALHA ONLINE@(0.57,0.84) ; O) 5@(0.55,0.95) ; COLECAO@(0.71,0.84) ; 40@(0.71,0.95) ; LOJA@(0.85,0.84) ; 60.449@(0.86,0.95)
+[19:32:14.734] TELA=DESCONHECIDA | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: WAIT(400ms) | Tela não reconhecida; aguardando leitura estável
+   OCR: VOLTAR@(0.16,0.95) ; O) 5@(0.55,0.95) ; 40@(0.71,0.95) ; 60.449@(0.86,0.95)
+   ... (Wait repetido 1x)
+[19:32:17.331] TELA=EQUIPE_VAZIA | SLOTS=[DEAD, DEAD, DEAD] | TOPO=[, , ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: SWIPE (0.580,0.640)->(0.280,0.640) drag=false | Procurar S1:CONTENCAO APOCALIPSE/S2:FLASH REVERSO/S3:NEVASCA (proximos)
+   OCR: BAIMAN NINJA@(0.09,0.73) ; BATMAN@(0.09,0.77) ; 53KO17K DI4@(0.13,0.81) ; VOLTAR@(0.16,0.95) ; ARKHAM KNIGHT@(0.24,0.73) ; CAVALEIRO ARKHAM@(0.26,0.77) ; G45K 91@(0.23,0.81) ; |ARKHAM KNFGHT@(0.38,0.73) ; ARLEQUINA@(0.37,0.77) ; 38K@(0.36,0.81) ; 65K@(0.40,0.81) ; NOITE MAIS DENSA@(0.52,0.73) ; CKIE SUA EQUIRE@(0.63,0.01) ; O)@(0.53,0.95) ; CACADOR DE MARTE@(0.54,0.77) ; 50@(0.59,0.46) ; G35K87K 342@(0.54,0.81) ; 5@(0.58,0.95) ; CRIE SUA EQUIPE@(0.70,0.34) ; VII@(0.63,0.46) ; JORDAN@(0.70,0.60) ; ENTRE A FOICE E O MART.@(0.67,0.73) ; LANTERNA VERDE@(0.67,0.77) ; 30K 75K@(0.66,0.81) ; 40@(0.71,0.95) ; 50 IV@(0.75,0.46) ; LUCHADOR@(0.79,0.73) ; BANE@(0.78,0.77)
+[19:32:18.883] TELA=EQUIPE_VAZIA | SLOTS=[DEAD, DEAD, DEAD] | TOPO=[, , ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: SWIPE (0.580,0.640)->(0.280,0.640) drag=false | Procurar S1:CONTENCAO APOCALIPSE/S2:FLASH REVERSO/S3:NEVASCA (proximos)
+   OCR: VIT@(0.05,0.46) ; AORDAN@(0.12,0.60) ; ENTRE A TOICE E O MART.@(0.09,0.73) ; LANTERNA VERDE@(0.09,0.77) ; 30K 75K@(0.08,0.81) ; VOLTAR@(0.16,0.95) ; LUCHADOR@(0.20,0.72) ; BANE@(0.20,0.77) ; HIRA@(0.26,0.69) ; G27K 38K@(0.22,0.81) ; AME-COMI@(0.35,0.73) ; MULHER-GATO@(0.36,0.76) ; G24K 46K@(0.36,0.81) ; BATMAN NINJA@(0.49,0.73) ; ASA NOTURNA@(0.50,0.77) ; 24K O43K@(0.50,0.81) ; O)@(0.53,0.95) ; CKIE SUA EQUIRE@(0.63,0.01) ; 50 I@(0.59,0.46) ; 5@(0.58,0.95) ; META@(0.62,0.73) ; CRIE SUA EQUIPE@(0.70,0.34) ; 0 BATMAN QUE RI@(0.64,0.77) ; 20K@(0.62,0.81) ; 35@(0.71,0.46) ; 40@(0.71,0.95) ; NOVOS 52@(0.76,0.72) ; SHAZAM@(0.77,0.77)
+[19:32:20.489] TELA=EQUIPE_VAZIA | SLOTS=[DEAD, DEAD, DEAD] | TOPO=[, , ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: SWIPE (0.580,0.640)->(0.280,0.640) drag=false | Procurar S1:CONTENCAO APOCALIPSE/S2:FLASH REVERSO/S3:NEVASCA (proximos)
+   OCR: TA@(0.05,0.73) ; BATMAN QUE RI@(0.08,0.76) ; 20KK@(0.08,0.81) ; NOVOS 52@(0.19,0.73) ; SHAZAM@(0.20,0.77) ; 20K@(0.19,0.81) ; VOLTAR@(0.16,0.95) ; RENASCIMENTO@(0.35,0.73) ; RAVENA@(0.34,0.77) ; 18K35K@(0.36,0.81) ; META@(0.47,0.73) ; 0 IMPIEDOS0@(0.50,0.77) ; SI6K@(0.47,0.81) ; O)@(0.53,0.95) ; CKIE SUA EQUIPE@(0.63,0.01) ; 36@(0.57,0.46) ; 5@(0.58,0.95) ; CRIE SUA EQUIPE@(0.70,0.34) ; META-HUMANO@(0.63,0.73) ; FLASH@(0.61,0.76) ; G16K 28K@(0.63,0.81) ; 45 I@(0.72,0.46) ; 40@(0.71,0.95) ; CLASSIFICAR POR:@(0.86,0.33) ; DANO@(0.87,0.37) ; 45 II@(0.86,0.46) ; NOVOS 52@(0.76,0.72) ; MULHER-MARAVILHA@(0.79,0.76)
+[19:32:21.982] TELA=EQUIPE_VAZIA | SLOTS=[DEAD, DEAD, DEAD] | TOPO=[, , ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: SWIPE (0.580,0.640)->(0.280,0.640) drag=false | Procurar S1:CONTENCAO APOCALIPSE/S2:FLASH REVERSO/S3:NEVASCA (proximos)
+   OCR: META-HUMANO@(0.13,0.73) ; FLASH@(0.11,0.76) ; 16K 28K@(0.13,0.81) ; VOLTAR@(0.16,0.95) ; NOVOS 52@(0.26,0.73) ; MULHER-MARAVILHA@(0.29,0.76) ; 16K 28K@(0.27,0.81) ; CACADOR DE RECOMPENSAS@(0.43,0.73) ; LOBO@(0.39,0.76) ; G16K 19K@(0.41,0.81) ; CKIE SUA EQOIRE@(0.63,0.01) ; NOITE MAIS DENSA@(0.56,0.73) ; O)@(0.53,0.95) ; APOCALIPSE@(0.55,0.77) ; G14K 36@(0.55,0.81) ; 5@(0.58,0.95) ; 50@(0.63,0.46) ; CRIE SUA EQUIPE@(0.70,0.34) ; NOITE MAIS DENSA@(0.70,0.73) ; BATMAN@(0.68,0.77) ; 13K@(0.68,0.81) ; O19K@(0.72,0.81) ; 40@(0.71,0.95) ; 50 II@(0.78,0.46) ; CLASSIFICAR POR:@(0.86,0.33) ; DANO@(0.87,0.37) ; SUPERCHOQUE@(0.84,0.77) ; G13K23K@(0.84,0.81)
+[19:32:23.540] TELA=EQUIPE_VAZIA | SLOTS=[DEAD, DEAD, DEAD] | TOPO=[, , ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: SWIPE (0.580,0.640)->(0.280,0.640) drag=false | Procurar S1:CONTENCAO APOCALIPSE/S2:FLASH REVERSO/S3:NEVASCA (proximos)
+   OCR: NOITE MAIS DENSA@(0.16,0.73) ; BATMAN@(0.14,0.77) ; 13K 19K@(0.16,0.81) ; VOLTAR@(0.16,0.95) ; 5@(0.23,0.46) ; SUPERCHOQUE@(0.30,0.77) ; 13K 23K@(0.30,0.81) ; REGIME@(0.42,0.73) ; FLASH@(0.42,0.76) ; G12K@(0.41,0.81) ; 8K@(0.47,0.81) ; CKIE SUA EQUIE@(0.63,0.01) ; EXTERMINADOR@(0.58,0.77) ; G12K 20K@(0.57,0.81) ; 5@(0.58,0.95) ; CRIE SUA EQUIPE@(0.70,0.34) ; 50@(0.65,0.46) ; CASSANDRA CAIN@(0.71,0.72) ; BATGIRL@(0.70,0.77) ; G12K 18K@(0.72,0.81) ; 40@(0.71,0.95) ; CLASSIFICAR POR:@(0.86,0.33) ; DANO@(0.87,0.37) ; 50 VII@(0.81,0.46) ; REGIME@(0.84,0.73) ; LANTERNA VERDE@(0.87,0.77) ; 12K 20K@(0.86,0.81) ; 60.449@(0.86,0.95)
+[19:32:25.139] TELA=EQUIPE_VAZIA | SLOTS=[DEAD, DEAD, DEAD] | TOPO=[, , ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: SWIPE (0.873,0.640)->(0.270,0.200) drag=true | Equipar [] FLASH REVERSO -> slot 2 (morto)
+   OCR: LOR@(0.05,0.77) ; COSSANDRA CAIN@(0.15,0.72) ; BATGIRL@(0.14,0.77) ; 12K18K@(0.15,0.81) ; VOLTAR@(0.16,0.95) ; 50@(0.23,0.46) ; REGIME@(0.27,0.73) ; LANTERNA VERDE@(0.30,0.77) ; G12K 20K@(0.29,0.81) ; NOVOS 52@(0.42,0.73) ; ADAO NEGRO@(0.43,0.77) ; CKIE SUA EQUIRT@(0.63,0.01) ; ARKHAM ORIGINS@(0.57,0.73) ; BANE@(0.55,0.77) ; 1K 19K@(0.58,0.81) ; 5@(0.58,0.95) ; CRIE SUA EQUIPE@(0.70,0.34) ; 45@(0.65,0.46) ; ARKHAM@(0.70,0.73) ; CROCODILO@(0.71,0.77) ; G1OK@(0.69,0.81) ; 40@(0.71,0.95) ; 29 T@(0.80,0.46) ; CLASSIFICAR POR:@(0.86,0.33) ; DANO@(0.87,0.37) ; FLASH REVERSO@(0.86,0.77) ; 50@(0.93,0.46) ; G1OK 19K A330@(0.88,0.81)
+[19:32:28.280] TELA=EQUIPE_VAZIA | SLOTS=[DEAD, ALIVE, DEAD] | TOPO=[, FLASH REVERSO, ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: SWIPE (0.580,0.640)->(0.280,0.640) drag=false | Procurar S1:CONTENCAO APOCALIPSE/S3:NEVASCA (proximos)
+   OCR: CASSANDRA CAIN@(0.15,0.72) ; BATGIRL@(0.13,0.77) ; 12K 18K@(0.15,0.81) ; VOLTAR@(0.16,0.95) ; 56@(0.22,0.46) ; FLASH REVERSO@(0.29,0.35) ; 10K O19K O330@(0.31,0.39) ; REGIME@(0.27,0.73) ; LANTERNA VERDE@(0.30,0.77) ; 50@(0.36,0.04) ; G12K O 20K@(0.29,0.81) ; NOVOS 52@(0.42,0.73) ; ADAO NEGRO@(0.43,0.77) ; CKIE SUA EQUIRT@(0.63,0.01) ; ARKHAM ORIGINS@(0.57,0.73) ; BANE@(0.55,0.77) ; G11K 19K@(0.57,0.81) ; 5@(0.58,0.95) ; CRIE SUA EQUIPE@(0.70,0.34) ; 45 1@(0.66,0.46) ; ARKHAM@(0.69,0.73) ; CROCODILO@(0.70,0.77) ; 210K@(0.69,0.81) ; 40@(0.71,0.95) ; 29 II@(0.80,0.46) ; CLASSIFICAR POR:@(0.86,0.33) ; DANO@(0.87,0.37) ; CACADOR DE MARTE@(0.87,0.77)
+[19:32:29.837] TELA=EQUIPE_VAZIA | SLOTS=[DEAD, ALIVE, DEAD] | TOPO=[, FLASH REVERSO, ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: SWIPE (0.799,0.640)->(0.450,0.200) drag=true | Equipar [] NEVASCA -> slot 3 (morto)
+   OCR: ARKHAM@(0.06,0.73) ; (ROCODILO@(0.07,0.77) ; VOLTAR@(0.16,0.95) ; FLASH REVERSO@(0.29,0.35) ; 50@(0.36,0.04) ; 10K 19K 330@(0.31,0.39) ; CACADOR DE MARTE@(0.24,0.77) ; G1OK 28K@(0.22,0.81) ; JOVENS TITAS@(0.35,0.73) ; RAVENA@(0.35,0.77) ; 9.821@(0.34,0.81) ; SHAZAM@(0.49,0.77) ; G9.736@(0.48,0.81) ; O)@(0.53,0.95) ; CKIE SUA EQUIRT@(0.63,0.01) ; 46@(0.58,0.46) ; 5@(0.58,0.95) ; CRIE SUA EQUIPE@(0.70,0.34) ; ENTRE A FOICE E O MART.@(0.66,0.73) ; BATMAN@(0.63,0.77) ; 9.141 17K@(0.64,0.81) ; 45 T@(0.73,0.46) ; 40@(0.71,0.95) ; CLASSIFICAR POR:@(0.86,0.33) ; DANO@(0.87,0.37) ; 50@(0.86,0.46) ; NEVASCA@(0.77,0.77) ; G9.022 23K 282@(0.80,0.81)
+[19:32:32.805] TELA=EQUIPE_VAZIA | SLOTS=[DEAD, ALIVE, ALIVE] | TOPO=[, FLASH REVERSO, NEVASCA] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: SWIPE (0.580,0.640)->(0.280,0.640) drag=false | Procurar S1:CONTENCAO APOCALIPSE (proximos)
+   OCR: RKHAM@(0.06,0.73) ; ROCODILO@(0.07,0.77) ; 10K@(0.06,0.81) ; FLASH REVERSO@(0.29,0.35) ; VOLTAR@(0.16,0.95) ; CACADOR DE MARTE@(0.23,0.77) ; G1OK 28K@(0.21,0.81) ; 50@(0.36,0.04) ; 10K O19K O330@(0.31,0.39) ; JOVENS TITAS@(0.34,0.73) ; RAVENA@(0.34,0.77) ; E9.821@(0.33,0.81) ; NEVASCA@(0.44,0.35) ; G9.022 23K,) 282@(0.47,0.39) ; SHAZAM@(0.48,0.77) ; 50@(0.53,0.04) ; G9.736@(0.47,0.81) ; O)@(0.53,0.95) ; CKIE SUA EQUIRE@(0.63,0.01) ; 46 |@(0.58,0.46) ; 5@(0.58,0.95) ; CRIE SUA EQUIPE@(0.70,0.34) ; ENTRE A FOICE E O MART.@(0.65,0.73) ; BATMAN@(0.62,0.77) ; 39.141 17K@(0.63,0.81) ; 45@(0.71,0.46) ; 40@(0.71,0.95) ; MORTAL KOMBAT X@(0.78,0.73)
+[19:32:34.595] TELA=EQUIPE_VAZIA | SLOTS=[DEAD, ALIVE, ALIVE] | TOPO=[, FLASH REVERSO, NEVASCA] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: SWIPE (0.580,0.640)->(0.280,0.640) drag=false | Procurar S1:CONTENCAO APOCALIPSE (proximos)
+   OCR: EEO MART.@(0.07,0.73) ; 17K@(0.05,0.81) ; MORTAL KOMBAT X@(0.17,0.73) ; SCORPION@(0.16,0.77) ; 8.66113K@(0.17,0.81) ; VOLTAR@(0.16,0.95) ; 50@(0.36,0.04) ; FLASH REVERSO@(0.29,0.35) ; G10K 19K D330@(0.31,0.39) ; RENASCIMENTO@(0.30,0.73) ; JESSICA CRUZ@(0.31,0.77) ; G8.648 14K@(0.31,0.81) ; NEVASCA@(0.44,0.35) ; 50@(0.53,0.04) ; B9.022 23K,) 282@(0.47,0.39) ; NOITE MAIS DENSA@(0.45,0.73) ; MULHER-GAVIAO@(0.46,0.77) ; G8.396 16K@(0.45,0.81) ; CKIE SUA EQUIPE@(0.63,0.01) ; KLOSSICO@(0.57,0.73) ; SCORPION@(0.58,0.77) ; G8.028@(0.57,0.81) ; 5@(0.58,0.95) ; CRIE SUA EQUIPE@(0.70,0.34) ; 29@(0.66,0.46) ; ARKHAM ORIGINS@(0.73,0.73) ; CORINGA@(0.72,0.77) ; 7.787 1OK@(0.73,0.81)
+[19:32:36.115] TELA=EQUIPE_VAZIA | SLOTS=[DEAD, ALIVE, ALIVE] | TOPO=[, FLASH REVERSO, NEVASCA] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: SWIPE (0.580,0.640)->(0.280,0.640) drag=false | Procurar S1:CONTENCAO APOCALIPSE (proximos)
+   OCR: ARKHAM ORIGINS@(0.13,0.73) ; CORINGA@(0.12,0.77) ; 7.787 10K@(0.13,0.81) ; VOLTAR@(0.16,0.95) ; FLASH REVERSO@(0.29,0.35) ; 10K O19K O330@(0.31,0.39) ; ANTIMATERID@(0.26,0.72) ; SINESTRO@(0.26,0.77) ; 50@(0.36,0.04) ; 7.459@(0.26,0.81) ; GODFALL@(0.39,0.73) ; NEVASCA@(0.44,0.35) ; 7.090@(0.39,0.81) ; SUPERMAN@(0.41,0.77) ; 50@(0.53,0.04) ; 9.022 23K. 282@(0.47,0.39) ; CHEFE@(0.53,0.73) ; CKIE SUA EQUIPE@(0.63,0.01) ; SOLOMON GRUNDY@(0.57,0.77) ; O)@(0.53,0.95) ; G6.838 29K@(0.55,0.81) ; 5@(0.58,0.95) ; 45@(0.63,0.46) ; CRIE SUA EQUIPE@(0.70,0.34) ; AQUAMAN@(0.69,0.77) ; G6.722 R@(0.69,0.81) ; 40@(0.71,0.95) ; 50@(0.77,0.46)
+[19:32:37.672] TELA=EQUIPE_VAZIA | SLOTS=[DEAD, ALIVE, ALIVE] | TOPO=[, FLASH REVERSO, NEVASCA] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: SWIPE (0.580,0.640)->(0.280,0.640) drag=false | Procurar S1:CONTENCAO APOCALIPSE (proximos)
+   OCR: AQUAMAN@(0.09,0.77) ; G6.722@(0.08,0.81) ; VOLTAR@(0.16,0.95) ; FLASH REVERSO@(0.29,0.35) ; G1OK@(0.26,0.39) ; LANTERNG VERMELHO@(0.25,0.73) ; HAL JORDAN@(0.24,0.76) ; G6.548 17K@(0.24,0.81) ; 50@(0.36,0.04) ; 19K O330@(0.33,0.39) ; NEVASCA@(0.44,0.35) ; MORTAL KOMBOT@(0.38,0.73) ; SCORPION@(0.37,0.77) ; G6.432 O1OK@(0.38,0.81) ; 50@(0.53,0.04) ; B9.022 23K,) 282@(0.47,0.39) ; INSURGENCIO@(0.51,0.73) ; ARLEQUINA@(0.51,0.77) ; G6.147 8.120@(0.53,0.81) ; CKIE SUA EQUIRT@(0.63,0.01) ; 5@(0.58,0.95) ; 36 X@(0.61,0.46) ; CRIE SUA EQUIPE@(0.70,0.34) ; FLASH@(0.64,0.76) ; G6.098 7.510@(0.67,0.81) ; 40@(0.71,0.95) ; 53@(0.74,0.46) ; ARKHAM@(0.78,0.73)
+[19:32:39.232] TELA=EQUIPE_VAZIA | SLOTS=[DEAD, ALIVE, ALIVE] | TOPO=[, FLASH REVERSO, NEVASCA] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: SWIPE (0.580,0.640)->(0.280,0.640) drag=false | Procurar S1:CONTENCAO APOCALIPSE (proximos)
+   OCR: 6@(0.05,0.46) ; FLASH@(0.09,0.77) ; G6.098 7.510@(0.12,0.81) ; VOLTAR@(0.16,0.95) ; FLASH REVERSO@(0.29,0.35) ; 1OK 19K 330@(0.31,0.39) ; ARKHAM@(0.23,0.73) ; 50@(0.36,0.04) ; ARLEQUINA@(0.24,0.77) ; B6.094 1K@(0.25,0.81) ; NEVASCA@(0.44,0.35) ; 50@(0.53,0.04) ; 9.022 23K. 282@(0.47,0.39) ; DARKSEID@(0.38,0.76) ; G6.044 9.662@(0.39,0.81) ; KRYPTO@(0.51,0.73) ; LEX LUTHOR@(0.53,0.77) ; 5.661 > 12K@(0.54,0.81) ; O)@(0.53,0.95) ; CKIE SUA EQUIRT@(0.63,0.01) ; 5@(0.58,0.95) ; CRIE SUA EQUIPE@(0.70,0.34) ; 50 I@(0.62,0.46) ; ADAO NEGRO@(0.67,0.77) ; B5.600 7:203@(0.67,0.81) ; 40@(0.71,0.95) ; 36@(0.75,0.46) ; CLASSIFICAR POR:@(0.86,0.33)
+[19:32:40.660] TELA=EQUIPE_VAZIA | SLOTS=[DEAD, ALIVE, ALIVE] | TOPO=[, FLASH REVERSO, NEVASCA] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: SWIPE (0.580,0.640)->(0.280,0.640) drag=false | Procurar S1:CONTENCAO APOCALIPSE (proximos)
+   OCR: ADAO NEGRO@(0.14,0.77) ; G5.600 7:203@(0.15,0.81) ; VOLTAR@(0.16,0.95) ; J6@(0.22,0.46) ; FLASH REVERSO@(0.29,0.35) ; 50@(0.36,0.04) ; 1OK ♡19K O330@(0.31,0.39) ; ZATANNA.@(0.28,0.77) ; 5.594 O12K@(0.28,0.81) ; X@(0.39,0.46) ; NEVASCA@(0.44,0.35) ; 50@(0.53,0.04) ; 9.022 23K. D282@(0.47,0.39) ; LANTERNA VERDE@(0.43,0.77) ; G5.519 7.906@(0.43,0.81) ; CKIE SUA EQUIRT@(0.63,0.01) ; REGIME@(0.55,0.73) ; SINESTRO@(0.55,0.77) ; 5.373 6.852@(0.57,0.81) ; 5@(0.58,0.95) ; CRIE SUA EQUIPE@(0.70,0.34) ; 23@(0.64,0.46) ; JOHN STEWORT@(0.70,0.73) ; LANTERNA VERDE@(0.72,0.77) ; 5.307 12K@(0.71,0.81) ; 40@(0.71,0.95) ; 50@(0.78,0.46) ; 600@(0.82,0.73)
+[19:32:42.117] TELA=EQUIPE_VAZIA | SLOTS=[DEAD, ALIVE, ALIVE] | TOPO=[, FLASH REVERSO, NEVASCA] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: SWIPE (0.610,0.640)->(0.100,0.200) drag=true | Equipar [CONTENCAO] APOCALIPSE -> slot 1 (morto)
+   OCR: D6.852@(0.06,0.81) ; JOHN SLEWORT@(0.16,0.73) ; LANTERNA VERDE@(0.18,0.77) ; G5.307 12K@(0.17,0.81) ; VOLTAR@(0.16,0.95) ; FLASH REVERSO@(0.29,0.35) ; G1OK 19K A330@(0.31,0.39) ; 600@(0.28,0.73) ; 50@(0.36,0.04) ; MULHER-MARAVILHD@(0.33,0.76) ; 5.197 14K@(0.31,0.81) ; 0@(0.39,0.46) ; NEVASCA@(0.44,0.35) ; 50@(0.53,0.04) ; 9.022 23K, D282@(0.47,0.39) ; BATMAN@(0.44,0.77) ; B4.95314K@(0.45,0.81) ; O)@(0.53,0.95) ; CKIE SUA EQUIRE@(0.63,0.01) ; CONTENCAO@(0.58,0.73) ; APOCALIPSE@(0.59,0.77) ; 5@(0.58,0.95) ; CRIE SUA EQUIPE@(0.70,0.34) ; 50@(0.67,0.46) ; G4.953 7.906 D 258@(0.61,0.81) ; SUPERMAN@(0.73,0.77) ; G4.929 OK@(0.73,0.81) ; 40@(0.71,0.95)
+[19:32:45.006] TELA=CONFIRMA | SLOTS=[ALIVE, ALIVE, ALIVE] | TOPO=[CONTENCAO APOCALIPSE, FLASH REVERSO, NEVASCA] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: WAIT(220ms) | Validando equipe pronta; aguardando 2a leitura
+   OCR: '6.852@(0.06,0.81) ; CONTENCAO@(0.10,0.31) ; APOCALIPSE@(0.11,0.35) ; G4.953 O7.906 D258@(0.14,0.39) ; JOHN SHEWART@(0.16,0.72) ; LANTERNA VERDE@(0.18,0.77) ; 5.307 12K@(0.17,0.81) ; VOLTAR@(0.16,0.95) ; FLASH REVERSO@(0.29,0.35) ; 50@(0.36,0.04) ; 1OK ♡19K O330@(0.31,0.39) ; 600@(0.28,0.73) ; MULHER-MARAVILHA@(0.33,0.77) ; 5.197 14K@(0.31,0.81) ; NEVASCA@(0.44,0.35) ; 50@(0.53,0.04) ; G9.022 23K, 282@(0.47,0.39) ; BATMAN@(0.44,0.77) ; G4.953 14K@(0.45,0.81) ; CKIE SUA EQOIRT@(0.63,0.01) ; SUPERMAN@(0.58,0.77) ; G4.929 OK@(0.59,0.81) ; 5@(0.58,0.95) ; CRIE SUA EQUIPE@(0.70,0.34) ; 35 X@(0.68,0.46) ; ASA NOTURN@(0.73,0.77) ; G4.458 8.301@(0.73,0.81) ; 40@(0.71,0.95)
+[19:32:45.831] TELA=CONFIRMA | SLOTS=[ALIVE, ALIVE, ALIVE] | TOPO=[CONTENCAO APOCALIPSE, FLASH REVERSO, |NEVASCA] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: TAP[CONFIRMAR_EQUIPE] (0.607, 0.337) | Confirmar CRIE SUA EQUIPE (2 leituras seguidas)
+   OCR: '6.852@(0.06,0.81) ; CONTENCAO@(0.10,0.31) ; APOCALIPSE@(0.11,0.35) ; G4.953 O7.906 D258@(0.14,0.39) ; JOHN SHEWART@(0.16,0.72) ; LANTERNA VERDE@(0.18,0.77) ; 5.307 12K@(0.17,0.81) ; VOLTAR@(0.16,0.95) ; FLASH REVERSO@(0.29,0.35) ; 50@(0.36,0.04) ; 1OK 19K O330@(0.31,0.39) ; 600@(0.28,0.73) ; MULHER-MARAVILHA@(0.33,0.77) ; 5.197 14K@(0.31,0.81) ; 50@(0.53,0.04) ; |NEVASCA@(0.44,0.35) ; 9.022 23K. 282@(0.47,0.39) ; BATMAN@(0.44,0.77) ; G4.953 14K@(0.45,0.81) ; CKIE SUA EQUIRT@(0.63,0.01) ; SUPERMAN@(0.58,0.77) ; G4.929 OK@(0.59,0.81) ; 5@(0.58,0.95) ; CRIE SUA EQUIPE@(0.70,0.34) ; 35X@(0.68,0.46) ; ASA NOTURN@(0.73,0.77) ; G4.458 8.301@(0.73,0.81) ; 40@(0.71,0.95)
+[19:32:46.705] TELA=EQUIPE_VAZIA | SLOTS=[ALIVE, ALIVE, ALIVE] | TOPO=[CONTENCAO APOCALIPSE, FLASH REVERSO, NEVASCA] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: TAP[CONFIRMAR_EQUIPE] (0.612, 0.337) | Todos os personagens da equipe estao nos slots; clicar em CRIE
+   OCR: CONTENCAO@(0.10,0.31) ; APOCALIPSE@(0.11,0.35) ; G4.953 7906 4258@(0.14,0.39) ; VOLTAR@(0.16,0.95) ; FLASH REVERSO@(0.29,0.35) ; G1OK@(0.26,0.39) ; 50@(0.36,0.04) ; 19K U330@(0.34,0.39) ; NEVASCA@(0.44,0.35) ; 50@(0.53,0.04) ; 39.022 23K D282@(0.48,0.39) ; O)@(0.53,0.95) ; CKIE SUA EQUIPE@(0.63,0.01) ; SE O SEU TIME FOR DERROTADO@(0.64,0.21) ; 5@(0.58,0.95) ; CRIE SUA EQUIPE@(0.70,0.34) ; 40@(0.71,0.95) ; CLASSIFICAR POR:@(0.86,0.33) ; DANO@(0.87,0.37) ; 60.449@(0.86,0.95)
+[19:32:47.706] TELA=LOBBY_VIVO | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=-1)
+   ACAO: TAP[OPEN_LOBBY_SLOT_0] (0.130, 0.473) | Abrir detalhes do personagem 1 para equipar
+   OCR: 50@(0.20,0.26) ; CONTENCAO@(0.10,0.56) ; APOCALIPSE@(0.11,0.61) ; G4953 7906 3258@(0.14,0.66) ; VOLTAR@(0.16,0.95) ; 50@(0.36,0.26) ; FLASH REVERSO@(0.28,0.61) ; O10K 19K 3330@(0.30,0.66) ; O)@(0.53,0.95) ; LUTAR@(0.61,0.46) ; 5@(0.58,0.95) ; NENHUMARECOMPENSA FOI@(0.81,0.45) ; GANHA AINDA@(0.80,0.51) ; 40@(0.71,0.95) ; 60.449@(0.86,0.95)
+[19:32:49.727] TELA=ROLETA | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: SWIPE (0.500,0.340)->(0.500,0.680) drag=false | Girar roleta de recompensas (vertical)
+   OCR: X1@(0.39,0.76) ; PARTIDA!@(0.49,0.04) ; 2X@(0.54,0.79) ; WW@(0.62,0.34)
+[19:32:51.329] TELA=DESCONHECIDA | SLOTS=[ALIVE, ALIVE, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: WAIT(400ms) | Tela não reconhecida; aguardando leitura estável
+   OCR: 2X@(0.16,0.38) ; X1@(0.55,0.78) ; 2X@(0.69,0.67)
+[19:32:52.227] TELA=DESCONHECIDA | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: WAIT(400ms) | Tela não reconhecida; aguardando leitura estável
+   OCR: X1@(0.22,0.53) ; 2X@(0.34,0.72)
+   ... (Wait repetido 4x)
+[19:32:56.340] TELA=DESCONHECIDA | SLOTS=[EMPTY, ALIVE, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: WAIT(400ms) | Tela não reconhecida; aguardando leitura estável
+   OCR: 2X@(0.28,0.66) ; V@(0.36,0.94) ; X1@(0.71,0.64)
+   ... (Wait repetido 1x)
+[19:32:57.897] TELA=DESCONHECIDA | SLOTS=[EMPTY, ALIVE, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: WAIT(800ms) | Tela desconhecida/parada sem botão seguro; aguardando sem tocar no centro
+   OCR: 2X@(0.27,0.63) ; WW@(0.40,0.97) ; X1@(0.69,0.67)
+   ... (Wait repetido 2x)
+[19:33:01.831] TELA=DESCONHECIDA | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: WAIT(800ms) | Tela desconhecida/parada sem botão seguro; aguardando sem tocar no centro
+   OCR: 
+   ... (Wait repetido 8x)
+[19:33:13.180] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 
+[19:33:15.640] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, ALIVE] | TOPO=[, , LUTAR I] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: PRONTO@(0.49,0.24) ; LUTAR I@(0.49,0.30)
+[19:33:18.154] TELA=COMBATE | SLOTS=[EMPTY, DEAD, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: HIGH VOLTAGE@(0.06,0.67) ; KEEP OL@(0.06,0.69)
+[19:33:20.656] TELA=COMBATE | SLOTS=[EMPTY, DEAD, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: G60@(0.69,0.36) ; RENASCIMENTO EVOLUTIVO@(0.74,0.73)
+[19:33:23.169] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 60@(0.60,0.34)
+[19:33:25.818] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 860@(0.68,0.36)
+[19:33:28.264] TELA=COMBATE | SLOTS=[EMPTY, DEAD, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 
+[19:33:30.809] TELA=COMBATE | SLOTS=[EMPTY, ALIVE, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 
+[19:33:33.292] TELA=COMBATE | SLOTS=[DEAD, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: NO(:@(0.70,0.16)
+[19:33:35.754] TELA=COMBATE | SLOTS=[EMPTY, DEAD, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 
+[19:33:38.273] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 
+[19:33:40.740] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 
+[19:33:43.168] TELA=COMBATE | SLOTS=[EMPTY, DEAD, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 
+[19:33:45.909] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 860@(0.66,0.81) ; 573@(0.65,0.87) ; 860@(0.77,0.75)
+[19:33:49.439] TELA=COMBATE | SLOTS=[EMPTY, DEAD, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 95@(0.41,0.45) ; NOC@(0.69,0.15)
+[19:33:52.341] TELA=COMBATE | SLOTS=[DEAD, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: A@(0.56,0.58)
+[19:33:54.972] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 573@(0.76,0.77)
+[19:33:58.105] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 573@(0.69,0.34)
+[19:34:00.698] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, 2043, ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 2043@(0.29,0.27)
+[19:34:03.246] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 
+[19:34:05.885] TELA=COMBATE | SLOTS=[EMPTY, DEAD, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 
+[19:34:08.442] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 
+[19:34:11.185] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 
+[19:34:13.637] TELA=COMBATE | SLOTS=[EMPTY, DEAD, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 
+[19:34:16.127] TELA=COMBATE | SLOTS=[DEAD, DEAD, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 190@(0.38,0.81) ; A@(0.59,0.55)
+[19:34:18.729] TELA=DESCONHECIDA | SLOTS=[DEAD, EMPTY, ALIVE] | TOPO=[, , VITORIA] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: WAIT(400ms) | Tela não reconhecida; aguardando leitura estável
+   OCR: VITORIA@(0.49,0.35) ; NOC@(0.69,0.15) ; 860@(0.80,0.44)
+   ... (Wait repetido 1x)
+[19:34:20.103] TELA=COMBATE | SLOTS=[DEAD, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 
+[19:34:23.110] TELA=COMBATE(raw=DESCONHECIDA) | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 
+[19:34:27.616] TELA=COMBATE(raw=DESCONHECIDA) | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: COMBO
+   OCR: 
+[19:34:30.650] TELA=AVANCAR | SLOTS=[EMPTY, DEAD, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: TAP[AVANCAR] (0.645, 0.832) | Avancar fluxo (AVANCAR)
+   OCR: CONTENCAO@(0.22,0.40) ; APOCALIPSE@(0.23,0.43) ; 50@(0.30,0.20) ; G4.953 >1.906 258@(0.25,0.46) ; +7.163 XP@(0.25,0.56) ; TEMPO 0:57@(0.38,0.04) ; TEMPO 0:00@(0.46,0.09) ; DANO 0@(0.45,0.14) ; FLASH REVERSO@(0.44,0.43) ; 50@(0.50,0.20) ; G1OK 19K D330@(0.46,0.46) ; +7.163 XP@(0.46,0.56) ; DANO 27.231@(0.55,0.04) ; 5@(0.58,0.95) ; TEMPO 0:00@(0.66,0.09) ; DANO 0@(0.66,0.13) ; NEVASCA@(0.64,0.43) ; 5@(0.71,0.20) ; E9.022 23K) A282@(0.66,0.46) ; +7.163 XP@(0.67,0.56) ; AVANCAR@(0.64,0.83) ; 40@(0.71,0.95) ; 60.449@(0.86,0.95)
+[19:34:31.592] TELA=DESCONHECIDA | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: WAIT(400ms) | Tela não reconhecida; aguardando leitura estável
+   OCR: CONTENCIO@(0.22,0.40) ; APOCALIPSE@(0.23,0.43) ; C4953@(0.22,0.46) ; 50@(0.30,0.20) ; 258@(0.29,0.46) ; +7163 XP@(0.25,0.56) ; ERPO 0:57@(0.38,0.04) ; TEMPO 0:00@(0.46,0.09) ; DANO 0@(0.45,0.13) ; FLASH REVERSO@(0.44,0.43) ; 50@(0.51,0.20) ; OK330@(0.46,0.46) ; +7163 XP@(0.46,0.56) ; DANO 27.231@(0.55,0.04) ; O)@(0.52,0.95) ; 5@(0.58,0.95) ; TEMPO 0:00@(0.66,0.09) ; DANO 0@(0.66,0.13) ; NEVASCA@(0.64,0.43) ; 9022@(0.64,0.46) ; D282@(0.70,0.46) ; 7163 XP@(0.66,0.56) ; 40@(0.71,0.95) ; 60.449@(0.86,0.95)
+[19:34:32.408] TELA=CONTINUAR | SLOTS=[EMPTY, EMPTY, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: TAP[CONTINUAR] (0.494, 0.883) | Avancar fluxo (CONTINUAR)
+   OCR: VITORIAL@(0.49,0.10) ; 1@(0.48,0.65) ; 0@(0.48,0.23) ; CONTINUAR@(0.49,0.88)
+[19:34:33.121] TELA=CONTINUAR | SLOTS=[EMPTY, EMPTY, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: WAIT(350ms) | Aguardando transicao apos clique em CONTINUAR
+   OCR: VITORIAL@(0.49,0.10) ; 0@(0.48,0.23) ; 1@(0.48,0.64) ; CONTINUAR@(0.49,0.88)
+[19:34:33.917] TELA=CONTINUAR | SLOTS=[EMPTY, EMPTY, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: TAP[CONTINUAR] (0.494, 0.883) | Avancar fluxo (CONTINUAR)
+   OCR: XL@(0.38,0.24) ; VITORIAL@(0.49,0.10) ; 1.200 0@(0.48,0.23) ; 1@(0.48,0.64) ; CONTINUAR@(0.49,0.88)
+[19:34:34.620] TELA=DESCONHECIDA | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: WAIT(400ms) | Tela não reconhecida; aguardando leitura estável
+   OCR: 
+[19:34:35.488] TELA=LOBBY_VIVO | SLOTS=[EMPTY, ALIVE, EMPTY] | TOPO=[, , ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: TAP[OPEN_LOBBY_SLOT_0] (0.130, 0.471) | Abrir detalhes do personagem 1 para equipar
+   OCR: CONTENCAO@(0.10,0.56) ; APOCALIPSE@(0.11,0.61) ; 50@(0.20,0.26) ; FLASH REVERSO@(0.28,0.61) ; VOLTAR@(0.16,0.95) ; &4.953 7906 D258 G1OK 19K 330@(0.22,0.66) ; AUMENTO DE SAUDE@(0.19,0.84) ; 50@(0.36,0.26) ; EQUIPE@(0.42,0.84) ; O)@(0.53,0.95) ; LUTAR)@(0.60,0.46) ; 5@(0.58,0.95) ; 40@(0.71,0.95) ; 1.200@(0.80,0.44) ; 1@(0.80,0.71) ; PARAR E RECEBER@(0.80,0.84) ; 60.449@(0.86,0.95)
+[19:34:37.611] TELA=DETALHE | SLOTS=[EMPTY, ALIVE, ALIVE] | TOPO=[, DANO 4.953, REFORCO SAUDE 7.906] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: TAP[OPEN_EQUIPAMENTO] (0.675, 0.500) | Abrir aba de equipamentos (tentativa 1)
+   OCR: TOQUE PARA VER@(0.16,0.61) ; RENASCIMENTO EVOLUTIVO@(0.16,0.80) ; VOLTAR@(0.16,0.95) ; CONTENCAO APOCALIPSE@(0.35,0.08) ; XP O/200.000@(0.33,0.14) ; RANKING@(0.31,0.22) ; NORMAL@(0.32,0.24) ; DANO@(0.31,0.33) ; 4.953@(0.31,0.37) ; CHANCE DE CRITIC0@(0.33,0.45) ; 0%@(0.30,0.48) ; PROMOCOES:@(0.46,0.22) ; DISP. EM PACOTES DE@(0.49,0.25) ; REFORCO@(0.46,0.29) ; SAUDE@(0.44,0.33) ; 7.906@(0.45,0.37) ; DANO CRITICO@(0.46,0.45) ; 150%@(0.44,0.48) ; NIVEL ATUAL 50@(0.54,0.14) ; DECOLAGEM DEFINITIVA@(0.38,0.80) ; MELHORAR@(0.50,0.58) ; 2@(0.61,0.71) ; 5@(0.58,0.95) ; EQUIPAMENTO 258@(0.70,0.39) ; BOSOES DE ESCRIMA@(0.67,0.56) ; ENERGIZADOS@(0.67,0.58) ; MORTES INCONTAVEIS@(0.61,0.80) ; 40@(0.71,0.95)
+[19:34:39.002] TELA=EQUIPAMENTO | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , 2] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: SWIPE (0.530,0.680)->(0.320,0.680) drag=false | Procurar BASTOES DE ESGRIMA ENERGIZADOS/ESTRELA DA MANHA DE METAL ENESIMO/KAMA DO REINO INFERIOR (proximos)
+   OCR: VOLTAR@(0.16,0.95) ; 581@(0.33,0.09) ; I 327@(0.43,0.09) ; 2@(0.49,0.30) ; 303@(0.58,0.09) ; O) 5@(0.55,0.95) ; 3@(0.66,0.32) ; 40@(0.71,0.95) ; PONTUACAO@(0.78,0.31) ; D258@(0.78,0.35) ; CLASSIFICADO POR:@(0.86,0.52) ; ESTRELA MAIS ALTA PRIMEIRO@(0.82,0.54) ; 60.449@(0.86,0.95)
+[19:34:40.506] TELA=EQUIPAMENTO | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[0, 1, 2], actEq=0)
+   ACAO: TAP[EQUIP_CONCLUIR_VOLTAR] (0.156, 0.950) | Equipamentos do personagem 1 (Eq1) concluidos; voltar
+   OCR: LAMING DE ADEPTA DA@(0.12,0.82) ; LIGA DOS ASSASSINOS@(0.12,0.85) ; VOLTAR@(0.16,0.95) ; FACAS, DE ADEPTO DO IGA@(0.24,0.83) ; DOS ASSASSINOS@(0.24,0.85) ; 581@(0.32,0.09) ; BASOES DE ESCRIMA@(0.33,0.41) ; ENERGIZADOS@(0.33,0.43) ; CORTA DE COMPANHIG D@(0.35,0.82) ; MAGIA EVOLUIDA@(0.35,0.85) ; 327@(0.45,0.09) ; ESTRELA DA MANHA DE@(0.49,0.41) ; METAL ENESIMO@(0.49,0.43) ; CUPATETE LEXTORP V2@(0.47,0.82) ; O)@(0.53,0.95) ; 303@(0.58,0.09) ; CAPOCETE DIINO DO@(0.59,0.82) ; QUARTO MUNDO@(0.59,0.85) ; 5@(0.58,0.95) ; KAMA DO REINO INFERIOR@(0.66,0.41) ; CAIXA MATERNA@(0.71,0.82) ; 40@(0.71,0.95) ; PONTUACAO@(0.79,0.31) ; D258@(0.78,0.35) ; CLASSIFICADO POR:@(0.87,0.52) ; ESTRELA MAIS ALTA PRIMEIRO@(0.82,0.55) ; ARMGDURG3EITORAL@(0.83,0.82) ; LEXCORP V2@(0.83,0.85)
+[19:34:41.564] TELA=DESCONHECIDA | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[1, 2], actEq=0)
+   ACAO: WAIT(400ms) | Tela não reconhecida; aguardando leitura estável
+   OCR: VOLTAR@(0.16,0.95) ; 5@(0.58,0.95) ; 40@(0.71,0.95) ; 60.449@(0.86,0.95)
+[19:34:42.527] TELA=DETALHE | SLOTS=[EMPTY, ALIVE, ALIVE] | TOPO=[, DANO 4.953, REFORCO SAUDE 7.906] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[1, 2], actEq=0)
+   ACAO: TAP[DETALHE_VOLTAR] (0.156, 0.949) | Sair dos detalhes apos verificar equipamentos
+   OCR: TOQUE PARA VER@(0.16,0.61) ; RENASCIMENTO EVOLUTIVO@(0.16,0.80) ; VOLTAR@(0.16,0.95) ; CONTENCAO APOCALIPSE@(0.35,0.08) ; XP 0/200.000@(0.33,0.14) ; RANKING@(0.31,0.22) ; NORMAL@(0.32,0.24) ; DANO@(0.31,0.33) ; 4.953@(0.31,0.37) ; CHANCE DE CRITICO@(0.33,0.45) ; 0%@(0.30,0.48) ; PROMOCOES:@(0.46,0.22) ; DISP. EM PACOTES DE@(0.50,0.25) ; REFORCO@(0.46,0.29) ; SAUDE@(0.44,0.33) ; 7.906@(0.45,0.37) ; DANO CRITICO@(0.47,0.45) ; 150%@(0.45,0.48) ; NIVEL ATUAL 50@(0.54,0.14) ; DECOLAGEM DEFINITIVA@(0.38,0.80) ; MELHORAR@(0.50,0.58) ; O)@(0.53,0.95) ; 2@(0.61,0.71) ; 5@(0.58,0.95) ; OEQUIPAMENTO 258@(0.68,0.39) ; BOSIOES DE ESCRIMA@(0.67,0.56) ; ENERGIZADOS@(0.67,0.58) ; MORTES INCONTAVEIS@(0.61,0.80)
+[19:34:43.705] TELA=LOBBY_VIVO | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , 50] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[1, 2], actEq=0)
+   ACAO: TAP[OPEN_LOBBY_SLOT_1] (0.285, 0.471) | Abrir detalhes do personagem 2 para equipar
+   OCR: CONTENCAO@(0.20,0.69) ; APOCALIPSE@(0.22,0.76) ; 50@(0.36,0.20) ; VOLTAR@(0.16,0.95) ; NEVASCA@(0.42,0.61) ; AUM 4.953 7.906 258 EQUIPE@(0.28,0.84) ; 50@(0.51,0.26) ; G9.022 23K, 282@(0.45,0.66) ; LUTAR)@(0.60,0.46) ; 5@(0.58,0.95) ; 40@(0.71,0.95) ; 1.200@(0.80,0.44) ; 1@(0.80,0.71) ; PARAR E RECEBER@(0.80,0.84) ; 60.449@(0.86,0.95)
+[19:34:45.816] TELA=DETALHE | SLOTS=[EMPTY, ALIVE, ALIVE] | TOPO=[, DANO 10.614, SAUDE 19.764] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[1, 2], actEq=1)
+   ACAO: TAP[OPEN_EQUIPAMENTO] (0.675, 0.500) | Abrir aba de equipamentos (tentativa 1)
+   OCR: TOQUE PARA VER@(0.16,0.61) ; REGENERACAO CELULAR@(0.16,0.80) ; VOLTAR@(0.16,0.95) ; FLASH REVERSO@(0.33,0.08) ; XP 0/200.000@(0.33,0.14) ; RANKING@(0.31,0.22) ; ELITE I@(0.30,0.24) ; DANO@(0.31,0.33) ; 10.614@(0.31,0.37) ; CHANCE DE CRITICO@(0.34,0.45) ; 23%@(0.30,0.48) ; PROMOCOES:@(0.46,0.22) ; DISPONIVEL EM TEMP. MP@(0.50,0.25) ; SAUDE@(0.45,0.33) ; 19.764@(0.45,0.37) ; DANO CRITICO@(0.47,0.45) ; 150%@(0.45,0.48) ; NIVEL ATUAL 50@(0.54,0.14) ; CHUTE RELAMPAGO@(0.38,0.80) ; MELHORAR@(0.50,0.58) ; O)@(0.53,0.95) ; 2@(0.61,0.71) ; 5@(0.58,0.95) ; EQUIPAMENTO 330@(0.70,0.39) ; LIFLE PERSONALIZADO@(0.67,0.56) ; ACABOU O TEMPO@(0.61,0.80) ; 40@(0.71,0.95) ; ARMADURG:EITORAL@(0.77,0.56)
+[19:34:47.188] TELA=EQUIPAMENTO | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , 2] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[1, 2], actEq=1)
+   ACAO: SWIPE (0.530,0.680)->(0.320,0.680) drag=false | Procurar ARMADURA PEITORAL LEXCORP V1/TRAJE DO CACADOR DE MARTE (proximos)
+   OCR: VOLTAR@(0.16,0.95) ; 581@(0.33,0.09) ; RIFLE PERSONALIZODO@(0.33,0.41) ; I 327@(0.43,0.09) ; 2@(0.49,0.30) ; 303@(0.58,0.09) ; O) 5@(0.55,0.95) ; 3@(0.66,0.32) ; 40@(0.71,0.95) ; PONTUACAO@(0.78,0.31) ; P330@(0.77,0.35) ; CLASSIFICADO POR:@(0.86,0.52) ; ESTRELA MAIS ALTA PRIMEIRO@(0.82,0.54) ; 60.449@(0.86,0.95)
+[19:34:48.716] TELA=EQUIPAMENTO | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[1, 2], actEq=1)
+   ACAO: TAP[EQUIP_CONCLUIR_VOLTAR] (0.156, 0.950) | Equipamentos do personagem 2 (Eq1) concluidos; voltar
+   OCR: +72TT@(0.08,0.64) ; 12@(0.05,0.82) ; LAMING DE ADEPIA DA@(0.13,0.83) ; LIGA DOS ASSASSINOS@(0.12,0.85) ; VOLTAR@(0.16,0.95) ; 581@(0.32,0.09) ; RIFLE PERSONALIZODO@(0.33,0.41) ; FACAS, DE ADEPTO DO LIGA@(0.24,0.82) ; DOS ASSASSINOS@(0.24,0.85) ; CARTA DE COMPANHIG DU@(0.36,0.83) ; MAGIA EVOLUIDA@(0.36,0.85) ; 327@(0.45,0.09) ; 0TTT+10@(0.49,0.23) ; ARMADURAZBEITORAL@(0.49,0.41) ; LEXCORP V2@(0.49,0.43) ; CAPACETE LEXEORP V2@(0.48,0.83) ; O)@(0.53,0.95) ; 303@(0.58,0.09) ; CAPACETE DINO DO@(0.60,0.83) ; QUARTO MUNDO@(0.60,0.85) ; 5@(0.58,0.95) ; TRAJE DO CACADOR DE@(0.66,0.41) ; MARTE@(0.66,0.43) ; CAIXA MATERNA@(0.71,0.82) ; 40@(0.71,0.95) ; PONTUACAO@(0.78,0.31) ; A330@(0.78,0.35) ; CLASSIFICADO POR:@(0.87,0.52)
+[19:34:49.789] TELA=DESCONHECIDA | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[2], actEq=1)
+   ACAO: WAIT(400ms) | Tela não reconhecida; aguardando leitura estável
+   OCR: VOLTAR@(0.16,0.95) ; 5@(0.58,0.95) ; 40@(0.71,0.95) ; 60.449@(0.86,0.95)
+[19:34:50.695] TELA=DETALHE | SLOTS=[EMPTY, ALIVE, ALIVE] | TOPO=[, DANO 10.614, SAUDE 19.764] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[2], actEq=1)
+   ACAO: TAP[DETALHE_VOLTAR] (0.156, 0.949) | Sair dos detalhes apos verificar equipamentos
+   OCR: TOQUE PARA VER@(0.16,0.61) ; REGENERACAO CELULAR@(0.16,0.80) ; VOLTAR@(0.16,0.95) ; FLASH REVERSO@(0.33,0.08) ; XP 0/200.000@(0.33,0.14) ; RANKING@(0.31,0.22) ; ELITE I@(0.30,0.24) ; DANO@(0.31,0.33) ; 10.614@(0.31,0.37) ; CHANCE DE CRITICO@(0.34,0.45) ; 23%@(0.30,0.49) ; PROMOCOES:@(0.46,0.22) ; DISPONIVEL EM TEMP. MP@(0.50,0.25) ; SAUDE@(0.44,0.33) ; 19.764@(0.45,0.37) ; DANO CRITICO@(0.47,0.45) ; 150%@(0.45,0.48) ; NIVEL ATUAL 50@(0.54,0.14) ; CHUTE RELAMPAGO@(0.38,0.80) ; MELHORAR@(0.50,0.58) ; O)@(0.53,0.95) ; 2@(0.61,0.71) ; 5@(0.58,0.95) ; EQUIPAMENTO 330@(0.70,0.39) ; RIFLE PERSONALIZADO@(0.67,0.56) ; ACABOU O TEMPO@(0.61,0.80) ; 40@(0.71,0.95) ; ARMADURG:BEITORAL@(0.77,0.56)
+[19:34:51.862] TELA=LOBBY_VIVO | SLOTS=[EMPTY, DEAD, EMPTY] | TOPO=[, , 50] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[2], actEq=1)
+   ACAO: TAP[OPEN_LOBBY_SLOT_2] (0.440, 0.471) | Abrir detalhes do personagem 3 para equipar
+   OCR: CONTENCAO@(0.10,0.57) ; APOCALIPSE@(0.11,0.61) ; 50@(0.20,0.26) ; &4.953 7906 258@(0.14,0.66) ; VOLTAR@(0.16,0.95) ; AUMENTO DE SAUDE@(0.19,0.84) ; 50@(0.36,0.34) ; FLASH REVERSO@(0.29,0.66) ; G1OK 19K 330@(0.31,0.70) ; 50@(0.51,0.26) ; NEVASCA@(0.42,0.61) ; G9.022 23K. 282@(0.45,0.66) ; EQUIPE@(0.42,0.84) ; O)@(0.53,0.95) ; LUTAR)@(0.60,0.46) ; 5@(0.58,0.95) ; 40@(0.71,0.95) ; 1.200@(0.80,0.44) ; 1@(0.80,0.71) ; PARAR E RECEBER@(0.80,0.84) ; 60.449@(0.86,0.95)
+[19:34:54.010] TELA=DETALHE | SLOTS=[EMPTY, ALIVE, ALIVE] | TOPO=[, DANO 9.022, REFORCO SAUDE 23.717] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[2], actEq=2)
+   ACAO: TAP[OPEN_EQUIPAMENTO] (0.675, 0.500) | Abrir aba de equipamentos (tentativa 1)
+   OCR: 70QUE PARA VE@(0.16,0.61) ; MELHOR SERVIDO FRIO@(0.16,0.80) ; VOLTAR@(0.16,0.95) ; NEVASCA@(0.31,0.08) ; XP 0/200.000@(0.33,0.14) ; RANKING@(0.31,0.22) ; ELITE I@(0.30,0.25) ; DANO@(0.31,0.34) ; 9.022@(0.31,0.37) ; CHANCE DE CRITICO@(0.34,0.45) ; 0%@(0.30,0.48) ; PROMOCOES:@(0.46,0.22) ; REFORCO@(0.46,0.29) ; DISP. EM PACOTES DE@(0.50,0.25) ; SAUDE@(0.44,0.33) ; 23.717@(0.45,0.37) ; DANO CRITICO@(0.46,0.45) ; 150%@(0.45,0.48) ; FRIA COMO GELO@(0.38,0.80) ; NIVEL ATUAL 50@(0.54,0.14) ; MELHORAR@(0.50,0.58) ; O)@(0.53,0.95) ; 2@(0.61,0.71) ; 5@(0.58,0.95) ; GELO NEGRO@(0.60,0.80) ; O EQUIPAMENTO 282@(0.68,0.39) ; 40@(0.71,0.95) ; MANOPLAS LEX CORP V2@(0.77,0.56)
+[19:34:55.895] TELA=EQUIPAMENTO | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , 2] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[2], actEq=2)
+   ACAO: SWIPE (0.530,0.680)->(0.320,0.680) drag=false | Procurar PLACA PEITORAL DIVINA DO QUARTO MUNDO/MACA DIVINA DO QUARTO MUNDO/MANOPLAS LEXCORP V2 (proximos)
+   OCR: VOLTAR@(0.16,0.95) ; 581@(0.32,0.09) ; 327@(0.45,0.09) ; 2@(0.50,0.31) ; 303@(0.58,0.09) ; O) 5@(0.55,0.95) ; 3@(0.66,0.32) ; 40@(0.71,0.95) ; PONTUACAO@(0.79,0.31) ; D282@(0.78,0.35) ; CLASSIFICADO POR:@(0.87,0.52) ; ESTRELA MAIS ALTA PRIMEIRO@(0.82,0.54) ; 60.449@(0.86,0.95)
+[19:34:57.480] TELA=EQUIPAMENTO | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=true, pendEq=[2], actEq=2)
+   ACAO: TAP[EQUIP_CONCLUIR_VOLTAR] (0.156, 0.949) | Equipamentos do personagem 3 (Eq1) concluidos; voltar
+   OCR: COMPANHIA DA@(0.07,0.82) ; EVOLUIDA@(0.07,0.85) ; CAPACETE LEXEORP V2@(0.17,0.83) ; 581@(0.32,0.09) ; VOLTAR@(0.16,0.95) ; I 327@(0.43,0.08) ; TT+2TTT+6TT+3 D*TT+4 0TTTT100 TT@(0.35,0.64) ; CAPACETE DINO DO@(0.29,0.82) ; QUARTO MUNDO@(0.29,0.85) ; MANOPLAS LEX CORP V2@(0.49,0.41) ; CAIXA MATERNA@(0.41,0.82) ; ARMADURG:BEITORAL@(0.53,0.82) ; LEX CORP V2@(0.53,0.85) ; 303@(0.58,0.09) ; O)@(0.53,0.95) ; MACG DIVINA DO QUARTO@(0.66,0.41) ; MUNDO@(0.66,0.43) ; 5@(0.58,0.95) ; TROJE DO CACADOR DE@(0.64,0.83) ; MARTE@(0.64,0.85) ; PONTUACAO@(0.79,0.31) ; D282@(0.78,0.35) ; 40@(0.71,0.95) ; TRAJE DE HIPERYELOCIDADE@(0.76,0.83) ; REVESTIDO@(0.76,0.85) ; CLASSIFICADO POR:@(0.87,0.52) ; ESTRELA MAIS ALTA PRIMEIRO@(0.82,0.54) ; BIFLE PERSONALIZADO@(0.88,0.82)
+[19:34:58.709] TELA=DESCONHECIDA | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: WAIT(400ms) | Tela não reconhecida; aguardando leitura estável
+   OCR: VOLTAR@(0.16,0.95) ; 5@(0.58,0.95) ; 40@(0.71,0.95) ; 60.449@(0.86,0.95)
+[19:34:59.705] TELA=DETALHE | SLOTS=[EMPTY, ALIVE, ALIVE] | TOPO=[, YDANO 9.022, REFORCO SAUDE 23.717] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: TAP[DETALHE_VOLTAR] (0.156, 0.950) | Sair dos detalhes apos verificar equipamentos
+   OCR: 70QUE PARA VE@(0.15,0.61) ; MELHOR SERVIDO FRIO@(0.16,0.80) ; VOLTAR@(0.16,0.95) ; NEVASCA@(0.31,0.08) ; XP 0/200.000@(0.33,0.14) ; RANKING@(0.31,0.22) ; ELITE I@(0.30,0.24) ; YDANO@(0.30,0.33) ; 9.022@(0.31,0.37) ; CHANCE DE CRITICO@(0.34,0.45) ; 0%@(0.30,0.48) ; PROMOCOES:@(0.46,0.22) ; DISP. EM PACOTES DE@(0.50,0.25) ; REFORCO@(0.46,0.29) ; SAUDE@(0.44,0.33) ; 23.717@(0.45,0.37) ; DANO CRITICO@(0.46,0.45) ; 150%@(0.45,0.48) ; NIVEL ATUAL 50@(0.54,0.14) ; FRIA COMO GELO@(0.38,0.80) ; MELHORAR@(0.50,0.58) ; O)@(0.53,0.95) ; 5@(0.58,0.95) ; GELO NEGRO@(0.61,0.80) ; O EQUIPAMENTO 282@(0.68,0.39) ; 40@(0.71,0.95) ; MANOPLAS LEXCORP V2@(0.77,0.56) ; DAATT T7@(0.88,0.43)
+[19:35:00.866] TELA=LOBBY_VIVO | SLOTS=[ALIVE, EMPTY, EMPTY] | TOPO=[OTO, , 50] | PWR=[0,100,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: TAP[LUTAR] (0.604, 0.460) | Iniciar luta #1
+   OCR: CONTENCAO@(0.10,0.56) ; OTO@(0.14,0.31) ; APOCALIPSE@(0.11,0.61) ; 50@(0.20,0.26) ; FLASH REVERSO@(0.28,0.61) ; VOLTAR@(0.16,0.95) ; &4.953 7.906 D258 G10K O19K D330@(0.22,0.66) ; AUMENTO DE SAUDE@(0.19,0.84) ; 50@(0.36,0.26) ; NEVASCA@(0.42,0.61) ; 50@(0.52,0.26) ; 9.022 23K 282@(0.45,0.66) ; EQUIPE@(0.42,0.84) ; O)@(0.53,0.95) ; LUTAR)@(0.60,0.46) ; 5@(0.58,0.95) ; 40@(0.71,0.95) ; 1.200@(0.80,0.44) ; 1@(0.80,0.71) ; PARAR E RECEBER@(0.80,0.84) ; 60.449@(0.86,0.95)
+[19:35:03.430] TELA=ROLETA | SLOTS=[EMPTY, ALIVE, EMPTY] | TOPO=[LA, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: SWIPE (0.660,0.450)->(0.340,0.450) drag=false | Girar roleta de recompensas (horizontal)
+   OCR: LA@(0.19,0.30) ; 2X@(0.28,0.65) ; PARTIDA!@(0.49,0.04) ; X1@(0.72,0.64)
+[19:35:05.053] TELA=DESCONHECIDA | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: WAIT(400ms) | Tela não reconhecida; aguardando leitura estável
+   OCR: X1@(0.30,0.68) ; WW@(0.40,0.97) ; 2X@(0.44,0.79)
+   ... (Wait repetido 3x)
+[19:35:08.459] TELA=DESCONHECIDA | SLOTS=[EMPTY, ALIVE, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: WAIT(400ms) | Tela não reconhecida; aguardando leitura estável
+   OCR: 2X@(0.23,0.57) ; X1@(0.66,0.71)
+   ... (Wait repetido 3x)
+[19:35:11.618] TELA=DESCONHECIDA | SLOTS=[EMPTY, ALIVE, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: WAIT(800ms) | Tela desconhecida/parada sem botão seguro; aguardando sem tocar no centro
+   OCR: V@(0.36,0.94) ; X1@(0.55,0.78)
+   ... (Wait repetido 2x)
+[19:35:15.469] TELA=DESCONHECIDA | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: WAIT(800ms) | Tela desconhecida/parada sem botão seguro; aguardando sem tocar no centro
+   OCR: 
+   ... (Wait repetido 7x)
+[19:35:25.062] TELA=COMBATE | SLOTS=[DEAD, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: 
+[19:35:27.485] TELA=COMBATE | SLOTS=[DEAD, EMPTY, DEAD] | TOPO=[, , LUTAR 2] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: (ID@(0.49,0.06) ; PRONTO@(0.49,0.24) ; LUTAR 2@(0.49,0.30)
+[19:35:29.946] TELA=COMBATE | SLOTS=[DEAD, DEAD, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: HIGH VOLTAGE@(0.06,0.59) ; 140@(0.29,0.11) ; 144N@(0.34,0.16)
+[19:35:32.393] TELA=COMBATE | SLOTS=[DEAD, DEAD, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: 
+[19:35:34.896] TELA=COMBATE | SLOTS=[DEAD, DEAD, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: 280@(0.34,0.22) ; 280@(0.36,0.27) ; I@(0.64,0.68)
+[19:35:37.419] TELA=COMBATE | SLOTS=[DEAD, EMPTY, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: 860@(0.77,0.87)
+[19:35:39.910] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: L40@(0.36,0.19)
+[19:35:42.424] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: 888@(0.68,0.84)
+[19:35:44.871] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: 
+[19:35:47.370] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: A@(0.10,0.47) ; 299@(0.23,0.18) ; 299@(0.33,0.20)
+[19:35:49.808] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: 2@(0.24,0.91) ; 888@(0.74,0.92)
+[19:35:52.235] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, DEAD] | TOPO=[, 149, ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: 149@(0.28,0.27)
+[19:35:54.685] TELA=COMBATE | SLOTS=[DEAD, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: 29G99@(0.34,0.22) ; A@(0.82,0.57)
+[19:35:57.150] TELA=COMBATE | SLOTS=[DEAD, DEAD, EMPTY] | TOPO=[, 2999, ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: DAN@(0.08,0.58) ; HIGH VOLTAGE@(0.08,0.60) ; 2999@(0.28,0.25)
+[19:35:59.606] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: HIGH VOLTAGE@(0.11,0.60) ; KEEP OUT@(0.11,0.61)
+[19:36:02.056] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: 612@(0.68,0.43) ; 918@(0.73,0.40)
+[19:36:04.512] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: 15@(0.28,0.20) ; 151@(0.33,0.22)
+[19:36:06.997] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: HIGH VOLTAGE@(0.08,0.60) ; KEEP OUT@(0.08,0.62)
+[19:36:09.494] TELA=COMBATE | SLOTS=[DEAD, DEAD, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: ANGE@(0.11,0.54) ; HICH VOLTAGE@(0.11,0.57) ; SANGRAMENTO@(0.27,0.23)
+[19:36:12.152] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: HIGH VOLTAGE@(0.11,0.58) ; 672@(0.32,0.13)
+[19:36:14.674] TELA=COMBATE | SLOTS=[DEAD, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: HIGH VOLIAGT@(0.17,0.49) ; 364@(0.48,0.52)
+[19:36:17.146] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: NAAZ@(0.06,0.77) ; 948@(0.73,0.84)
+[19:36:19.641] TELA=COMBATE | SLOTS=[DEAD, EMPTY, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: D4NGE@(0.24,0.49) ; HIGH VOLTAGE@(0.24,0.52)
+[19:36:22.120] TELA=COMBATE | SLOTS=[EMPTY, DEAD, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: 
+[19:36:24.576] TELA=COMBATE | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, 351, ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: 351@(0.35,0.27)
+[19:36:27.011] TELA=COMBATE | SLOTS=[EMPTY, ALIVE, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: HGHYOLTAGE@(0.09,0.40)
+[19:36:29.457] TELA=COMBATE | SLOTS=[DEAD, DEAD, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: NO@(0.69,0.16)
+[19:36:31.887] TELA=COMBATE | SLOTS=[DEAD, DEAD, DEAD] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: OANGER)@(0.14,0.55) ; HIGH VOLTAGE@(0.14,0.58) ; KEP O0UT@(0.14,0.59)
+[19:36:34.359] TELA=COMBATE | SLOTS=[DEAD, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: OANGER@(0.10,0.49) ; HIGH VO LIAGE@(0.10,0.52) ; O83@(0.71,0.40)
+[19:36:37.709] TELA=COMBATE | SLOTS=[DEAD, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: NGER@(0.11,0.46) ; GH JOLTAGE@(0.10,0.48) ; KEEP OUT@(0.10,0.50) ; 299@(0.14,0.21)
+[19:36:40.813] TELA=DESCONHECIDA | SLOTS=[DEAD, EMPTY, ALIVE] | TOPO=[, , VITORIA] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: WAIT(400ms) | Tela não reconhecida; aguardando leitura estável
+   OCR: VITORIA@(0.49,0.35) ; NO@(0.69,0.16) ; TO83@(0.73,0.40)
+   ... (Wait repetido 1x)
+[19:36:42.283] TELA=COMBATE | SLOTS=[DEAD, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: 
+[19:36:45.222] TELA=COMBATE(raw=DESCONHECIDA) | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: 
+[19:36:50.266] TELA=COMBATE(raw=DESCONHECIDA) | SLOTS=[EMPTY, EMPTY, EMPTY] | TOPO=[, , ] | PWR=[0,0,0] | STATE(backup=true, usingBkp=false, needEq=false, pendEq=[], actEq=2)
+   ACAO: COMBO
+   OCR: 
