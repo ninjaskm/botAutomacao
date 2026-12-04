@@ -3,11 +3,15 @@ package com.matheus.bot
 data class BotConfig(
     // Objetivo: 9 lutas por ciclo, por palavra dele.
     val fightTarget: Int = 9,
-    val power1AfterSec: Int = 0,
+    // Atraso do P1: segundos sem o P2 antes de usar o Especial 1.
+    // Antes o campo nao decidia nada (o P1 usava 30 s fixos) e so
+    // controlava o rotulo "Ult. esp" do overlay; agora ele decide.
+    // Padrao 30 = igual ao comportamento de antes. 0 = usar assim
+    // que carregar.
+    val power1AfterSec: Int = 30,
     val usePower1: Boolean = true,
     val usePower2: Boolean = true,
     val usePower3: Boolean = true,
-    val powerPct: Int = 55,
     val comboSwipesPerCycle: Int = 8,
     val comboSwipeDurationMs: Int = 130,
     // Intervalo entre os golpes: 200 ms (folga de 70 ms entre um golpe
@@ -21,7 +25,6 @@ data class BotConfig(
     val phaseSec: Int = 25,
     val equipmentPhaseSec: Int = 30,
     val captureScalePct: Int = 100,
-    val barGame: Boolean = true,
     val record: Boolean = false,
     val team1Heroes: String = DEFAULT_TEAM1,
     val team2Heroes: String = DEFAULT_TEAM2,
@@ -45,7 +48,6 @@ data class BotConfig(
         return copy(
             fightTarget = fightTarget.coerceIn(0, 1000),
             power1AfterSec = power1AfterSec.coerceIn(0, 3600),
-            powerPct = powerPct.coerceIn(1, 100),
             comboSwipesPerCycle = comboSwipesPerCycle.coerceIn(1, 20),
             comboSwipeDurationMs = validDuration,
             comboSwipeIntervalMs = comboSwipeIntervalMs.coerceIn(validDuration, 2000),

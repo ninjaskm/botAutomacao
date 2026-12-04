@@ -57,8 +57,6 @@ class FloatingOverlayService : Service() {
     @Volatile
     private var lastSpecialTriggeredAtMs: Long = 0L
 
-    @Volatile private var cachedPower1AfterSec: Int = 0
-
     private var debugOverlayView: LinearLayout? = null
     private var debugBodyView: LinearLayout? = null
     private var debugHeaderLabel: TextView? = null
@@ -411,7 +409,6 @@ class FloatingOverlayService : Service() {
                     }
 
                     val config = ConfigStore.load(this@FloatingOverlayService)
-                    cachedPower1AfterSec = config.power1AfterSec
                     val queued = pendingSnapshot
                     val snapshot = if (queued != null) {
                         pendingSnapshot = null
@@ -509,6 +506,16 @@ class FloatingOverlayService : Service() {
             }
             is ScreenAction.TriggerPower -> {
                 driver.tap(action.point)
+                // Destrava a carga do poder disparado: sem isso a trava
+                // ficava em 100 e o proximo pre-combo disparava o P1 de
+                // novo com a leitura velha (relatorio 5: taps das
+                // 23:06:25 e 23:06:31, ambos com LATCH=[100,0,0]). So
+                // limpa a trava desse poder; o relogio dos 30 s so
+                // muda quando o poder e o P2. Mesma ordem do pos-combo.
+                brain.notifyPowerTriggered(action.powerIndex, System.currentTimeMillis())
+                // Tap executado: o proximo passo de combate confere se
+                // a barra drenou (TAP_SEM_DRENO se continuar 100).
+                brain.markPowerTapped(action.powerIndex)
                 if (waitAndProbeMiniGame()) {
                     lastSpecialTriggeredAtMs = System.currentTimeMillis()
                 }
@@ -558,31 +565,43 @@ class FloatingOverlayService : Service() {
                 }
                 if (postComboSnap != null) {
                     if (!postComboSnap.isCombatHudDetected || postComboSnap.detectedMiniGame != MiniGameKind.NONE) {
-                        BotTraceLogger.logPowerCheck(false, postComboSnap.powerBrightness, brain.state.latchedPower, null, null)
+                        val motivo = if (postComboSnap.detectedMiniGame != MiniGameKind.NONE) PowerDecisionReason.EM_MINIGAME else PowerDecisionReason.SEM_HUD
+                        BotTraceLogger.logPowerCheck(postComboSnap.isCombatHudDetected, postComboSnap.powerBrightness, brain.state.latchedPower, null, null, motivo = motivo)
                         pendingSnapshot = postComboSnap
                         return
                     }
-                    val readyPower = PowerPolicy.selectReadyPower(postComboSnap, brain.state, config)
-                    // A guarda so e consultada quando ha poder pronto,
-                    // para nao gastar tentativa a toa.
-                    val guardOk = if (readyPower != null) PowerPolicy.attemptGuard.tryAllow(postComboSnap.timestampMs) else null
-                    BotTraceLogger.logPowerCheck(true, postComboSnap.powerBrightness, brain.state.latchedPower, readyPower?.first, guardOk)
-                    if (readyPower != null && guardOk == true) {
-                        val (index, point) = readyPower
+                    // Uma so decisao de poder: a mesma funcao do pre-combo,
+                    // com o mesmo snapshot que decide. A trava e a guarda
+                    // vivem dentro dela. A trava registrada no log e a de
+                    // antes do disparo (o disparo limpa a trava do poder).
+                    val latchedAntes = brain.state.latchedPower
+                    val decision = decidePoder(postComboSnap, brain.state, config)
+                    var miniGameApos: Boolean? = null
+                    val index = decision.powerIndex
+                    val point = decision.point
+                    if (index != null && point != null) {
                         val screenInfo = "L:${brain.state.fightsStarted} | ${brain.state.statusMessage}"
                         debugActionText?.post {
                             debugActionText?.text = "Acao: Poder $index (pos-combo)"
                         }
                         driver.tap(point)
                         brain.notifyPowerTriggered(index, System.currentTimeMillis())
-                        if (waitAndProbeMiniGame()) {
+                        // Tap executado: o proximo passo de combate
+                        // confere se a barra drenou (TAP_SEM_DRENO se
+                        // continuar 100).
+                        brain.markPowerTapped(index)
+                        miniGameApos = waitAndProbeMiniGame()
+                        if (miniGameApos) {
                             lastSpecialTriggeredAtMs = System.currentTimeMillis()
                             updateHud(screenInfo)
                         }
-                        return
                     }
+                    // A linha sai depois do tap e da sonda, para carregar
+                    // o motivo e o resultado da sonda de minigame.
+                    BotTraceLogger.logPowerCheck(true, postComboSnap.powerBrightness, latchedAntes, index, decision.guardAllowed, motivo = decision.reason, miniGameApos = miniGameApos)
+                    if (index != null) return
                 } else {
-                    BotTraceLogger.logPowerCheck(false, null, brain.state.latchedPower, null, null)
+                    BotTraceLogger.logPowerCheck(false, null, brain.state.latchedPower, null, null, motivo = PowerDecisionReason.SEM_HUD)
                 }
 
                 // Pausa de verdade: 250 ms contados depois do combo e da
@@ -648,10 +667,10 @@ class FloatingOverlayService : Service() {
     }
 
     private fun updateHud(text: String) {
-        val limitMs = cachedPower1AfterSec * 1000L
-        if (limitMs > 0L && lastSpecialTriggeredAtMs > 0L && (System.currentTimeMillis() - lastSpecialTriggeredAtMs) >= limitMs) {
-            lastSpecialTriggeredAtMs = 0L
-        }
+        // O rotulo mostra o tempo desde o ultimo especial, sem reset
+        // por limite: o atraso do P1 nao mora mais aqui, ele decide
+        // quando o P1 dispara (PowerPolicy). O rotulo zera no inicio
+        // de um ciclo novo e quando o combate ainda nao comecou.
         val lastAt = lastSpecialTriggeredAtMs
         val timerLabel = if (lastAt > 0L) {
             val elapsedSec = ((System.currentTimeMillis() - lastAt).coerceAtLeast(0L)) / 1000.0

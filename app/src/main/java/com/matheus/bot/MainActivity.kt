@@ -39,12 +39,10 @@ class MainActivity : ComponentActivity() {
     private lateinit var fightTargetInput: EditText
     private lateinit var team1SlotInputs: List<SlotUiInputs>
     private lateinit var team2SlotInputs: List<SlotUiInputs>
-    private lateinit var powerPctInput: EditText
     private lateinit var power1AfterInput: EditText
     private lateinit var useP1Check: CheckBox
     private lateinit var useP2Check: CheckBox
     private lateinit var useP3Check: CheckBox
-    private lateinit var barGameCheck: CheckBox
 
     private val captureLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -208,22 +206,11 @@ class MainActivity : ComponentActivity() {
         val combatCard = createCard(bgCard)
         combatCard.addView(sectionTitle("Poderes e Minigames", textPrimary))
 
-        powerPctInput = createNumberInput(saved.powerPct, bgInput, textPrimary)
-        combatCard.addView(
-            labeledField(
-                title = "Brilho minimo da barra de poder (1 a 100%)",
-                description = "Nivel de brilho para detectar quando o especial esta pronto para uso (padrao: 55).",
-                input = powerPctInput,
-                titleColor = textPrimary,
-                descColor = textSecondary
-            )
-        )
-
         power1AfterInput = createNumberInput(saved.power1AfterSec, bgInput, textPrimary)
         combatCard.addView(
             labeledField(
-                title = "Atraso para liberar o Poder 1 (segundos)",
-                description = "Tempo de espera no inicio da luta antes de usar o Especial 1 (0 = usar assim que carregar).",
+                title = "Tempo sem o Poder 2 para liberar o Poder 1 (segundos)",
+                description = "Tempo sem disparar o Especial 2 antes de usar o Especial 1 (0 = usar assim que carregar).",
                 input = power1AfterInput,
                 titleColor = textPrimary,
                 descColor = textSecondary
@@ -233,12 +220,10 @@ class MainActivity : ComponentActivity() {
         useP1Check = styledCheckBox("Usar Poder 1 (Especial 1)", saved.usePower1, textPrimary)
         useP2Check = styledCheckBox("Usar Poder 2 (Especial 2)", saved.usePower2, textPrimary)
         useP3Check = styledCheckBox("Usar Poder 3 (Super)", saved.usePower3, textPrimary)
-        barGameCheck = styledCheckBox("Ativar minigame de barra (Toque Rapido)", saved.barGame, textPrimary)
 
         combatCard.addView(useP1Check)
         combatCard.addView(useP2Check)
         combatCard.addView(useP3Check)
-        combatCard.addView(barGameCheck)
         contentColumn.addView(combatCard)
 
         val saveBtn = Button(this).apply {
@@ -265,12 +250,10 @@ class MainActivity : ComponentActivity() {
                     team2Heroes = BotConfig.encodeSpecs(t2Specs),
                     team1Gears = BotConfig.encodeGearSlots(t1Gears),
                     team2Gears = BotConfig.encodeGearSlots(t2Gears),
-                    powerPct = powerPctInput.text.toString().toIntOrNull() ?: 55,
                     power1AfterSec = power1AfterInput.text.toString().toIntOrNull() ?: 0,
                     usePower1 = useP1Check.isChecked,
                     usePower2 = useP2Check.isChecked,
-                    usePower3 = useP3Check.isChecked,
-                    barGame = barGameCheck.isChecked
+                    usePower3 = useP3Check.isChecked
                 ).validated()
                 ConfigStore.save(this@MainActivity, updated)
                 fightTargetInput.setText(updated.fightTarget.toString())
@@ -288,7 +271,6 @@ class MainActivity : ComponentActivity() {
                 BotConfig.splitGearSlots(updated.team2Gears).forEachIndexed { i, gList ->
                     gList.forEachIndexed { g, valText -> team2SlotInputs[i].gears[g].setText(valText) }
                 }
-                powerPctInput.setText(updated.powerPct.toString())
                 power1AfterInput.setText(updated.power1AfterSec.toString())
                 Toast.makeText(this@MainActivity, "Configuracoes salvas!", Toast.LENGTH_SHORT).show()
             }
