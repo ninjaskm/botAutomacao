@@ -44,6 +44,16 @@ class Brain(
         )
     }
 
+    // Tap de poder executado: arma a checagem de dreno. No proximo
+    // passo de combate o decidePoder confere se a barra desse poder
+    // drenou (leitura crua, sem trava) e registra TAP_SEM_DRENO se
+    // continuar carregada. So marca — nao muda trava, regra nem guarda.
+    fun markPowerTapped(powerIndex: Int) {
+        if (powerIndex in 1..3) {
+            state = state.copy(pendingDrainCheckPower = powerIndex)
+        }
+    }
+
     fun step(screen: ScreenSnapshot, config: BotConfig): ScreenAction {
         val validConfig = config.validated()
         val module = classifier.classify(screen)
@@ -83,6 +93,16 @@ class Brain(
         }
 
         val action = effectiveModule.decide(screen, state, validConfig)
+        // Consumo da checagem de dreno: o decide do combate ja viu o
+        // quadro deste passo (e registrou TAP_SEM_DRENO se a barra nao
+        // drenou). Limpa para a checagem valer so o passo seguinte ao
+        // tap. Fora do combate nao consome: o proximo passo de combate
+        // ainda vai conferir. Se o decide voltou antes (minigame,
+        // vitoria) sem linha de poder, a checagem cai sem registrar —
+        // o tap que gerou minigame drenou por definicao.
+        if (effectiveModule.id == Sc.COMBATE && state.pendingDrainCheckPower >= 0) {
+            state = state.copy(pendingDrainCheckPower = -1)
+        }
         BotTraceLogger.logStep(module.id, effectiveModule.id, screen, state, action)
         state = state.applyAction(effectiveModule.id, action, screen.timestampMs, validConfig)
         return action

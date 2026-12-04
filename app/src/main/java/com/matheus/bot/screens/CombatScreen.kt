@@ -42,9 +42,24 @@ class CombatScreen(
             return ScreenAction.Wait("Fim de luta detectado; aguardando botao de avanco", delayMs = 350L)
         }
 
-        val readyPower = PowerPolicy.selectReadyPower(screen, state, config)
-        if (readyPower != null && powerGuard.tryAllow(screen.timestampMs)) {
-            val (index, point) = readyPower
+        // Pre-combo: a mesma decisao do pos-combo, com o mesmo snapshot
+        // que decide. A regra dos 30 s, a trava e a guarda vivem dentro
+        // de decidePoder — aqui so se registra o motivo no relatorio e
+        // se dispara quando ela escolhe um poder.
+        val decision = decidePoder(screen, state, config, powerGuard)
+        BotTraceLogger.logPowerCheck(
+            hudDetected = screen.isCombatHudDetected,
+            powerBrightness = screen.powerBrightness,
+            latchedPower = state.latchedPower,
+            selected = decision.powerIndex,
+            guardAllowed = decision.guardAllowed,
+            motivo = decision.reason,
+            miniGameApos = null,
+            origem = "PRE-COMBO"
+        )
+        val index = decision.powerIndex
+        val point = decision.point
+        if (index != null && point != null) {
             return ScreenAction.TriggerPower(
                 powerIndex = index,
                 point = point,

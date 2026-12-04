@@ -16,6 +16,12 @@ data class BotRuntimeState(
     // velha. So vale dentro do combate.
     val latchedPower: List<Float> = listOf(0f, 0f, 0f),
     val latchZeroStreak: List<Int> = listOf(0, 0, 0),
+    // Checagem de dreno: poder tapado no passo anterior (1..3), cuja
+    // barra o proximo passo de combate confere. -1 = nenhum tap para
+    // conferir. O decidePoder avalia (leitura crua, sem trava) e o
+    // Brain.step consome no passo seguinte ao tap. Nao e trava nem
+    // cooldown: so marca o que medir.
+    val pendingDrainCheckPower: Int = -1,
     val hasBackupTeamAvailable: Boolean = true,
     val lastGestureAtMs: Long = 0L,
     val idleMarkAtMs: Long = 0L,

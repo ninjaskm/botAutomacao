@@ -11,8 +11,8 @@ android {
         applicationId = "com.matheus.bot"
         minSdk = 30
         targetSdk = 35
-        versionCode = 98
-        versionName = "1.003"
+        versionCode = 99
+        versionName = "1.004"
     }
 
     buildTypes {
@@ -36,4 +36,5 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.9.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("com.google.mlkit:text-recognition:16.0.1")
+    testImplementation("junit:junit:4.13.2")
 }

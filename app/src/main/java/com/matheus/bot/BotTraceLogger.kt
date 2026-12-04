@@ -26,14 +26,22 @@ object BotTraceLogger {
         }
     }
 
-    // Decisao pos-combo: e aqui que o especial vive ou morre, num
-    // print novo que o logStep nao registra. Uma linha por tentativa.
+    // Decisao de poder: e aqui que o especial vive ou morre. Uma linha
+    // por tentativa, com o quadro que decidiu e o motivo — antes so
+    // havia o PWR, e um P1=100 sem disparo nao dizia por que. A origem
+    // diz onde a decisao foi tomada: PRE-COMBO (no decide, antes do
+    // combo) ou POS-COMBO (no intervalo, depois do combo). MG_APOS e
+    // o resultado da sonda de minigame depois do disparo (so existe
+    // quando um poder disparou no pos-combo).
     fun logPowerCheck(
         hudDetected: Boolean,
         powerBrightness: FloatArray?,
         latchedPower: List<Float>,
         selected: Int?,
-        guardAllowed: Boolean?
+        guardAllowed: Boolean?,
+        motivo: PowerDecisionReason? = null,
+        miniGameApos: Boolean? = null,
+        origem: String = "POS-COMBO"
     ) {
         try {
             val file = logFile() ?: return
@@ -45,7 +53,13 @@ object BotTraceLogger {
                 false -> "bloqueada"
                 null -> "-"
             }
-            file.appendText("[${fmt.format(Date())}] POS-COMBO HUD=${if (hudDetected) "sim" else "nao"} PWR=$pwr LATCH=$latch SEL=${selected?.let { "P$it" } ?: "nenhum"} GUARDA=$guard\n")
+            val motivoTxt = motivo?.name ?: "-"
+            val mgApos = when (miniGameApos) {
+                true -> "sim"
+                false -> "nao"
+                null -> "-"
+            }
+            file.appendText("[${fmt.format(Date())}] $origem HUD=${if (hudDetected) "sim" else "nao"} PWR=$pwr LATCH=$latch SEL=${selected?.let { "P$it" } ?: "nenhum"} GUARDA=$guard MOTIVO=$motivoTxt MG_APOS=$mgApos\n")
         } catch (_: Throwable) {
         }
     }

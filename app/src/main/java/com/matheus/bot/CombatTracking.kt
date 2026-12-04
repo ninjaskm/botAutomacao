@@ -79,7 +79,8 @@ object CombatTracking {
             lastCombatSeenAtMs = 0L,
             lastPower2AtMs = 0L,
             latchedPower = listOf(0f, 0f, 0f),
-            latchZeroStreak = listOf(0, 0, 0)
+            latchZeroStreak = listOf(0, 0, 0),
+            pendingDrainCheckPower = -1
         )
     }
 
