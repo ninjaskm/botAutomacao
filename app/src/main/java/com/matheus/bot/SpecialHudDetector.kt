@@ -1,7 +1,6 @@
 package com.matheus.bot
 
 import android.graphics.Bitmap
-import android.graphics.Color
 import kotlin.math.abs
 
 data class SpecialHudState(
@@ -16,6 +15,20 @@ data class SpecialHudState(
 }
 
 object SpecialHudDetector {
+
+    // Piso de pixels para valer como digito.
+    private const val COUNT_MIN = 12
+    // Piso de altura da caixa (hRatio = altura da caixa / altura da ROI).
+    // Era 0.12: no frame inteiro a ROI tem 158 px de altura e o anel
+    // medido tem 20-27 px (hRatio 0.127-0.171) — o piso antigo deixava
+    // 0.007 de margem no pior caso e rejeitava anel de 18 px (0.11) e
+    // digito "3" sozinho de 14 px (0.09). Com 0.08 os dois passam e
+    // nenhum dos 29 frames reais muda (simulacao em
+    // bot-super-simulacao/simulador_super.py, piso 0.12 vs 0.08).
+    private const val HRATIO_MIN = 0.08f
+    // Teto de altura: rejeita flash total (a ROI inteira acesa).
+    private const val HRATIO_MAX = 0.97f
+    private const val MEANX_MAX_DEV = 0.30f
 
     fun analyze(bitmap: Bitmap): SpecialHudState {
         val w = bitmap.width
@@ -60,12 +73,32 @@ object SpecialHudDetector {
         y1: Float,
         expectTwo: Boolean
     ): Boolean {
-        return checkPixels(bmp, x0, x1, y0, y1, expectTwo) { r, g, b ->
+        val sx = (bmp.width * x0).toInt().coerceIn(0, bmp.width - 1)
+        val ex = (bmp.width * x1).toInt().coerceIn(sx + 1, bmp.width)
+        val sy = (bmp.height * y0).toInt().coerceIn(0, bmp.height - 1)
+        val ey = (bmp.height * y1).toInt().coerceIn(sy + 1, bmp.height)
+        val roiW = ex - sx
+        val roiH = ey - sy
+        val pixels = IntArray(roiW * roiH)
+        bmp.getPixels(pixels, 0, roiW, sx, sy, roiW, roiH)
+        return detectDigitRoi(pixels, roiW, roiH, expectTwo)
+    }
+
+    // Versao pura (sem Bitmap) para teste unitario: recebe so os
+    // pixels da ROI em ordem de linha. O caminho do Bitmap delega
+    // para ela, entao o teste cobre a mesma logica que roda no jogo.
+    fun detectDigitRoi(
+        roiPixels: IntArray,
+        roiW: Int,
+        roiH: Int,
+        expectTwo: Boolean
+    ): Boolean {
+        return checkRoiPixels(roiPixels, roiW, roiH, expectTwo) { r, g, b ->
             r >= 110 && (r - g) >= 32 && (r - b) >= 10
-        } || checkPixels(bmp, x0, x1, y0, y1, expectTwo) { r, g, b ->
+        } || checkRoiPixels(roiPixels, roiW, roiH, expectTwo) { r, g, b ->
             val lum = 0.299f * r + 0.587f * g + 0.114f * b
             lum >= 150f || maxOf(r, g, b) >= 220
-        } || checkPixels(bmp, x0, x1, y0, y1, expectTwo) { r, g, b ->
+        } || checkRoiPixels(roiPixels, roiW, roiH, expectTwo) { r, g, b ->
             val mx = maxOf(r, g, b)
             val mn = minOf(r, g, b)
             (mx - mn) >= 60 && mx >= 110
@@ -74,57 +107,48 @@ object SpecialHudDetector {
 
     // Um teste de pixel com a sua propria caixa: conta so os pixels do
     // teste e valida o formato (altura, aspecto, centro). O piso de
-    // hRatio e 0.12 porque o digito sozinho ocupa ~25% da altura da
-    // ROI; o circulo (88%) continua passando. O teto 0.97 rejeita
-    // flash total.
-    private fun checkPixels(
-        bmp: Bitmap,
-        x0: Float,
-        x1: Float,
-        y0: Float,
-        y1: Float,
+    // hRatio e 0.08 (ver HRATIO_MIN): o digito sozinho ocupa ~9% da
+    // altura da ROI no frame inteiro e o circulo ~15%; o teto 0.97
+    // rejeita flash total.
+    private fun checkRoiPixels(
+        roiPixels: IntArray,
+        roiW: Int,
+        roiH: Int,
         expectTwo: Boolean,
         matches: (r: Int, g: Int, b: Int) -> Boolean
     ): Boolean {
-        val sx = (bmp.width * x0).toInt().coerceIn(0, bmp.width - 1)
-        val ex = (bmp.width * x1).toInt().coerceIn(sx + 1, bmp.width)
-        val sy = (bmp.height * y0).toInt().coerceIn(0, bmp.height - 1)
-        val ey = (bmp.height * y1).toInt().coerceIn(sy + 1, bmp.height)
-
-        var minX = ex
-        var maxX = sx
-        var minY = ey
-        var maxY = sy
+        var minX = roiW
+        var maxX = -1
+        var minY = roiH
+        var maxY = -1
         var count = 0
         var sumX = 0L
-        val roiW = ex - sx
-        val roiH = ey - sy
 
-        for (y in sy until ey) {
-            for (x in sx until ex) {
-                val c = bmp.getPixel(x, y)
-                val r = Color.red(c)
-                val g = Color.green(c)
-                val b = Color.blue(c)
-                if (matches(r, g, b)) {
-                    count++
-                    sumX += (x - sx)
-                    if (x < minX) minX = x
-                    if (x > maxX) maxX = x
-                    if (y < minY) minY = y
-                    if (y > maxY) maxY = y
-                }
+        for (i in roiPixels.indices) {
+            val c = roiPixels[i]
+            val r = (c shr 16) and 0xFF
+            val g = (c shr 8) and 0xFF
+            val b = c and 0xFF
+            if (matches(r, g, b)) {
+                val x = i % roiW
+                val y = i / roiW
+                count++
+                sumX += x
+                if (x < minX) minX = x
+                if (x > maxX) maxX = x
+                if (y < minY) minY = y
+                if (y > maxY) maxY = y
             }
         }
 
-        if (count < 12) return false
+        if (count < COUNT_MIN) return false
         val boxW = (maxX - minX + 1).coerceAtLeast(1)
         val boxH = (maxY - minY + 1).coerceAtLeast(1)
         val hRatio = boxH.toFloat() / roiH.toFloat()
-        if (hRatio < 0.12f || hRatio > 0.97f) return false
+        if (hRatio < HRATIO_MIN || hRatio > HRATIO_MAX) return false
 
         val meanX = (sumX.toFloat() / count.toFloat()) / roiW.toFloat()
-        if (abs(meanX - 0.50f) > 0.30f) return false
+        if (abs(meanX - 0.50f) > MEANX_MAX_DEV) return false
 
         val aspect = boxW.toFloat() / boxH.toFloat()
         return if (expectTwo) {
@@ -139,4 +163,3 @@ object SpecialHudDetector {
     }
 
 }
-
