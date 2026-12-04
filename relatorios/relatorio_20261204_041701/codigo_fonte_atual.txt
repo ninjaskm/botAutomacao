@@ -1,5 +1,5 @@
-=== RELATORIO DO CODIGO - BOT SOBREVIVENTE v1.002 (code 97) ===
-Gerado em: 02/12/2026 19:41:13
+=== RELATORIO DO CODIGO - BOT SOBREVIVENTE v1.005 (code 100) ===
+Gerado em: 04/12/2026 04:17:01
 
 // ========================================================
 // ARQUIVO: app\src\main\java\com\matheus\bot\ArrowSolver.kt
@@ -260,11 +260,15 @@ package com.matheus.bot
 data class BotConfig(
     // Objetivo: 9 lutas por ciclo, por palavra dele.
     val fightTarget: Int = 9,
-    val power1AfterSec: Int = 0,
+    // Atraso do P1: segundos sem o P2 antes de usar o Especial 1.
+    // Antes o campo nao decidia nada (o P1 usava 30 s fixos) e so
+    // controlava o rotulo "Ult. esp" do overlay; agora ele decide.
+    // Padrao 30 = igual ao comportamento de antes. 0 = usar assim
+    // que carregar.
+    val power1AfterSec: Int = 30,
     val usePower1: Boolean = true,
     val usePower2: Boolean = true,
     val usePower3: Boolean = true,
-    val powerPct: Int = 55,
     val comboSwipesPerCycle: Int = 8,
     val comboSwipeDurationMs: Int = 130,
     // Intervalo entre os golpes: 200 ms (folga de 70 ms entre um golpe
@@ -278,7 +282,6 @@ data class BotConfig(
     val phaseSec: Int = 25,
     val equipmentPhaseSec: Int = 30,
     val captureScalePct: Int = 100,
-    val barGame: Boolean = true,
     val record: Boolean = false,
     val team1Heroes: String = DEFAULT_TEAM1,
     val team2Heroes: String = DEFAULT_TEAM2,
@@ -302,7 +305,6 @@ data class BotConfig(
         return copy(
             fightTarget = fightTarget.coerceIn(0, 1000),
             power1AfterSec = power1AfterSec.coerceIn(0, 3600),
-            powerPct = powerPct.coerceIn(1, 100),
             comboSwipesPerCycle = comboSwipesPerCycle.coerceIn(1, 20),
             comboSwipeDurationMs = validDuration,
             comboSwipeIntervalMs = comboSwipeIntervalMs.coerceIn(validDuration, 2000),
@@ -342,6 +344,19 @@ data class BotRuntimeState(
     // Ultima vez que o P2 disparou (ms). O relogio dos 30 s conta a
     // partir dai: P3 e P1 so entram depois de 30 s sem o P2.
     val lastPower2AtMs: Long = 0L,
+    // Trava de carga no combate: o detector pisca (100/0) de passo em
+    // passo no meio da luta. Uma vez lido como pronto, o poder fica
+    // travado como pronto ate disparar, a luta acabar, ou 3 passos
+    // seguidos lendo 0 (~7 s) — ai destrava, para nao disparar carga
+    // velha. So vale dentro do combate.
+    val latchedPower: List<Float> = listOf(0f, 0f, 0f),
+    val latchZeroStreak: List<Int> = listOf(0, 0, 0),
+    // Checagem de dreno: poder tapado no passo anterior (1..3), cuja
+    // barra o proximo passo de combate confere. -1 = nenhum tap para
+    // conferir. O decidePoder avalia (leitura crua, sem trava) e o
+    // Brain.step consome no passo seguinte ao tap. Nao e trava nem
+    // cooldown: so marca o que medir.
+    val pendingDrainCheckPower: Int = -1,
     val hasBackupTeamAvailable: Boolean = true,
     val lastGestureAtMs: Long = 0L,
     val idleMarkAtMs: Long = 0L,
@@ -396,6 +411,44 @@ object BotTraceLogger {
             lastLineHash = 0
             repeatCount = 0
             logFile()?.writeText("=== INICIO DO RELATORIO (${fmt.format(Date())}) ===\n")
+        } catch (_: Throwable) {
+        }
+    }
+
+    // Decisao de poder: e aqui que o especial vive ou morre. Uma linha
+    // por tentativa, com o quadro que decidiu e o motivo — antes so
+    // havia o PWR, e um P1=100 sem disparo nao dizia por que. A origem
+    // diz onde a decisao foi tomada: PRE-COMBO (no decide, antes do
+    // combo) ou POS-COMBO (no intervalo, depois do combo). MG_APOS e
+    // o resultado da sonda de minigame depois do disparo (so existe
+    // quando um poder disparou no pos-combo).
+    fun logPowerCheck(
+        hudDetected: Boolean,
+        powerBrightness: FloatArray?,
+        latchedPower: List<Float>,
+        selected: Int?,
+        guardAllowed: Boolean?,
+        motivo: PowerDecisionReason? = null,
+        miniGameApos: Boolean? = null,
+        origem: String = "POS-COMBO"
+    ) {
+        try {
+            val file = logFile() ?: return
+            val p = powerBrightness
+            val pwr = if (p == null) "[-,-,-]" else "[${((p.getOrNull(0) ?: 0f) * 100).toInt()},${((p.getOrNull(1) ?: 0f) * 100).toInt()},${((p.getOrNull(2) ?: 0f) * 100).toInt()}]"
+            val latch = "[${((latchedPower.getOrNull(0) ?: 0f) * 100).toInt()},${((latchedPower.getOrNull(1) ?: 0f) * 100).toInt()},${((latchedPower.getOrNull(2) ?: 0f) * 100).toInt()}]"
+            val guard = when (guardAllowed) {
+                true -> "ok"
+                false -> "bloqueada"
+                null -> "-"
+            }
+            val motivoTxt = motivo?.name ?: "-"
+            val mgApos = when (miniGameApos) {
+                true -> "sim"
+                false -> "nao"
+                null -> "-"
+            }
+            file.appendText("[${fmt.format(Date())}] $origem HUD=${if (hudDetected) "sim" else "nao"} PWR=$pwr LATCH=$latch SEL=${selected?.let { "P$it" } ?: "nenhum"} GUARDA=$guard MOTIVO=$motivoTxt MG_APOS=$mgApos\n")
         } catch (_: Throwable) {
         }
     }
@@ -490,12 +543,29 @@ class Brain(
     }
 
     fun notifyPowerTriggered(powerIndex: Int, nowMs: Long) {
+        // Disparou: destrava a carga desse poder para nao tentar de
+        // novo no proximo ciclo com a leitura velha.
+        val idx = powerIndex - 1
+        val clearedLatch = state.latchedPower.mapIndexed { i, v -> if (i == idx) 0f else v }
+        val clearedStreak = state.latchZeroStreak.mapIndexed { i, v -> if (i == idx) 0 else v }
         state = state.copy(
             lastGestureAtMs = nowMs,
             evWindowUntilMs = nowMs + PowerPolicy.EV_WINDOW_DURATION_MS,
             lastPower2AtMs = if (powerIndex == 2) nowMs else state.lastPower2AtMs,
+            latchedPower = clearedLatch,
+            latchZeroStreak = clearedStreak,
             statusMessage = "Poder $powerIndex ativado"
         )
+    }
+
+    // Tap de poder executado: arma a checagem de dreno. No proximo
+    // passo de combate o decidePoder confere se a barra desse poder
+    // drenou (leitura crua, sem trava) e registra TAP_SEM_DRENO se
+    // continuar carregada. So marca — nao muda trava, regra nem guarda.
+    fun markPowerTapped(powerIndex: Int) {
+        if (powerIndex in 1..3) {
+            state = state.copy(pendingDrainCheckPower = powerIndex)
+        }
     }
 
     fun step(screen: ScreenSnapshot, config: BotConfig): ScreenAction {
@@ -537,6 +607,16 @@ class Brain(
         }
 
         val action = effectiveModule.decide(screen, state, validConfig)
+        // Consumo da checagem de dreno: o decide do combate ja viu o
+        // quadro deste passo (e registrou TAP_SEM_DRENO se a barra nao
+        // drenou). Limpa para a checagem valer so o passo seguinte ao
+        // tap. Fora do combate nao consome: o proximo passo de combate
+        // ainda vai conferir. Se o decide voltou antes (minigame,
+        // vitoria) sem linha de poder, a checagem cai sem registrar —
+        // o tap que gerou minigame drenou por definicao.
+        if (effectiveModule.id == Sc.COMBATE && state.pendingDrainCheckPower >= 0) {
+            state = state.copy(pendingDrainCheckPower = -1)
+        }
         BotTraceLogger.logStep(module.id, effectiveModule.id, screen, state, action)
         state = state.applyAction(effectiveModule.id, action, screen.timestampMs, validConfig)
         return action
@@ -604,18 +684,22 @@ object CombatTracking {
         state: BotRuntimeState
     ): BotRuntimeState {
         if (effectiveScreenId == Sc.COMBATE) {
-            if (state.combatStartedAtMs == 0L) {
+            val freshCombat = state.combatStartedAtMs == 0L
+            if (freshCombat) {
                 PowerPolicy.attemptGuard.reset()
             }
-            val started = if (state.combatStartedAtMs == 0L) screen.timestampMs else state.combatStartedAtMs
+            val started = if (freshCombat) screen.timestampMs else state.combatStartedAtMs
             val seenAt = if (screen.isCombatHudDetected || screen.detectedMiniGame != MiniGameKind.NONE) {
                 screen.timestampMs
             } else {
                 state.lastCombatSeenAtMs
             }
+            val (latched, streaks) = updatePowerLatch(state, screen, freshCombat)
             return state.copy(
                 combatStartedAtMs = started,
-                lastCombatSeenAtMs = seenAt
+                lastCombatSeenAtMs = seenAt,
+                latchedPower = latched,
+                latchZeroStreak = streaks
             )
         }
 
@@ -641,8 +725,40 @@ object CombatTracking {
         return state.copy(
             combatStartedAtMs = 0L,
             lastCombatSeenAtMs = 0L,
-            lastPower2AtMs = 0L
+            lastPower2AtMs = 0L,
+            latchedPower = listOf(0f, 0f, 0f),
+            latchZeroStreak = listOf(0, 0, 0),
+            pendingDrainCheckPower = -1
         )
+    }
+
+    // Trava de carga: o detector pisca (100/0) de passo em passo no
+    // meio da luta. Uma vez lido como pronto, o poder fica travado
+    // como pronto ate disparar, a luta acabar, ou 3 passos seguidos
+    // lendo 0 (~7 s) — ai destrava, para nao disparar carga velha.
+    // So vale dentro do combate: fora dele nao tem HUD de poder.
+    private fun updatePowerLatch(
+        state: BotRuntimeState,
+        screen: ScreenSnapshot,
+        freshCombat: Boolean
+    ): Pair<List<Float>, List<Int>> {
+        val base = screen.powerBrightness
+        val latched = MutableList(3) { i ->
+            if (freshCombat) 0f else (state.latchedPower.getOrNull(i) ?: 0f)
+        }
+        val streaks = MutableList(3) { i ->
+            if (freshCombat) 0 else (state.latchZeroStreak.getOrNull(i) ?: 0)
+        }
+        for (i in 0..2) {
+            if ((base.getOrNull(i) ?: 0f) >= 0.5f) {
+                latched[i] = 1f
+                streaks[i] = 0
+            } else {
+                streaks[i] += 1
+                if (streaks[i] >= 3) latched[i] = 0f
+            }
+        }
+        return latched to streaks
     }
 }
 
@@ -729,14 +845,12 @@ object ConfigStore {
             putBoolean("usePower1", v.usePower1)
             putBoolean("usePower2", v.usePower2)
             putBoolean("usePower3", v.usePower3)
-            putInt("powerPct", v.powerPct)
             putInt("comboSwipesPerCycle", v.comboSwipesPerCycle)
             putInt("comboSwipeDurationMs", v.comboSwipeDurationMs)
             putInt("comboSwipeIntervalMs", v.comboSwipeIntervalMs)
             putInt("comboCycleMs", v.comboCycleMs)
             putInt("phaseSec", v.phaseSec)
             putInt("equipmentPhaseSec", v.equipmentPhaseSec)
-            putBoolean("barGame", v.barGame)
             putString("team1Heroes", v.team1Heroes)
             putString("team2Heroes", v.team2Heroes)
             putString("team1Gears", v.team1Gears)
@@ -750,11 +864,10 @@ object ConfigStore {
             // O objetivo e 9 lutas por ciclo. 0 era "sem objetivo"
             // (lutar para sempre); quem nunca mexeu passa a 9.
             fightTarget = p.getInt("fightTarget", 9).let { if (it == 0) 9 else it },
-            power1AfterSec = p.getInt("power1AfterSec", 0),
+            power1AfterSec = p.getInt("power1AfterSec", 30),
             usePower1 = p.getBoolean("usePower1", true),
             usePower2 = p.getBoolean("usePower2", true),
             usePower3 = p.getBoolean("usePower3", true),
-            powerPct = p.getInt("powerPct", 55),
             comboSwipesPerCycle = p.getInt("comboSwipesPerCycle", 8),
             comboSwipeDurationMs = p.getInt("comboSwipeDurationMs", 130),
             // Migracao do intervalo: era 159 e passou a 200 (combo 2 nao
@@ -768,7 +881,6 @@ object ConfigStore {
             comboCycleMs = p.getInt("comboCycleMs", 1780).let { if (it == 1250 || it == 1550 || it == 2000) 1780 else it },
             phaseSec = p.getInt("phaseSec", 25),
             equipmentPhaseSec = p.getInt("equipmentPhaseSec", 30),
-            barGame = p.getBoolean("barGame", true),
             team1Heroes = p.getString("team1Heroes", null) ?: BotConfig().team1Heroes,
             team2Heroes = p.getString("team2Heroes", null) ?: BotConfig().team2Heroes,
             team1Gears = p.getString("team1Gears", null) ?: BotConfig.DEFAULT_TEAM_GEARS,
@@ -839,8 +951,6 @@ class FloatingOverlayService : Service() {
 
     @Volatile
     private var lastSpecialTriggeredAtMs: Long = 0L
-
-    @Volatile private var cachedPower1AfterSec: Int = 0
 
     private var debugOverlayView: LinearLayout? = null
     private var debugBodyView: LinearLayout? = null
@@ -1194,7 +1304,6 @@ class FloatingOverlayService : Service() {
                     }
 
                     val config = ConfigStore.load(this@FloatingOverlayService)
-                    cachedPower1AfterSec = config.power1AfterSec
                     val queued = pendingSnapshot
                     val snapshot = if (queued != null) {
                         pendingSnapshot = null
@@ -1292,6 +1401,16 @@ class FloatingOverlayService : Service() {
             }
             is ScreenAction.TriggerPower -> {
                 driver.tap(action.point)
+                // Destrava a carga do poder disparado: sem isso a trava
+                // ficava em 100 e o proximo pre-combo disparava o P1 de
+                // novo com a leitura velha (relatorio 5: taps das
+                // 23:06:25 e 23:06:31, ambos com LATCH=[100,0,0]). So
+                // limpa a trava desse poder; o relogio dos 30 s so
+                // muda quando o poder e o P2. Mesma ordem do pos-combo.
+                brain.notifyPowerTriggered(action.powerIndex, System.currentTimeMillis())
+                // Tap executado: o proximo passo de combate confere se
+                // a barra drenou (TAP_SEM_DRENO se continuar 100).
+                brain.markPowerTapped(action.powerIndex)
                 if (waitAndProbeMiniGame()) {
                     lastSpecialTriggeredAtMs = System.currentTimeMillis()
                 }
@@ -1341,24 +1460,43 @@ class FloatingOverlayService : Service() {
                 }
                 if (postComboSnap != null) {
                     if (!postComboSnap.isCombatHudDetected || postComboSnap.detectedMiniGame != MiniGameKind.NONE) {
+                        val motivo = if (postComboSnap.detectedMiniGame != MiniGameKind.NONE) PowerDecisionReason.EM_MINIGAME else PowerDecisionReason.SEM_HUD
+                        BotTraceLogger.logPowerCheck(postComboSnap.isCombatHudDetected, postComboSnap.powerBrightness, brain.state.latchedPower, null, null, motivo = motivo)
                         pendingSnapshot = postComboSnap
                         return
                     }
-                    val readyPower = PowerPolicy.selectReadyPower(postComboSnap, brain.state, config)
-                    if (readyPower != null && PowerPolicy.attemptGuard.tryAllow(postComboSnap.timestampMs)) {
-                        val (index, point) = readyPower
+                    // Uma so decisao de poder: a mesma funcao do pre-combo,
+                    // com o mesmo snapshot que decide. A trava e a guarda
+                    // vivem dentro dela. A trava registrada no log e a de
+                    // antes do disparo (o disparo limpa a trava do poder).
+                    val latchedAntes = brain.state.latchedPower
+                    val decision = decidePoder(postComboSnap, brain.state, config)
+                    var miniGameApos: Boolean? = null
+                    val index = decision.powerIndex
+                    val point = decision.point
+                    if (index != null && point != null) {
                         val screenInfo = "L:${brain.state.fightsStarted} | ${brain.state.statusMessage}"
                         debugActionText?.post {
                             debugActionText?.text = "Acao: Poder $index (pos-combo)"
                         }
                         driver.tap(point)
                         brain.notifyPowerTriggered(index, System.currentTimeMillis())
-                        if (waitAndProbeMiniGame()) {
+                        // Tap executado: o proximo passo de combate
+                        // confere se a barra drenou (TAP_SEM_DRENO se
+                        // continuar 100).
+                        brain.markPowerTapped(index)
+                        miniGameApos = waitAndProbeMiniGame()
+                        if (miniGameApos) {
                             lastSpecialTriggeredAtMs = System.currentTimeMillis()
                             updateHud(screenInfo)
                         }
-                        return
                     }
+                    // A linha sai depois do tap e da sonda, para carregar
+                    // o motivo e o resultado da sonda de minigame.
+                    BotTraceLogger.logPowerCheck(true, postComboSnap.powerBrightness, latchedAntes, index, decision.guardAllowed, motivo = decision.reason, miniGameApos = miniGameApos)
+                    if (index != null) return
+                } else {
+                    BotTraceLogger.logPowerCheck(false, null, brain.state.latchedPower, null, null, motivo = PowerDecisionReason.SEM_HUD)
                 }
 
                 // Pausa de verdade: 250 ms contados depois do combo e da
@@ -1424,10 +1562,10 @@ class FloatingOverlayService : Service() {
     }
 
     private fun updateHud(text: String) {
-        val limitMs = cachedPower1AfterSec * 1000L
-        if (limitMs > 0L && lastSpecialTriggeredAtMs > 0L && (System.currentTimeMillis() - lastSpecialTriggeredAtMs) >= limitMs) {
-            lastSpecialTriggeredAtMs = 0L
-        }
+        // O rotulo mostra o tempo desde o ultimo especial, sem reset
+        // por limite: o atraso do P1 nao mora mais aqui, ele decide
+        // quando o P1 dispara (PowerPolicy). O rotulo zera no inicio
+        // de um ciclo novo e quando o combate ainda nao comecou.
         val lastAt = lastSpecialTriggeredAtMs
         val timerLabel = if (lastAt > 0L) {
             val elapsedSec = ((System.currentTimeMillis() - lastAt).coerceAtLeast(0L)) / 1000.0
@@ -1894,12 +2032,10 @@ class MainActivity : ComponentActivity() {
     private lateinit var fightTargetInput: EditText
     private lateinit var team1SlotInputs: List<SlotUiInputs>
     private lateinit var team2SlotInputs: List<SlotUiInputs>
-    private lateinit var powerPctInput: EditText
     private lateinit var power1AfterInput: EditText
     private lateinit var useP1Check: CheckBox
     private lateinit var useP2Check: CheckBox
     private lateinit var useP3Check: CheckBox
-    private lateinit var barGameCheck: CheckBox
 
     private val captureLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -2063,22 +2199,11 @@ class MainActivity : ComponentActivity() {
         val combatCard = createCard(bgCard)
         combatCard.addView(sectionTitle("Poderes e Minigames", textPrimary))
 
-        powerPctInput = createNumberInput(saved.powerPct, bgInput, textPrimary)
-        combatCard.addView(
-            labeledField(
-                title = "Brilho minimo da barra de poder (1 a 100%)",
-                description = "Nivel de brilho para detectar quando o especial esta pronto para uso (padrao: 55).",
-                input = powerPctInput,
-                titleColor = textPrimary,
-                descColor = textSecondary
-            )
-        )
-
         power1AfterInput = createNumberInput(saved.power1AfterSec, bgInput, textPrimary)
         combatCard.addView(
             labeledField(
-                title = "Atraso para liberar o Poder 1 (segundos)",
-                description = "Tempo de espera no inicio da luta antes de usar o Especial 1 (0 = usar assim que carregar).",
+                title = "Tempo sem o Poder 2 para liberar o Poder 1 (segundos)",
+                description = "Tempo sem disparar o Especial 2 antes de usar o Especial 1 (0 = usar assim que carregar).",
                 input = power1AfterInput,
                 titleColor = textPrimary,
                 descColor = textSecondary
@@ -2088,12 +2213,10 @@ class MainActivity : ComponentActivity() {
         useP1Check = styledCheckBox("Usar Poder 1 (Especial 1)", saved.usePower1, textPrimary)
         useP2Check = styledCheckBox("Usar Poder 2 (Especial 2)", saved.usePower2, textPrimary)
         useP3Check = styledCheckBox("Usar Poder 3 (Super)", saved.usePower3, textPrimary)
-        barGameCheck = styledCheckBox("Ativar minigame de barra (Toque Rapido)", saved.barGame, textPrimary)
 
         combatCard.addView(useP1Check)
         combatCard.addView(useP2Check)
         combatCard.addView(useP3Check)
-        combatCard.addView(barGameCheck)
         contentColumn.addView(combatCard)
 
         val saveBtn = Button(this).apply {
@@ -2120,12 +2243,10 @@ class MainActivity : ComponentActivity() {
                     team2Heroes = BotConfig.encodeSpecs(t2Specs),
                     team1Gears = BotConfig.encodeGearSlots(t1Gears),
                     team2Gears = BotConfig.encodeGearSlots(t2Gears),
-                    powerPct = powerPctInput.text.toString().toIntOrNull() ?: 55,
                     power1AfterSec = power1AfterInput.text.toString().toIntOrNull() ?: 0,
                     usePower1 = useP1Check.isChecked,
                     usePower2 = useP2Check.isChecked,
-                    usePower3 = useP3Check.isChecked,
-                    barGame = barGameCheck.isChecked
+                    usePower3 = useP3Check.isChecked
                 ).validated()
                 ConfigStore.save(this@MainActivity, updated)
                 fightTargetInput.setText(updated.fightTarget.toString())
@@ -2143,7 +2264,6 @@ class MainActivity : ComponentActivity() {
                 BotConfig.splitGearSlots(updated.team2Gears).forEachIndexed { i, gList ->
                     gList.forEachIndexed { g, valText -> team2SlotInputs[i].gears[g].setText(valText) }
                 }
-                powerPctInput.setText(updated.powerPct.toString())
                 power1AfterInput.setText(updated.power1AfterSec.toString())
                 Toast.makeText(this@MainActivity, "Configuracoes salvas!", Toast.LENGTH_SHORT).show()
             }
@@ -2533,6 +2653,106 @@ object MiniGameExecutor {
 
 
 // ========================================================
+// ARQUIVO: app\src\main\java\com\matheus\bot\MiniGameVision.kt
+// ========================================================
+package com.matheus.bot
+
+// Visao de minigame pura (sem Bitmap, sem OCR, sem ML Kit): so recebe
+// palavras ja lidas e pixels ja recortados, entao roda no teste
+// unitario normal. ScreenCaptureAnalyzer.detectMiniGame delega para
+// ca; a logica que roda no jogo e a mesma que o teste cobre.
+// Medidas em bot-visao-calibracao (README): areas desenhadas pelo
+// usuario nas fotos e medidas por cor, nao no olho.
+object MiniGameVision {
+
+    // Area de leitura do minigame: retangulo vermelho da foto 1
+    // (print de combate anotado). Antes o OCR valia qualquer palavra
+    // com centerY em 0.10-0.82 na largura toda; agora so vale palavra
+    // com o centro DENTRO deste retangulo. Efeito colateral bom: as
+    // caixas de overlay do bot (topo esq/dir) ficam fora da area.
+    val MINIGAME_AREA = NormRect(left = 0.370f, top = 0.168f, right = 0.841f, bottom = 0.773f)
+
+    // Area do arremesso (ping-pong): retangulo vermelho da foto 2.
+    // Os pontos de prova da barra (topo 0.572-0.598, lados 0.569-0.601)
+    // e os dots (0.585, 0.655) e (0.585, 0.580) ja estao dentro dela,
+    // entao nada muda neles — a area so documenta onde o funil fica.
+    // O texto "TOQUE PARA ARREMESSAR!" NAO esta dentro desta area
+    // (o centro dele e 0.73, 0.22, fora a direita): o OCR continua
+    // sendo lido na MINIGAME_AREA, nao nesta.
+    val PINGPONG_AREA = NormRect(left = 0.523f, top = 0.161f, right = 0.645f, bottom = 0.778f)
+
+    // Areas da seta: contorno vermelho da foto 3, em 3 sub-caixas
+    // (cima, meio, baixo). A seta da foto 3 esta na do meio, apontando
+    // para a direita. Seta para cima/baixo ainda nao tem frame real.
+    val ARROW_AREAS = listOf(
+        NormRect(left = 0.50f, top = 0.10f, right = 0.63f, bottom = 0.35f),
+        NormRect(left = 0.38f, top = 0.35f, right = 0.78f, bottom = 0.65f),
+        NormRect(left = 0.52f, top = 0.65f, right = 0.62f, bottom = 0.85f)
+    )
+
+    // Alvo do arremesso: linha verde medida na foto 2 (centro do
+    // traco verde: 0.583, 0.500). Antigo era (0.585, 0.50) — o pedido
+    // "um pouquinho para a esquerda" mediu 0.002 (2 px no frame).
+    val PINGPONG_TARGET = NormPoint(0.583f, 0.500f)
+
+    // Piso de pixels lavanda para dizer que a seta esta na area.
+    // Medido: foto 3 tem 6.6% na sub-caixa do meio; combate 0.0% e
+    // arremesso 0.6% no maximo. Margem de ~5x para os dois lados.
+    const val LAVANDA_PISO = 0.03f
+
+    val ARROW_KEYS = listOf("PASSE O DEDO", "DEDO RAPIDO", "PASSE")
+    val PINGPONG_KEYS = listOf("ARREMESSAR", "PARA ARREMESSAR")
+    val BAR_KEYS = listOf("TOQUE RAPIDO", "TOQUE RAPID", "T0QUE RAPID", "TOQUE")
+
+    // Palavra-chave com o centro dentro da MINIGAME_AREA. Antes so o
+    // centerY era filtrado (0.10-0.82); agora o X tambem vale.
+    fun hasKeyword(words: List<OcrWord>, keys: List<String>): Boolean {
+        val targets = keys.map { OcrWord.normalizeText(it) }
+        return words.any { w ->
+            w.bounds.centerX in MINIGAME_AREA.left..MINIGAME_AREA.right &&
+                w.bounds.centerY in MINIGAME_AREA.top..MINIGAME_AREA.bottom &&
+                targets.any { t -> w.normalized.contains(t) }
+        }
+    }
+
+    // Pixel lavanda: a seta do minigame e lavanda clara. O teste
+    // rejeita amarelo (Flash), cinza (inimigo prateado) e branco
+    // (texto de dano): todos tem b-r pequeno ou b baixo.
+    fun isLavenderPixel(r: Int, g: Int, b: Int): Boolean {
+        return b > 200 && (b - r) > 40 && (b - g) > 30
+    }
+
+    // Fracao de pixels lavanda dentro de UMA sub-caixa ja recortada
+    // (amostra 1 em cada 4 px nos dois eixos, igual ao simulador).
+    // Recebe so a caixa para nao alocar o frame inteiro a toa.
+    fun lavenderFractionInBox(boxPixels: IntArray, boxW: Int, boxH: Int): Float {
+        var hits = 0
+        var total = 0
+        var y = 0
+        while (y < boxH) {
+            var x = 0
+            while (x < boxW) {
+                val c = boxPixels[y * boxW + x]
+                val r = (c shr 16) and 0xFF
+                val g = (c shr 8) and 0xFF
+                val b = c and 0xFF
+                if (isLavenderPixel(r, g, b)) hits++
+                total++
+                x += 4
+            }
+            y += 4
+        }
+        return if (total == 0) 0f else hits.toFloat() / total.toFloat()
+    }
+
+    // Seta presente se a caixa tiver lavanda acima do piso.
+    fun hasArrowLavenderInBox(boxPixels: IntArray, boxW: Int, boxH: Int): Boolean {
+        return lavenderFractionInBox(boxPixels, boxW, boxH) > LAVANDA_PISO
+    }
+}
+
+
+// ========================================================
 // ARQUIVO: app\src\main\java\com\matheus\bot\OcrWord.kt
 // ========================================================
 package com.matheus.bot
@@ -2696,9 +2916,186 @@ object PingPongSolver {
 
 
 // ========================================================
+// ARQUIVO: app\src\main\java\com\matheus\bot\PowerDecision.kt
+// ========================================================
+package com.matheus.bot
+
+// Motivo de cada decisao de poder. E o que o relatorio mostra quando
+// o especial nao sai: antes so havia o PWR, sem dizer por que.
+enum class PowerDecisionReason {
+    SEM_HUD,
+    EM_MINIGAME,
+    JANELA_EV,
+    JANELA_FECHADA,
+    NADA_PRONTO,
+    GUARDA_BLOQUEADA,
+    DISPARA_P1,
+    DISPARA_P2,
+    DISPARA_P3,
+    // O tap anterior nao drenou a barra: no passo seguinte ao tap o
+    // poder continua lido como carregado na leitura crua (pixel + OCR,
+    // sem trava). E o que o relatorio 5 mostrou em 6 de 31 taps de P1.
+    TAP_SEM_DRENO
+}
+
+// Resultado da decisao de poder: o poder escolhido (ou null), o ponto
+// do toque, o motivo, o brilho efetivo usado na decisao (pixel + OCR
+// + trava) e o tempo sem P2. A guarda so e consultada quando ha poder
+// pronto; guardAllowed null significa que ela nem foi consultada.
+data class PowerDecision(
+    val powerIndex: Int?,
+    val point: NormPoint?,
+    val reason: PowerDecisionReason,
+    val effectiveBrightness: FloatArray,
+    val p2IdleMs: Long,
+    val guardAllowed: Boolean?
+)
+
+// A UNICA decisao de poder do bot. Pre-combo (CombatScreen.decide) e
+// pos-combo (FloatingOverlayService) chamam esta funcao com o MESMO
+// snapshot que decide — antes eram 3 lugares decidindo com 3 quadros
+// diferentes, e so o primeiro aparecia no relatorio.
+// Regra: P2 sempre que carregado; P3 so depois de 30 s sem o P2;
+// P1 depois do atraso configurado na tela (padrao 30 s, 0 = assim
+// que carregar), tambem sem o P2. P3 primeiro se pronto, senao P1.
+// Ordem de tentativa [2,3,1].
+// A funcao e pura, exceto pelo consumo da guarda: tryAllow registra a
+// tentativa quando ha poder pronto. Nos testes, passe uma guarda nova.
+fun decidePoder(
+    screen: ScreenSnapshot,
+    state: BotRuntimeState,
+    config: BotConfig,
+    guard: PowerAttemptGuard = PowerPolicy.attemptGuard
+): PowerDecision {
+    // Fail-fast: snapshot sem timestamp nao decide nada. Um timestamp
+    // 0 ou negativo significa quadro invalido, nao "inicio do jogo".
+    require(screen.timestampMs > 0L) { "decidePoder: snapshot sem timestamp" }
+    val valid = config.validated()
+
+    // Sem HUD ou com minigame nao ha decisao de poder. O PWR do log
+    // aqui e o bruto do detector, sem OCR e sem trava: fora do combate
+    // o PWR nao vale nada (nao tem botao de poder no lobby).
+    if (screen.detectedMiniGame != MiniGameKind.NONE) {
+        return PowerDecision(null, null, PowerDecisionReason.EM_MINIGAME, screen.powerBrightness.copyOf(), 0L, null)
+    }
+    if (!screen.isCombatHudDetected) {
+        return PowerDecision(null, null, PowerDecisionReason.SEM_HUD, screen.powerBrightness.copyOf(), 0L, null)
+    }
+    if (screen.timestampMs < state.evWindowUntilMs) {
+        return PowerDecision(null, null, PowerDecisionReason.JANELA_EV, screen.powerBrightness.copyOf(), 0L, null)
+    }
+
+    // Trava: vale o maior entre o print atual e o travado no combate.
+    // O detector pisca no meio da luta; sem a trava um P1 lido pronto
+    // num passo some no print pos-combo e o especial morre. A regra
+    // dos 30 s nao muda: a trava so segura a leitura, nao abre a
+    // janela antes.
+    // Checagem de dreno: se um poder foi tapado no passo anterior, este
+    // passo confere se a barra dele drenou. Usa a leitura CRUA (pixel +
+    // OCR, sem trava): a trava pode segurar 100 mesmo com a barra vazia
+    // — o tap pre-combo nao limpa a trava — e ai a checagem mentiria.
+    // So vale neste passo: o consumo do pendente vive no Brain.step.
+    // A acao nao muda (o bot ainda tenta o poder escolhido); so o
+    // motivo da linha vira TAP_SEM_DRENO, para o relatorio provar se
+    // os taps acertam ou nao.
+    val threshold = PowerPolicy.CHARGED_THRESHOLD
+    val rawBrightness = effectiveBrightness(screen)
+    val pendingDrain = state.pendingDrainCheckPower
+    val tapSemDreno = pendingDrain in 1..3 &&
+        (rawBrightness.getOrNull(pendingDrain - 1) ?: 0f) >= threshold
+    val brightness = rawBrightness.copyOf()
+    for (i in 0..2) {
+        brightness[i] = maxOf(brightness[i], state.latchedPower.getOrNull(i) ?: 0f)
+    }
+
+    // Relogio do P2: quanto tempo faz que o P2 nao dispara. O P3 so
+    // entra depois de 30 s SEM o P2; o P1, depois do atraso
+    // configurado. No inicio da luta o relogio comeca junto com o
+    // combate (o P2 ainda nao disparou).
+    val lastP2 = if (state.lastPower2AtMs > 0L) state.lastPower2AtMs else state.combatStartedAtMs
+    val p2IdleMs = if (lastP2 > 0L) {
+        (screen.timestampMs - lastP2).coerceAtLeast(0L)
+    } else {
+        0L
+    }
+
+    val picked = PowerPolicy.selectReadyPowerFromBrightness(brightness, p2IdleMs, config)
+    if (picked != null) {
+        val (index, point) = picked
+        val allowed = guard.tryAllow(screen.timestampMs)
+        // O motivo do dreno passa na frente: a linha tem que dizer que
+        // o tap anterior nao drenou, mesmo que este passo dispare de
+        // novo (SEL mostra o poder escolhido agora).
+        val reason = if (tapSemDreno) {
+            PowerDecisionReason.TAP_SEM_DRENO
+        } else if (allowed) {
+            when (index) {
+                1 -> PowerDecisionReason.DISPARA_P1
+                2 -> PowerDecisionReason.DISPARA_P2
+                else -> PowerDecisionReason.DISPARA_P3
+            }
+        } else {
+            PowerDecisionReason.GUARDA_BLOQUEADA
+        }
+        return PowerDecision(
+            powerIndex = if (allowed) index else null,
+            point = if (allowed) point else null,
+            reason = reason,
+            effectiveBrightness = brightness,
+            p2IdleMs = p2IdleMs,
+            guardAllowed = allowed
+        )
+    }
+
+    // Ninguem pronto: distinguir janela fechada de nada carregado. Um
+    // P3 ou P1 carregado e habilitado, com a janela dele fechada, e
+    // janela fechada — nao "nada pronto". As janelas sao diferentes:
+    // a do P1 e o atraso configurado, a do P3 e 30 s fixos. Um poder
+    // carregado mas desabilitado no config nao conta (o config diz
+    // para nao usar ele).
+    val p1Window = p2IdleMs / 1000L >= valid.power1AfterSec.toLong()
+    val p3Window = p2IdleMs / 1000L >= PowerPolicy.LATE_POWER_AFTER_SEC
+    val lateCharged = (!p1Window && valid.usePower1 && (brightness.getOrNull(0) ?: 0f) >= threshold) ||
+        (!p3Window && valid.usePower3 && (brightness.getOrNull(2) ?: 0f) >= threshold)
+    val reason = if (tapSemDreno) PowerDecisionReason.TAP_SEM_DRENO
+        else if (lateCharged) PowerDecisionReason.JANELA_FECHADA
+        else PowerDecisionReason.NADA_PRONTO
+    return PowerDecision(null, null, reason, brightness, p2IdleMs, null)
+}
+
+// Brilho efetivo: o pixel (0 ou 100) OU o numero lido pelo OCR na ROI
+// do botao. O OCR le o digito pela forma, sem depender da cor — no
+// relatorio ele leu o "2" em (0.24, 0.91) no meio da luta enquanto
+// nenhum teste de pixel via nada. Fora do combate o PWR nao vale nada
+// (nao tem botao de poder no lobby), entao o OCR so conta aqui dentro,
+// onde o HUD de combate ja foi confirmado.
+private fun effectiveBrightness(screen: ScreenSnapshot): FloatArray {
+    val base = screen.powerBrightness
+    val b = FloatArray(3) { base.getOrNull(it) ?: 0f }
+    // ROIs dos digitos: P1 x 0.320-0.378, P2 x 0.202-0.262,
+    // ult x 0.095-0.153, todas y 0.890-0.956.
+    val rois = arrayOf(
+        Triple("1", 0.320f to 0.378f, 0),
+        Triple("2", 0.202f to 0.262f, 1),
+        Triple("3", 0.095f to 0.153f, 2)
+    )
+    for (w in screen.words) {
+        val cx = w.bounds.centerX
+        val cy = w.bounds.centerY
+        if (cy < 0.890f || cy > 0.956f) continue
+        for ((digit, xr, idx) in rois) {
+            if (w.normalized == digit && cx >= xr.first && cx <= xr.second) {
+                b[idx] = 1f
+            }
+        }
+    }
+    return b
+}
+
+
+// ========================================================
 // ARQUIVO: app\src\main\java\com\matheus\bot\PowerPolicy.kt
 // ========================================================
-
 package com.matheus.bot
 
 class PowerAttemptGuard(
@@ -2734,78 +3131,44 @@ object PowerPolicy {
     const val MINIGAME_POLL_INTERVAL_MS = 20L
     const val MINIGAME_EXECUTION_LIMIT_MS = 2600L
     const val LATE_POWER_AFTER_SEC = 30L
+    // Limiar de "carregado": o detector so devolve 0 ou 100 (pixel)
+    // e 0 ou 1 (OCR), entao o limiar era inerte como configuracao
+    // (qualquer valor de 1 a 100 dava o mesmo). Antes vinha da tela
+    // (brilho minimo, padrao 55); agora e fixo, com o mesmo valor
+    // efetivo de 55/100 = 0.55.
+    const val CHARGED_THRESHOLD = 0.55f
 
     val attemptGuard = PowerAttemptGuard()
 
     val POWER_POINTS = mapOf(
-        // Ponto do toque no centro do emblema medido no print: P2 em
-        // x 0.237 (era 0.232). P1 e P3 ja estavam no botao e nao mudam.
-        1 to NormPoint(0.365f, 0.910f),
+        // Ponto do toque no centro do emblema medido no print.
+        // P1 em x 0.344: circulo "1" medido 0.332-0.355 (centro 0.344)
+        // na calibracao v2, frame ultCarregadoAteO2.jpg; o usuario mediu
+        // 0.347 no print. Antes era 0.365 — 0.021 (~23 px numa tela de
+        // 1080) a direita do centro, fora do circulo (raio ~0.0115, uns
+        // 12 px): o tap caia ao lado do emblema, nao em cima. No
+        // relatorio 5 o P1 foi lido 100 de novo no passo seguinte ao tap
+        // em 6 de 31 taps — compativel com o tap errando o botao.
+        // P2 em x 0.237: circulo "2" medido 0.222-0.247 (centro 0.235),
+        // o tap esta a 0.002 do centro, dentro do circulo — nao muda.
+        // P3 em x 0.100: sem medicao do "3" (nenhum frame com a ult
+        // carregada existe) — nao mudar sem medir, pendente.
+        1 to NormPoint(0.344f, 0.910f),
         2 to NormPoint(0.237f, 0.910f),
         3 to NormPoint(0.100f, 0.910f)
     )
 
-    fun selectReadyPower(
-        screen: ScreenSnapshot,
-        state: BotRuntimeState,
-        config: BotConfig
-    ): Pair<Int, NormPoint>? {
-        if (!screen.isCombatHudDetected || screen.detectedMiniGame != MiniGameKind.NONE) {
-            return null
-        }
-        if (screen.timestampMs < state.evWindowUntilMs) {
-            return null
-        }
-
-        // Relogio do P2: quanto tempo faz que o P2 nao dispara. O P3 e o
-        // P1 so entram depois de 30 s SEM o P2. No inicio da luta o
-        // relogio comeca junto com o combate (o P2 ainda nao disparou).
-        val lastP2 = if (state.lastPower2AtMs > 0L) state.lastPower2AtMs else state.combatStartedAtMs
-        val p2IdleMs = if (lastP2 > 0L) {
-            (screen.timestampMs - lastP2).coerceAtLeast(0L)
-        } else {
-            0L
-        }
-
-        return selectReadyPowerFromBrightness(effectiveBrightness(screen), p2IdleMs, config)
-    }
-
-    // Brilho efetivo: o pixel (0 ou 100) OU o numero lido pelo OCR na
-    // ROI do botao. O OCR le o digito pela forma, sem depender da cor
-    // — no relatorio ele leu o "2" em (0.24, 0.91) no meio da luta
-    // enquanto nenhum teste de pixel via nada. Fora do combate o PWR
-    // nao vale nada (nao tem botao de poder no lobby), entao o OCR
-    // so conta aqui dentro, onde o HUD de combate ja foi confirmado.
-    private fun effectiveBrightness(screen: ScreenSnapshot): FloatArray {
-        val base = screen.powerBrightness
-        val b = FloatArray(3) { base.getOrNull(it) ?: 0f }
-        // ROIs dos digitos: P1 x 0.320-0.378, P2 x 0.202-0.262,
-        // ult x 0.095-0.153, todas y 0.890-0.956.
-        val rois = arrayOf(
-            Triple("1", 0.320f to 0.378f, 0),
-            Triple("2", 0.202f to 0.262f, 1),
-            Triple("3", 0.095f to 0.153f, 2)
-        )
-        for (w in screen.words) {
-            val cx = w.bounds.centerX
-            val cy = w.bounds.centerY
-            if (cy < 0.890f || cy > 0.956f) continue
-            for ((digit, xr, idx) in rois) {
-                if (w.normalized == digit && cx >= xr.first && cx <= xr.second) {
-                    b[idx] = 1f
-                }
-            }
-        }
-        return b
-    }
-
+    // Escolha do poder a partir do brilho ja efetivo (pixel + OCR +
+    // trava). So decidePoder chama daqui: a regra dos 30 s, a trava e
+    // a guarda vivem nela, nao aqui. Nao chamar direto de outro lugar
+    // — a decisao sem o motivo nao aparece no relatorio.
     fun selectReadyPowerFromBrightness(
         powerBrightness: FloatArray,
         p2IdleMs: Long,
         config: BotConfig
     ): Pair<Int, NormPoint>? {
         val valid = config.validated()
-        val threshold = valid.powerPct / 100f
+        val threshold = CHARGED_THRESHOLD
         val p2IdleSec = p2IdleMs / 1000L
 
         val b1 = powerBrightness.getOrNull(0) ?: 0f
@@ -2815,12 +3178,16 @@ object PowerPolicy {
         val p2Charged = b2 >= threshold
         val p3Charged = b3 >= threshold
         val p1Charged = b1 >= threshold
-        val lateWindow = p2IdleSec >= LATE_POWER_AFTER_SEC
+        // Duas janelas: o P1 usa o atraso configurado na tela (padrao
+        // 30 s, 0 = assim que carregar); o P3 continua com os 30 s
+        // fixos. O relogio e o mesmo nos dois: tempo sem o P2.
+        val p1Window = p2IdleSec >= valid.power1AfterSec.toLong()
+        val p3Window = p2IdleSec >= LATE_POWER_AFTER_SEC
 
         val candidates = listOf(
             Triple(2, valid.usePower2, p2Charged),
-            Triple(3, valid.usePower3 && lateWindow, p3Charged),
-            Triple(1, valid.usePower1 && lateWindow, p1Charged)
+            Triple(3, valid.usePower3 && p3Window, p3Charged),
+            Triple(1, valid.usePower1 && p1Window, p1Charged)
         )
 
         for ((index, enabled, charged) in candidates) {
@@ -2831,7 +3198,6 @@ object PowerPolicy {
         return null
     }
 }
-
 
 
 // ========================================================
@@ -3241,145 +3607,16 @@ class ScreenCaptureAnalyzer {
         }.sortedBy { it.centerX }
     }
 
-    private data class PowerBadgeMetrics(
-        val crimsonHits: Int,
-        val purpleHits: Int,
-        val goldHits: Int,
-        val diamondPeakHits: Int
-    )
-
-    private fun measurePowerByDigitsAndColor(bitmap: Bitmap, rawWords: List<OcrWord>): FloatArray {
-        // Posicao real das 3 caixas no rodape (da direita para a esquerda):
-        // Poder 1: centro x = 0.365 (faixa 0.305..0.430)
-        // Poder 2: centro x = 0.232 (faixa 0.172..0.292)
-        // Poder 3 (Ult): centro x = 0.100 (faixa 0.040..0.160)
-        val slots = listOf(
-            Triple(1, 0.365f, 0.305f..0.430f),
-            Triple(2, 0.232f, 0.172f..0.292f),
-            Triple(3, 0.100f, 0.040f..0.160f)
-        )
-
-        val result = FloatArray(3)
-
-        for ((powerIndex, centerX, xRange) in slots) {
-            val prevReady = when (powerIndex) {
-                1 -> true
-                2 -> result[0] >= 0.95f
-                3 -> result[0] >= 0.95f && result[1] >= 0.95f
-                else -> false
-            }
-
-            if (!prevReady) {
-                result[powerIndex - 1] = 0f
-                continue
-            }
-
-            val metrics = measureCenterBadgeMetrics(bitmap, centerX)
-            val digitDetected = hasBottomPowerDigit(rawWords, powerIndex, xRange)
-
-            // Evita falso positivo de roupas/fundo roxo atras da barra semitransparente:
-            // Poder 1 e 2 exigem o icone/numero vermelho vivo no miolo + contorno/losango roxo
-            val isReady = if (powerIndex == 3) {
-                metrics.goldHits >= 6 && metrics.diamondPeakHits >= 1
-            } else {
-                val hasCrimsonIcon = metrics.crimsonHits >= 2
-                val hasDiamondBody = metrics.purpleHits >= 3 || digitDetected
-                val hasDiamondFrame = metrics.diamondPeakHits >= 1 || digitDetected
-                hasCrimsonIcon && hasDiamondBody && hasDiamondFrame
-            }
-
-            result[powerIndex - 1] = if (isReady) {
-                1.0f
-            } else {
-                val partial = if (powerIndex == 3) {
-                    (metrics.goldHits / 8f).coerceIn(0f, 0.85f)
-                } else {
-                    ((metrics.crimsonHits * 2 + metrics.purpleHits) / 14f).coerceIn(0f, 0.85f)
-                }
-                partial
-            }
-        }
-
-        return result
-    }
-
-    private fun hasBottomPowerDigit(
-        rawWords: List<OcrWord>,
-        digit: Int,
-        xRange: ClosedFloatingPointRange<Float>
-    ): Boolean {
-        val validTokens = when (digit) {
-            1 -> setOf("1", "I", "L", "|")
-            2 -> setOf("2", "Z")
-            3 -> setOf("3", "8", "B")
-            else -> emptySet()
-        }
-
-        return rawWords.any { w ->
-            w.bounds.centerY in 0.85f..0.97f &&
-                w.bounds.centerX in xRange &&
-                w.normalized.trim() in validTokens
-        }
-    }
-
-    private fun measureCenterBadgeMetrics(bitmap: Bitmap, centerX: Float): PowerBadgeMetrics {
-        val dxOffsets = listOf(-0.018f, -0.012f, -0.006f, 0.0f, 0.006f, 0.012f, 0.018f)
-        val dyOffsets = listOf(0.896f, 0.906f, 0.916f, 0.926f)
-        var crimsonHits = 0
-        var purpleHits = 0
-        var goldHits = 0
-
-        for (dx in dxOffsets) {
-            val isInnerCore = kotlin.math.abs(dx) <= 0.012f
-            for (ny in dyOffsets) {
-                val c = samplePixel(bitmap, centerX + dx, ny)
-                val r = Color.red(c) / 255f
-                val g = Color.green(c) / 255f
-                val b = Color.blue(c) / 255f
-
-                // Raio / numero vermelho vivo dentro do miolo do losango
-                val isCrimsonIcon = isInnerCore && r >= 0.48f && (r - g) >= 0.22f && (r - b) >= 0.12f
-                // Fundo roxo/magenta do losango ativo
-                val isPurpleEmblem = b >= 0.34f && r >= 0.26f && (b - g) >= 0.10f && (r - g) >= 0.06f
-                // Brilho dourado/laranja quando o Ult (3) esta cheio
-                val isGoldUlt = r >= 0.64f && g >= 0.36f && b <= 0.26f && (r - b) >= 0.36f
-
-                if (isCrimsonIcon) crimsonHits++
-                if (isPurpleEmblem) purpleHits++
-                if (isGoldUlt) goldHits++
-            }
-        }
-
-        // Ponta superior prateada do losango que sobressai acima da barra (y ~ 0.874..0.882)
-        var diamondPeakHits = 0
-        for (dx in listOf(-0.004f, 0.0f, 0.004f)) {
-            for (ny in listOf(0.874f, 0.878f, 0.882f)) {
-                val lum = sampleLuminance(bitmap, centerX + dx, ny)
-                if (lum >= 0.55f) diamondPeakHits++
-            }
-        }
-
-        return PowerBadgeMetrics(
-            crimsonHits = crimsonHits,
-            purpleHits = purpleHits,
-            goldHits = goldHits,
-            diamondPeakHits = diamondPeakHits
-        )
-    }
-
     private fun detectMiniGame(
         bitmap: Bitmap,
         words: List<OcrWord>
     ): MiniGameHint {
-        fun has(vararg keys: String): Boolean {
-            val targets = keys.map { OcrWord.normalizeText(it) }
-            return words.any { w ->
-                w.bounds.centerY in 0.10f..0.82f && targets.any { t -> w.normalized.contains(t) }
-            }
-        }
-
-        // 1. SETA ("PASSE O DEDO RAPIDO!")
-        if (has("PASSE O DEDO", "DEDO RAPIDO", "PASSE")) {
+        // 1. SETA: por OCR ("PASSE O DEDO RAPIDO!") OU por pixel (seta
+        // lavanda dentro de uma das sub-caixas da foto 3). Separada do
+        // arremesso: antes os dois caiam no mesmo targetPoint (0.585,
+        // 0.50) e a seta sem o texto nao era reconhecida (foto 3 dava
+        // NONE). A direcao continua vindo do ArrowSolver.
+        if (MiniGameVision.hasKeyword(words, MiniGameVision.ARROW_KEYS) || hasArrowLavenderBitmap(bitmap)) {
             val dir = ArrowSolver.detectDirectionFromBitmap(bitmap)
             return MiniGameHint(
                 kind = MiniGameKind.ARROW,
@@ -3388,16 +3625,22 @@ class ScreenCaptureAnalyzer {
             )
         }
 
-        // 2. PING PONG ("TOQUE PARA ARREMESSAR!")
-        if (has("ARREMESSAR", "PARA ARREMESSAR")) {
+        // 2. PING PONG ("TOQUE PARA ARREMESSAR!"): alvo na linha verde
+        // medida na foto 2 (0.583, 0.500), um pouco a esquerda do
+        // antigo (0.585, 0.50). O reconhecimento continua por OCR: o
+        // funil e escuro e o bar-track nao dispara nele (medido na
+        // foto 2); a area vermelha da foto 2 documenta onde ele fica.
+        if (MiniGameVision.hasKeyword(words, MiniGameVision.PINGPONG_KEYS)) {
             return MiniGameHint(
                 kind = MiniGameKind.PING_PONG,
-                targetPoint = NormPoint(0.585f, 0.50f)
+                targetPoint = MiniGameVision.PINGPONG_TARGET
             )
         }
 
-        // 3. BARRA vs BOLINHA
-        val hasTapText = has("TOQUE RAPIDO", "TOQUE RAPID", "T0QUE RAPID", "TOQUE")
+        // 3. BARRA vs BOLINHA (inalterado, so o OCR agora e dentro da
+        // area — ver MiniGameVision.MINIGAME_AREA). Os pontos de prova
+        // ja estavam dentro da area nova.
+        val hasTapText = MiniGameVision.hasKeyword(words, MiniGameVision.BAR_KEYS)
         val hasBarTrack = hasVerticalBarTrack(bitmap)
         val hasBarDot = hasGlowingTapDot(bitmap, 0.585f, 0.655f) || hasGlowingTapDot(bitmap, 0.585f, 0.580f)
         val hasCircleDot = hasGlowingTapDot(bitmap, 0.675f, 0.490f) && hasGlowingTapDot(bitmap, 0.625f, 0.490f)
@@ -3412,6 +3655,26 @@ class ScreenCaptureAnalyzer {
         }
 
         return MiniGameHint(MiniGameKind.NONE)
+    }
+
+    // Seta por pixel: recorta cada sub-caixa da foto 3 e delega para a
+    // logica pura (mesmo padrao do SpecialHudDetector.detectDigitRoi).
+    // So recorta as caixas, nao o frame inteiro.
+    private fun hasArrowLavenderBitmap(bitmap: Bitmap): Boolean {
+        val w = bitmap.width
+        val h = bitmap.height
+        if (w <= 0 || h <= 0) return false
+        return MiniGameVision.ARROW_AREAS.any { area ->
+            val sx = (area.left * w).toInt().coerceIn(0, w - 1)
+            val ex = (area.right * w).toInt().coerceIn(sx + 1, w)
+            val sy = (area.top * h).toInt().coerceIn(0, h - 1)
+            val ey = (area.bottom * h).toInt().coerceIn(sy + 1, h)
+            val boxW = ex - sx
+            val boxH = ey - sy
+            val pixels = IntArray(boxW * boxH)
+            bitmap.getPixels(pixels, 0, boxW, sx, sy, boxW, boxH)
+            MiniGameVision.hasArrowLavenderInBox(pixels, boxW, boxH)
+        }
     }
 
     private fun hasGlowingTapDot(bitmap: Bitmap, cx: Float, cy: Float): Boolean {
@@ -3911,9 +4174,24 @@ class CombatScreen(
             return ScreenAction.Wait("Fim de luta detectado; aguardando botao de avanco", delayMs = 350L)
         }
 
-        val readyPower = PowerPolicy.selectReadyPower(screen, state, config)
-        if (readyPower != null && powerGuard.tryAllow(screen.timestampMs)) {
-            val (index, point) = readyPower
+        // Pre-combo: a mesma decisao do pos-combo, com o mesmo snapshot
+        // que decide. A regra dos 30 s, a trava e a guarda vivem dentro
+        // de decidePoder — aqui so se registra o motivo no relatorio e
+        // se dispara quando ela escolhe um poder.
+        val decision = decidePoder(screen, state, config, powerGuard)
+        BotTraceLogger.logPowerCheck(
+            hudDetected = screen.isCombatHudDetected,
+            powerBrightness = screen.powerBrightness,
+            latchedPower = state.latchedPower,
+            selected = decision.powerIndex,
+            guardAllowed = decision.guardAllowed,
+            motivo = decision.reason,
+            miniGameApos = null,
+            origem = "PRE-COMBO"
+        )
+        val index = decision.powerIndex
+        val point = decision.point
+        if (index != null && point != null) {
             return ScreenAction.TriggerPower(
                 powerIndex = index,
                 point = point,
@@ -3929,6 +4207,7 @@ class CombatScreen(
         return ScreenAction.Wait("Aguardando acao de combate", delayMs = 100L)
     }
 }
+
 
 // ========================================================
 // ARQUIVO: app\src\main\java\com\matheus\bot\screens\EquipmentScreen.kt
@@ -4965,7 +5244,6 @@ data class SlotHeroSpec(
 package com.matheus.bot
 
 import android.graphics.Bitmap
-import android.graphics.Color
 import kotlin.math.abs
 
 data class SpecialHudState(
@@ -4981,6 +5259,20 @@ data class SpecialHudState(
 
 object SpecialHudDetector {
 
+    // Piso de pixels para valer como digito.
+    private const val COUNT_MIN = 12
+    // Piso de altura da caixa (hRatio = altura da caixa / altura da ROI).
+    // Era 0.12: no frame inteiro a ROI tem 158 px de altura e o anel
+    // medido tem 20-27 px (hRatio 0.127-0.171) — o piso antigo deixava
+    // 0.007 de margem no pior caso e rejeitava anel de 18 px (0.11) e
+    // digito "3" sozinho de 14 px (0.09). Com 0.08 os dois passam e
+    // nenhum dos 29 frames reais muda (simulacao em
+    // bot-super-simulacao/simulador_super.py, piso 0.12 vs 0.08).
+    private const val HRATIO_MIN = 0.08f
+    // Teto de altura: rejeita flash total (a ROI inteira acesa).
+    private const val HRATIO_MAX = 0.97f
+    private const val MEANX_MAX_DEV = 0.30f
+
     fun analyze(bitmap: Bitmap): SpecialHudState {
         val w = bitmap.width
         val h = bitmap.height
@@ -4990,8 +5282,17 @@ object SpecialHudDetector {
         // (brilho) nao mede o pronto nesse jogo e so atrapalhava, entao
         // nao tem mais leitura de barra nem de crista aqui. O HUD agora
         // so mostra 0 ou 100.
-        val hasNum1 = detectDigit(bitmap, x0 = 0.320f, x1 = 0.378f, y0 = 0.890f, y1 = 0.956f, expectTwo = false)
-        val hasNum2 = detectDigit(bitmap, x0 = 0.202f, x1 = 0.262f, y0 = 0.890f, y1 = 0.956f, expectTwo = true)
+        // ROIs de P1/P2 (recalibradas em bot-visao-calibracao): o centro
+        // do emblema medido no frame de combate e na foto da vitoria e
+        // (0.236, 0.918) para o "2" e (0.345, 0.918) para o "1". A ROI
+        // antiga (y 0.890-0.956, centro 0.923) ficava 0.005 abaixo do
+        // centro e cortava o topo do emblema (o vermelho vai ate 0.870);
+        // a nova (y 0.873-0.963) centra no emblema e da margem simetrica
+        // (~16 px no frame inteiro). Largura 0.060 -> 0.080 (expansao
+        // pedida): o meanX foi de 0.42/0.56 para 0.484/0.491 no frame de
+        // combate — quase no centro. A ROI da ult NAO muda (pedido).
+        val hasNum1 = detectDigit(bitmap, x0 = 0.305f, x1 = 0.385f, y0 = 0.873f, y1 = 0.963f, expectTwo = false)
+        val hasNum2 = detectDigit(bitmap, x0 = 0.196f, x1 = 0.276f, y0 = 0.873f, y1 = 0.963f, expectTwo = true)
         val hasNum3 = detectDigit(bitmap, x0 = 0.095f, x1 = 0.153f, y0 = 0.890f, y1 = 0.956f, expectTwo = true)
 
         val p1 = if (hasNum1) 100 else 0
@@ -5024,12 +5325,32 @@ object SpecialHudDetector {
         y1: Float,
         expectTwo: Boolean
     ): Boolean {
-        return checkPixels(bmp, x0, x1, y0, y1, expectTwo) { r, g, b ->
+        val sx = (bmp.width * x0).toInt().coerceIn(0, bmp.width - 1)
+        val ex = (bmp.width * x1).toInt().coerceIn(sx + 1, bmp.width)
+        val sy = (bmp.height * y0).toInt().coerceIn(0, bmp.height - 1)
+        val ey = (bmp.height * y1).toInt().coerceIn(sy + 1, bmp.height)
+        val roiW = ex - sx
+        val roiH = ey - sy
+        val pixels = IntArray(roiW * roiH)
+        bmp.getPixels(pixels, 0, roiW, sx, sy, roiW, roiH)
+        return detectDigitRoi(pixels, roiW, roiH, expectTwo)
+    }
+
+    // Versao pura (sem Bitmap) para teste unitario: recebe so os
+    // pixels da ROI em ordem de linha. O caminho do Bitmap delega
+    // para ela, entao o teste cobre a mesma logica que roda no jogo.
+    fun detectDigitRoi(
+        roiPixels: IntArray,
+        roiW: Int,
+        roiH: Int,
+        expectTwo: Boolean
+    ): Boolean {
+        return checkRoiPixels(roiPixels, roiW, roiH, expectTwo) { r, g, b ->
             r >= 110 && (r - g) >= 32 && (r - b) >= 10
-        } || checkPixels(bmp, x0, x1, y0, y1, expectTwo) { r, g, b ->
+        } || checkRoiPixels(roiPixels, roiW, roiH, expectTwo) { r, g, b ->
             val lum = 0.299f * r + 0.587f * g + 0.114f * b
             lum >= 150f || maxOf(r, g, b) >= 220
-        } || checkPixels(bmp, x0, x1, y0, y1, expectTwo) { r, g, b ->
+        } || checkRoiPixels(roiPixels, roiW, roiH, expectTwo) { r, g, b ->
             val mx = maxOf(r, g, b)
             val mn = minOf(r, g, b)
             (mx - mn) >= 60 && mx >= 110
@@ -5038,57 +5359,48 @@ object SpecialHudDetector {
 
     // Um teste de pixel com a sua propria caixa: conta so os pixels do
     // teste e valida o formato (altura, aspecto, centro). O piso de
-    // hRatio e 0.12 porque o digito sozinho ocupa ~25% da altura da
-    // ROI; o circulo (88%) continua passando. O teto 0.97 rejeita
-    // flash total.
-    private fun checkPixels(
-        bmp: Bitmap,
-        x0: Float,
-        x1: Float,
-        y0: Float,
-        y1: Float,
+    // hRatio e 0.08 (ver HRATIO_MIN): o digito sozinho ocupa ~9% da
+    // altura da ROI no frame inteiro e o circulo ~15%; o teto 0.97
+    // rejeita flash total.
+    private fun checkRoiPixels(
+        roiPixels: IntArray,
+        roiW: Int,
+        roiH: Int,
         expectTwo: Boolean,
         matches: (r: Int, g: Int, b: Int) -> Boolean
     ): Boolean {
-        val sx = (bmp.width * x0).toInt().coerceIn(0, bmp.width - 1)
-        val ex = (bmp.width * x1).toInt().coerceIn(sx + 1, bmp.width)
-        val sy = (bmp.height * y0).toInt().coerceIn(0, bmp.height - 1)
-        val ey = (bmp.height * y1).toInt().coerceIn(sy + 1, bmp.height)
-
-        var minX = ex
-        var maxX = sx
-        var minY = ey
-        var maxY = sy
+        var minX = roiW
+        var maxX = -1
+        var minY = roiH
+        var maxY = -1
         var count = 0
         var sumX = 0L
-        val roiW = ex - sx
-        val roiH = ey - sy
 
-        for (y in sy until ey) {
-            for (x in sx until ex) {
-                val c = bmp.getPixel(x, y)
-                val r = Color.red(c)
-                val g = Color.green(c)
-                val b = Color.blue(c)
-                if (matches(r, g, b)) {
-                    count++
-                    sumX += (x - sx)
-                    if (x < minX) minX = x
-                    if (x > maxX) maxX = x
-                    if (y < minY) minY = y
-                    if (y > maxY) maxY = y
-                }
+        for (i in roiPixels.indices) {
+            val c = roiPixels[i]
+            val r = (c shr 16) and 0xFF
+            val g = (c shr 8) and 0xFF
+            val b = c and 0xFF
+            if (matches(r, g, b)) {
+                val x = i % roiW
+                val y = i / roiW
+                count++
+                sumX += x
+                if (x < minX) minX = x
+                if (x > maxX) maxX = x
+                if (y < minY) minY = y
+                if (y > maxY) maxY = y
             }
         }
 
-        if (count < 12) return false
+        if (count < COUNT_MIN) return false
         val boxW = (maxX - minX + 1).coerceAtLeast(1)
         val boxH = (maxY - minY + 1).coerceAtLeast(1)
         val hRatio = boxH.toFloat() / roiH.toFloat()
-        if (hRatio < 0.12f || hRatio > 0.97f) return false
+        if (hRatio < HRATIO_MIN || hRatio > HRATIO_MAX) return false
 
         val meanX = (sumX.toFloat() / count.toFloat()) / roiW.toFloat()
-        if (abs(meanX - 0.50f) > 0.30f) return false
+        if (abs(meanX - 0.50f) > MEANX_MAX_DEV) return false
 
         val aspect = boxW.toFloat() / boxH.toFloat()
         return if (expectTwo) {
@@ -5103,7 +5415,6 @@ object SpecialHudDetector {
     }
 
 }
-
 
 
 // ========================================================

@@ -1,0 +1,158 @@
+﻿
+12-09 01:17:05.585 E/AndroidRuntime(12616): FATAL EXCEPTION: pool-6-thread-2
+12-09 01:17:05.585 E/AndroidRuntime(12616): Process: com.miui.misightservice, PID: 12616
+12-09 01:17:05.585 E/AndroidRuntime(12616): java.lang.NullPointerException: Attempt to invoke interface method 'boolean 
+java.util.List.addAll(java.util.Collection)' on a null object reference
+12-09 01:17:05.585 E/AndroidRuntime(12616): 	at v0.e.f(DetectionAnalysisManager.java:1824)
+12-09 01:17:05.585 E/AndroidRuntime(12616): 	at v0.e.e(DetectionAnalysisManager.java:78)
+12-09 01:17:05.585 E/AndroidRuntime(12616): 	at v0.i.e(PlatformFaultDetectionManager.java:309)
+12-09 01:17:05.585 E/AndroidRuntime(12616): 	at v0.i.a(PlatformFaultDetectionManager.java:1)
+12-09 01:17:05.585 E/AndroidRuntime(12616): 	at v0.i$a.run(PlatformFaultDetectionManager.java:13)
+12-09 01:17:05.585 E/AndroidRuntime(12616): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-09 01:17:05.585 E/AndroidRuntime(12616): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-09 01:17:05.585 E/AndroidRuntime(12616): 	at java.lang.Thread.run(Thread.java:1571)
+12-05 03:44:31.734 E/AndroidRuntime( 1086): FATAL EXCEPTION: bsnl
+12-05 03:44:31.734 E/AndroidRuntime( 1086): Process: com.android.vending:background, PID: 1086
+12-05 03:44:31.734 E/AndroidRuntime( 1086): java.lang.OutOfMemoryError: Failed to allocate a 24 byte allocation with 467744 free bytes and 456KB until OOM, 
+target footprint 268435456, growth limit 268435456; giving up on allocation because <1% of heap free after GC.
+12-05 03:44:31.734 E/AndroidRuntime( 1086): 	at libcore.io.Linux.stat(Native Method)
+12-05 03:44:31.734 E/AndroidRuntime( 1086): 	at libcore.io.ForwardingOs.stat(ForwardingOs.java:610)
+12-05 03:44:31.734 E/AndroidRuntime( 1086): 	at libcore.io.BlockGuardOs.stat(BlockGuardOs.java:438)
+12-05 03:44:31.734 E/AndroidRuntime( 1086): 	at libcore.io.ForwardingOs.stat(ForwardingOs.java:610)
+12-05 03:44:31.734 E/AndroidRuntime( 1086): 	at android.app.ActivityThread$AndroidOs.stat(ActivityThread.java:9356)
+12-05 03:44:31.734 E/AndroidRuntime( 1086): 	at java.io.UnixFileSystem.getLength(UnixFileSystem.java:354)
+12-05 03:44:31.734 E/AndroidRuntime( 1086): 	at java.io.File.length(File.java:984)
+12-05 03:44:31.734 E/AndroidRuntime( 1086): 	at bsno.g(PG:6)
+12-05 03:44:31.734 E/AndroidRuntime( 1086): 	at bsne.dispatchMessage(PG:110)
+12-05 03:44:31.734 E/AndroidRuntime( 1086): 	at android.os.Looper.loopOnce(Looper.java:249)
+12-05 03:44:31.734 E/AndroidRuntime( 1086): 	at android.os.Looper.loop(Looper.java:337)
+12-05 03:44:31.734 E/AndroidRuntime( 1086): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-05 04:12:53.049 I/AppsFilter( 1772): interaction: PackageSetting{1ac887f com.matheus.bot/10421} -> PackageSetting{d33198d com.linkedin.android/10311} BLOCKED
+12-05 04:12:53.607 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:12:53.906 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:12:54.327 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:13:03.324 I/AppsFilter( 1772): interaction: PackageSetting{1ed5ae6 com.matheus.bot/10421} -> PackageSetting{8c307d 
+com.google.android.apps.docs.editors.docs/10349} BLOCKED
+12-05 04:13:03.324 I/AppsFilter( 1772): interaction: PackageSetting{1ed5ae6 com.matheus.bot/10421} -> PackageSetting{fd8c39d 
+com.google.android.apps.docs.editors.docs/10349} BLOCKED
+12-05 04:13:09.005 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:13:09.005 D/MBrainLocalService( 1772): notifyNetworkChange failed
+12-05 04:13:16.360 I/AppsFilter( 1772): interaction: PackageSetting{1ac887f com.matheus.bot/10421} -> PackageSetting{9a2865b 
+com.google.android.apps.docs.editors.docs/10349} BLOCKED
+12-05 04:13:16.537 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:13:16.716 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:13:17.458 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:13:19.476 I/AppsFilter( 1772): interaction: PackageSetting{1ed5ae6 com.matheus.bot/10421} -> PackageSetting{27ce99a org.lichess.mobileV2/10463} BLOCKED
+12-05 04:13:19.477 I/AppsFilter( 1772): interaction: PackageSetting{1ed5ae6 com.matheus.bot/10421} -> PackageSetting{58713bb org.lichess.mobileV2/10463} BLOCKED
+12-05 04:13:20.783 I/AppsFilter( 1772): interaction: PackageSetting{1ac887f com.matheus.bot/10421} -> PackageSetting{71b87f2 org.lichess.mobileV2/10463} BLOCKED
+12-05 04:13:21.160 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:13:21.197 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:13:21.343 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:13:33.188 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:13:33.190 D/MBrainLocalService( 1772): notifyNetworkChange failed
+12-05 04:13:45.243 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:13:45.243 D/MBrainLocalService( 1772): notifyNetworkChange failed
+12-05 04:13:50.190 I/AppsFilter( 1772): interaction: PackageSetting{1ed5ae6 com.matheus.bot/10421} -> PackageSetting{3a3a7cd 
+com.microsoft.office.powerpoint/10343} BLOCKED
+12-05 04:13:50.191 I/AppsFilter( 1772): interaction: PackageSetting{1ed5ae6 com.matheus.bot/10421} -> PackageSetting{f6b963 
+com.microsoft.office.powerpoint/10343} BLOCKED
+12-05 04:14:03.613 I/AppsFilter( 1772): interaction: PackageSetting{1ac887f com.matheus.bot/10421} -> PackageSetting{e4db7f8 
+com.microsoft.office.powerpoint/10343} BLOCKED
+12-05 04:14:03.966 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:14:04.042 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:14:04.438 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:14:09.350 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:14:09.350 D/MBrainLocalService( 1772): notifyNetworkChange failed
+12-05 04:14:12.368 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:14:12.368 D/MBrainLocalService( 1772): notifyNetworkChange failed
+12-05 04:14:19.732 I/WindowManager( 1772): finishDrawing of orientation change: Window{27cb44f u0 com.matheus.bot} 251ms
+12-05 04:14:19.732 D/WindowManager( 1772): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING Window{27cb44f u0 com.matheus.bot} in 
+Surface(name=#32071)/@0x2c77d55
+12-05 04:14:19.832 I/WindowManager( 1772): finishDrawing of orientation change: Window{96ff79d u0 com.matheus.bot} 350ms
+12-05 04:14:19.832 D/WindowManager( 1772): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING Window{96ff79d u0 com.matheus.bot} in 
+Surface(name=#32072)/@0x1f7a43c
+12-05 04:14:19.953 I/AppsFilter( 1772): interaction: PackageSetting{1ac887f com.matheus.bot/10421} -> PackageSetting{30ae256 com.facebook.appmanager/10126} 
+BLOCKED
+12-05 04:14:20.996 I/AppsFilter( 1772): interaction: PackageSetting{1ac887f com.matheus.bot/10421} -> PackageSetting{d6fe992 com.facebook.appmanager/10126} 
+BLOCKED
+12-05 04:14:21.271 D/PerfShielderService( 1772): com.matheus.bot|com.matheus.bot-0|377|129643114469862|249|0|2
+12-05 04:14:21.272 W/MiuiPerfServiceClient( 4064): interceptAndQueuing:14608|com.matheus.bot|377|249|129643114469862|Slow main thread|2
+12-05 04:14:22.092 I/AppsFilter( 1772): interaction: PackageSetting{1ac887f com.matheus.bot/10421} -> PackageSetting{7e046ec com.facebook.appmanager/10126} 
+BLOCKED
+12-05 04:14:23.764 D/PerfShielderService( 1772): com.matheus.bot|com.matheus.bot-0|303|129643039984016|303|3|1
+12-05 04:14:23.764 W/MiuiPerfServiceClient( 4064): interceptAndQueuing:14608|com.matheus.bot|303|303|129643039984016|Slow handle traversal|1
+12-05 04:14:24.012 I/WindowManager( 1772): finishDrawing of orientation change: Window{27cb44f u0 com.matheus.bot} 118ms
+12-05 04:14:24.012 D/WindowManager( 1772): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING Window{27cb44f u0 com.matheus.bot} in 
+Surface(name=#32071)/@0x2c77d55
+12-05 04:14:24.059 I/WindowManager( 1772): finishDrawing of orientation change: Window{96ff79d u0 com.matheus.bot} 165ms
+12-05 04:14:24.059 D/WindowManager( 1772): wms.finishDrawingLocked: mDrawState=COMMIT_DRAW_PENDING Window{96ff79d u0 com.matheus.bot} in 
+Surface(name=#32072)/@0x1f7a43c
+12-05 04:14:26.689 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:14:26.689 D/MBrainLocalService( 1772): notifyNetworkChange failed
+12-05 04:14:26.775 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:14:26.775 D/MBrainLocalService( 1772): notifyNetworkChange failed
+12-05 04:14:52.348 I/AppsFilter( 1772): interaction: PackageSetting{1ed5ae6 com.matheus.bot/10421} -> PackageSetting{f70c469 com.netflix.mediaclient/10316} 
+BLOCKED
+12-05 04:14:52.350 I/AppsFilter( 1772): interaction: PackageSetting{1ed5ae6 com.matheus.bot/10421} -> PackageSetting{9fee681 com.netflix.mediaclient/10316} 
+BLOCKED
+12-05 04:15:02.350 I/AppsFilter( 1772): interaction: PackageSetting{1ac887f com.matheus.bot/10421} -> PackageSetting{68ae6d7 com.netflix.mediaclient/10316} 
+BLOCKED
+12-05 04:15:02.892 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:15:02.948 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:15:03.198 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:15:11.838 I/AppsFilter( 1772): interaction: PackageSetting{1ed5ae6 com.matheus.bot/10421} -> PackageSetting{a681e83 com.facebook.aura/10314} BLOCKED
+12-05 04:15:11.839 I/AppsFilter( 1772): interaction: PackageSetting{1ed5ae6 com.matheus.bot/10421} -> PackageSetting{4e98c66 com.facebook.aura/10314} BLOCKED
+12-05 04:15:21.941 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:15:21.941 D/MBrainLocalService( 1772): notifyNetworkChange failed
+12-05 04:15:23.694 I/AppsFilter( 1772): interaction: PackageSetting{1ac887f com.matheus.bot/10421} -> PackageSetting{a2ff09b com.facebook.aura/10314} BLOCKED
+12-05 04:15:24.024 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:15:24.150 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:15:24.337 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:15:26.342 I/AppsFilter( 1772): interaction: PackageSetting{1ac887f com.matheus.bot/10421} -> PackageSetting{26e68a1 com.facebook.appmanager/10126} 
+BLOCKED
+12-05 04:16:02.499 I/AppsFilter( 1772): interaction: PackageSetting{1ed5ae6 com.matheus.bot/10421} -> PackageSetting{e805db5 com.spotify.music/10299} BLOCKED
+12-05 04:16:02.516 I/AppsFilter( 1772): interaction: PackageSetting{1ed5ae6 com.matheus.bot/10421} -> PackageSetting{803305f com.spotify.music/10299} BLOCKED
+12-05 04:16:24.529 I/AppsFilter( 1772): interaction: PackageSetting{1ac887f com.matheus.bot/10421} -> PackageSetting{5ddf2da com.spotify.music/10299} BLOCKED
+12-05 04:16:24.768 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:16:24.945 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:16:25.021 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:16:25.518 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:16:25.518 D/MBrainLocalService( 1772): notifyNetworkChange failed
+12-05 04:16:35.930 I/ActivityManager( 1772): Cancel FGS notification userId: 0 definingUid: 10421 packageName: com.matheus.bot processName:com.matheus.bot 
+ChannelId:bot_overlay_channel foregroundNotiWhen:1796454709122 Notiflags:64
+12-05 04:16:35.940 I/DisplayDeviceRepository( 1772): Display device removed: DisplayDeviceInfo{"BotScreenCapture": 
+uniqueId="virtual:com.matheus.bot,10421,BotScreenCapture,23", 2400 x 1080, modeId 52, renderFrameRate 60.0, defaultModeId 52, userPreferredModeId -1, 
+supportedModes [{id=52, width=2400, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, 
+supportedColorModes [0], hdrCapabilities null, allmSupported false, gameContentTypeSupported false, density 450, 450.0 x 450.0 dpi, appVsyncOff 0, presDeadline 
+16666666, touch NONE, rotation 0, type VIRTUAL, deviceProductInfo null, state ON, committedState UNKNOWN, owner com.matheus.bot (uid 10421), frameRateOverride , 
+brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_PRIVATE, FLAG_PRESENTATION, installOrientation 0, displayShape 
+DisplayShape{ spec=-1464947851 displayWidth=2400 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-05 04:16:35.952 W/MediaProjectionManagerServiceStubImpl( 1772): finish media_projection for com.matheus.bot,10421
+12-05 04:16:35.995 D/CoreBackPreview( 1772): Window{27cb44f u0 com.matheus.bot}: Setting back callback null
+12-05 04:16:36.005 D/WindowManager( 1772): setParent old=WindowToken{22c6b29 type=2038 android.os.BinderProxy@cfd90b0},new=null,this window=Window{27cb44f u0 
+com.matheus.bot},callers=com.android.server.wm.WindowContainer.removeChild:914 com.android.server.wm.WindowContainer.removeImmediately:984 
+com.android.server.wm.WindowState.removeImmediately:2536 com.android.server.wm.WindowState.removeIfPossible:2724 
+com.android.server.wm.WindowManagerService.removeClientToken:2464 com.android.server.wm.Session.remove:290 
+12-05 04:16:36.012 D/CoreBackPreview( 1772): Window{96ff79d u0 com.matheus.bot}: Setting back callback null
+12-05 04:16:36.024 D/WindowManager( 1772): setParent old=WindowToken{974de47 type=2038 android.os.BinderProxy@2ed8586},new=null,this window=Window{96ff79d u0 
+com.matheus.bot},callers=com.android.server.wm.WindowContainer.removeChild:914 com.android.server.wm.WindowContainer.removeImmediately:984 
+com.android.server.wm.WindowState.removeImmediately:2536 com.android.server.wm.WindowState.removeIfPossible:2724 
+com.android.server.wm.WindowManagerService.removeClientToken:2464 com.android.server.wm.Session.remove:290 
+12-05 04:16:36.031 I/SmartPower: com.matheus.bot/10421(14608)( 1772): visible->invisible(289543ms) R(become invisible) adj=200.
+12-05 04:16:36.032 I/SmartPower: com.matheus.bot/10421(14608)( 1772): invisible->background(0ms) R(become background) adj=200.
+12-05 04:16:44.548 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:16:44.861 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:16:45.216 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:16:45.704 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:16:45.859 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:16:45.862 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:16:46.034 D/MBrainLocalService( 1772): isVendorFreezeConditionPass is false
+12-05 04:16:47.865 W/LibMBrainProxy(  394): MBrain offline
+12-05 04:16:47.940 W/LibMBrainProxy(  394): MBrain offline
+12-05 04:16:50.327 W/System.err(27397): 	at com.bradesco.feature.init.core.BRAInitFeature.r(SourceFile:19)
+12-05 04:16:50.327 W/System.err(27397): 	at br.com.bradesco.integrador.appinitimplements.BRAInitStartup.create(SourceFile:174)
+12-05 04:16:52.201 W/LibMBrainProxy(  394): MBrain offline
+12-05 04:16:52.503 W/LibMBrainProxy(  394): MBrain offline
+12-05 04:16:52.601 W/LibMBrainProxy(  394): MBrain offline
+
+
